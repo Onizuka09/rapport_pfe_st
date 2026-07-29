@@ -1,0 +1,43 @@
+\thispagestyle{backcover}
+\begin{changemargin}{-1mm}{0cm}
+    \begin{minipage}[l]{1.1\columnwidth}
+        
+        \selectlanguage{arabic}
+        
+        {\LARGE\textbf{ملخّص}}
+        {\vskip5mm
+            \@arabicAbstract
+        \vskip5mm
+        {\large\textbf{الكلمات المفتاحية:}}                                               
+            \@arabicAbstractKeywords
+        }
+        
+        {\ifthenelse{\boolean{wantToTypeCompanyAddress}}
+            {\vskip13mm}{\vskip18mm}}
+        
+        \selectlanguage{french}
+        
+        {\LARGE\textbf{Résumé}}
+        \vskip5mm
+            {\large \@frenchAbstract}
+        \vskip5mm
+        {\large\textbf{Mots clés:}
+            \@frenchAbstractKeywords
+        }
+        
+        {\ifthenelse{\boolean{wantToTypeCompanyAddress}}
+            {\vskip13mm}{\vskip18mm}}
+        
+        \selectlanguage{english}
+        {\LARGE\textbf{Abstract}}
+        \vskip5mm
+            {\large \@englishAbstract}
+        \vskip5mm
+       
+        {\large\textbf{Keywords:}
+            \@englishAbstractKeywords
+        }
+        \end{minipage}
+        {}
+        
+\end{changemargin}

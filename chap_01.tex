@@ -1,0 +1,523 @@
+\chapter{Project Framework}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction} 
+This chapter presents the general context of the internship project. We begin by introducing the host organization, STMicroelectronics, along with its history and the Tunis site where the internship took place. We then describe the project context, introducing the security challenges faced by embedded and IoT systems, including the various types of attacks, and present an overview of the STM32 security ecosystem. We continue by presenting the project objectives, followed by the project management methodology adopted throughout the internship. The chapter concludes with the analysis of ST's community posts.
+
+\section{Presentation of the host organization }
+In this section, we start by introducing STMicroelectronics, its history as well as ST Tunis site. We also give a brief presentation of the Technical Support Solution and Application team.
+\subsection{STMicroelectronics Worldwide}
+
+Our work was carried out within STMicroelectronics. Founded in 1987 through the merger
+of the Italian company SGS (Société Générale des Semi-conducteurs) and the French company
+Thomson Semiconductors, initially under the name SGS-Thomson, the company has grown
+into one of the world's leading semiconductor manufacturers. STMicroelectronics currently
+ranks among the top ten semiconductor companies worldwide and holds a leading position in
+the European market, reporting revenues of \$11.1 billion in 2025 \cite{stppt}.
+
+The company employs approximately 50,000 people, including more than 9,000 working in
+research and development (R\&D), and operates 14 major production sites along with sales
+offices in over 35 countries. With a portfolio of nearly 18,000 pending patents,
+STMicroelectronics is recognized as one of the most innovative companies in the sector
+\cite{stgalance}.
+
+Figure~\ref{fig:global_presence} illustrates STMicroelectronics' global presence and its
+strategic advantage of being located close to customers worldwide.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=\textwidth]{img/stglobal.png}
+    \caption{Global Presence of STMicroelectronics \cite{stgalance}}
+    \label{fig:global_presence}
+\end{figure}
+
+\newpage
+
+\subsection{ST Product and solutions}
+STMicroelectronics specializes in the design, development, and marketing of a wide range
+of integrated circuits and discrete components for diverse applications and industries.
+The company primarily serves the telecommunications, computing, automotive, industrial,
+and consumer electronics sectors.
+
+Leveraging a network of world-renowned partners, STMicroelectronics currently offers more
+than 3,000 major product categories to over 200,000 customers worldwide
+\cite{stppt}. As illustrated in Figure~\ref{fig:product_portfolio},
+the product range includes microcontrollers, power integrated circuits, sensors, motor
+drivers, and many other components.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=\textwidth]{img/stproduct.png}
+    \caption{STMicroelectronics Product Portfolio \cite{stgalance}}
+    \label{fig:product_portfolio}
+\end{figure}
+\newpage
+
+\subsection{ST Tunisia Site}
+The STMicroelectronics site in Tunis, established at the El Ghazela Technopole in 2001,
+serves as a Research and Development center. At its inception, the site employed only
+nine engineers. Since then, it has experienced significant growth and now comprises more than 300 employees distributed across various departments, thereby strengthening STMicroelectronics' presence in the Middle East and Africa region \cite{sttunisppt}.
+
+The site primarily focuses on the development, design, verification, and validation of applications based on microcontrollers. It is recognized as both a design and application center. Employees are organized into two main divisions: the GPAM Division and IT
+Services \cite{sttunisppt}.
+
+\begin{figure}[hbt!]
+   \centering 
+   \frame{\includegraphics[width=0.7\textwidth]{img/stTunis.png}}
+    \caption{ST Tunisia Site}
+\end{figure}
+
+\subsection{GPAM Division}
+The GPAM division (General Purpose and Automotive Microcontrollers) is part of the
+Microcontrollers and Digital ICs Group at ST. It consolidates activities from both
+general-purpose and automotive MCUs into a single organization, with the mission of
+reinforcing ST's leadership in the microcontroller market. By combining these two domains,
+GPAM drives hardware and software convergence, accelerates product development, and
+optimizes investment efforts.
+
+Beyond designing and developing innovative MCUs, the division ensures the validation of
+its tools and peripherals to guarantee quality, reliability, and performance. GPAM also
+provides strong technical support, helping customers integrate its solutions across a wide
+range of applications, from industrial automation to automotive systems. This structure positions ST to respond effectively to market demands and expand its presence in the fast-growing MCU space. Figure~\ref{fig:GPM} illustrates the internal organization of this division.
+
+
+\begin{figure}[htb!]
+   \centering 
+   \includegraphics[width=0.8\textwidth]{img/GPAM.png}
+   \caption{Organization of the Teams at the STMicroelectronics Tunis Site}
+   \label{fig:GPM}
+\end{figure}
+
+\subsubsection{Central Support Ecosystem} 
+Our internship took place within the Support team, which is part of the Application sub-division of GPAM. The primary responsibility of the Central Technical Support \& Communities team is to guide and assist clients and hobbyists through the ST Community platform. This support focuses on answering technical questions about ST products,
+providing recommendations aligned with customer needs, and helping users debug issues through professional assistance and practical workarounds.
+
+\section{Project Context}
+This section provides an in-depth overview of the project context. It first presents the security challenges associated with modern embedded and IoT systems, followed by an overview of the security solutions offered by STMicroelectronics for the STM32 MCUs. We then introduce the problem statement that motivated this internship project. 
+%and 
+\subsection{Security Challenges in Embedded and IoT Systems}
+
+The rapid growth of the Internet of Things (IoT) has led to an unprecedented increase in the number of connected devices, reaching more than 22 billion devices worldwide by the end of 2026 and expected to exceed 40 billion by 2030. Figure~\ref{fig:ENCD} illustrates the number of connected devices worldwide from 2022 to 2023, along with forecasts from 2024 to 2034 \cite{NumIoTDev}.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/number_iot_dev.png}
+	\caption{Expected number of connected devices worldwide from 2022 to 2034.}
+	\label{fig:ENCD}
+\end{figure}
+
+This rapid expansion has significantly increased the attack surface available to malicious actors. One of the most common threats exploiting insecure IoT devices is the Distributed Denial-of-Service (DDoS) attack. In such attacks, poorly secured devices such as IP cameras, digital video recorders (DVRs), routers, smart home appliances, and industrial controllers are compromised and assembled into a \textit{botnet}. A botnet is a collection of infected devices remotely controlled by an attacker through a command-and-control (C\&C) server.
+
+The compromised devices simultaneously send a massive number of requests to a target server or network infrastructure. As a result, the victim becomes unable to distinguish legitimate requests from malicious traffic, leading to service degradation or complete unavailability. Figure~\ref{fig:ddos} illustrates how attackers exploit vulnerabilities in insecure IoT devices, such as smart lamps, smart thermostats, and smart home assistants, to compromise them and incorporate them into a botnet. The compromised devices are then remotely controlled and used to launch DDoS attacks against targeted systems.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/ddos_attack_2.png}
+	\caption{Overview of a DDoS attack.}
+	\label{fig:ddos}
+\end{figure}
+
+Recent reports indicate a 124\% year-over-year increase in IoT attacks during 2024, while IoT-botnet-driven DDoS attacks have reached record volumes of nearly 30Tbps (terabits per second). Figure~\ref{fig:ATT} illustrates the continuous growth in the volume of IoT-driven DDoS attacks targeting cloud providers, healthcare systems, financial services, and other critical infrastructures \cite{iot-attacks}.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/iot_attack_stats.png}
+	\caption{Peak IoT-driven DDoS attack volume by year.}
+	\label{fig:ATT}
+\end{figure}
+
+Device exploitation to perform a denial of service attack is only one form of harm an attacker can cause. Other consequences of an insecure device include:
+\begin{itemize}
+	\item Access to confidential assets (code and data)
+	\item Access to secret data or the device's internal behavior (algorithms)
+	\item Reverse engineering of the device (silicon IP)
+	\item Access to hidden hardware and software secrets (e.g., flash memory content)
+\end{itemize}
+
+
+Before protecting any device, we must establish a common ground regarding the following terms:
+
+\begin{itemize}
+	\item \textbf{Asset:} what needs to be protected (cryptographic keys, user firmware, user data, etc.), depending on the user application.
+	\item \textbf{Threat:} what the device or user needs to be protected against (e.g., an open debug port).
+	\item \textbf{Vulnerability:} a weakness or gap in a protection mechanism.
+\end{itemize}
+
+In summary, an attack is the realization of a threat that exploits a system's vulnerabilities in order to access an asset.
+
+
+\newpage
+\subsection{Types of Attacks}
+
+Attacks can be classified into two main categories \cite{stm32sec}
+
+\begin{itemize}
+	\item \textbf{Software attacks:} exploit software vulnerabilities (bugs or protocol weaknesses). Attacks on communication channels (interception or usurpation) also fall into this category. These attacks are low cost, do not require physical access to the device, and can be executed remotely. As a result, they represent the vast majority of cases and can be widely spread, repeated, and cause significant damage.
+	
+	\item \textbf{Hardware attacks:}
+	\begin{itemize}
+		\item \textbf{Non-invasive attacks:} focus on the MCU's interfaces and environmental information.
+		\item \textbf{Invasive attacks:} destructive attacks requires direct access to the silicon, hence rendering it .
+	\end{itemize}
+\end{itemize}
+
+Hardware attacks are considerably more costly than software attacks, and they are only profitable if they reveal information that leads to a new, widely applicable remote attack.
+
+\subsubsection{Software-Based Attacks}
+
+Software attacks are carried out by executing a piece of code, called \textit{malware}, on the CPU. The malware takes control of the device in order to access its resources (such as its ID, RAM, flash memory content, or peripheral registers) or to modify its functionality. Malware can be injected into the device, or it can already be present as an insider threat within the main application firmware, for example through an unverified or untrustworthy library. Malware comes in many forms and can be very small and easy to hide.
+
+Examples of what malware can do include:
+
+\begin{itemize}
+	\item Modify the device configuration (e.g., option bytes or memory attributes)
+	\item Disable protections
+	\item Read memory and dump its content for firmware and data cloning
+	\item Trace or log device data
+	\item Access cryptographic assets
+	\item Open a communication channel or interface
+	\item Modify or block the device's functionality
+\end{itemize}
+
+Unless the user application is fully trusted, bug-free, isolated, and has no means of communicating with the outside world, software attacks must always be considered.
+
+\paragraph{Malware Injection:} can be delivered through several methods:
+\begin{itemize}
+	\item \textbf{Basic device access (open doors):}
+	\begin{itemize}
+		\item Debug port: JTAG or SWD interface.
+		\item Bootloader: if accessible, it can be used to read/write memory content through any available interface.
+		\item Execution from external memory.
+	\end{itemize}
+	\item \textbf{Application download:}
+	\begin{itemize}
+		\item Firmware update procedure: malware can be transferred instead of a legitimate firmware update.
+		\item OS with the capability to download new applications.
+	\end{itemize}
+	\item \textbf{Weaknesses in communication ports and bug exploitation:}
+	\begin{itemize}
+		\item Execution of data: malware can sometimes be smuggled in as data and executed by exploiting an incorrect boundary check.
+		\item Stack-based buffer overflows, heap-based buffer overflows, jump-to-libc attacks, and data-only attacks.
+	\end{itemize}
+	\item \textbf{Usage of untrusted libraries containing a back door}.
+\end{itemize}
+
+\paragraph{Brute forcing:} This type of attack targets authentication mechanisms based on a shared secret. A secure device may require session authentication before granting access to a service (e.g., in the cloud), and its human-machine interface (HMI) can be targeted by an automated process attempting successive passwords exhaustively. Useful countermeasures include:
+
+\begin{itemize}
+	\item Limiting the number of login attempts with a monotonic counter (implemented with a timer or, if possible, a backup domain).
+	\item Increasing the delay between consecutive login attempts.
+	\item Adding a challenge-response mechanism to defeat automated attempts.
+\end{itemize}
+
+\subsubsection{Hardware Non-Invasive Attacks}
+
+In this type of attack, the attacker attempts to bypass a protection mechanism without causing physical damage, keeping the device functional. Only accessible interfaces and the device's environment are used:
+
+\begin{itemize}
+	\item \textbf{Debug port access:} Accessing the debug port or scan chain through the JTAG or SWD protocol grants access to the device's full internal resources, including CPU registers, embedded flash memory, RAM, and peripheral registers.
+	\item \textbf{Serial port access:} Communication ports can be spied on or used as an entry point into the device.
+	\item \textbf{Fault injection:} clock and power disturbance/glitch attacks use the device outside the operating parameters defined in its datasheet in order to induce malfunctions. A successful attack can alter the program's behavior in various ways, such as corrupting the program state or memory content, stopping process execution (``stuck-at fault''), skipping an instruction, modifying a conditional jump, or granting unauthorized access. Typical threats involve tampering with the clock (freezing or glitching) or the power supply (under/over-voltage or glitching).
+	\item \textbf{Side-channel attacks (SCA):} while firmware is executing, an attacker can observe the device's operating characteristics (power consumption, electromagnetic radiation, temperature, or activity timing). This information can be sufficient to retrieve secret assets such as data values or algorithm implementations. Side-channel attacks are particularly effective against cryptographic devices, as they can reveal the keys used by the system. Simple power analysis (SPA) and differential power analysis (DPA) are typical examples of side-channel attacks exploiting power consumption.
+\end{itemize}
+
+
+\subsubsection{Hardware Invasive Attacks}
+
+The cost of invasive attacks is very high, as all available means are used to extract information from the device, which is typically destroyed in the process. The attacker therefore needs to obtain a substantial number of devices to succeed. These attacks are carried out using expensive equipment, often found only in specialized laboratories, and require a high level of skill, knowledge, and time.
+
+Invasive attacks begin with the removal of the device's package. An initial analysis can be performed without removing the passivation layer; however, investigations involving direct interaction with the device (probing) require its removal. De-packaging can be achieved through chemical etching, drilling, or laser cutting. Once the device is opened, probing or modification attacks become possible. Several ST microcontrollers dedicated to security offer strong robustness against this type of attack.
+
+\begin{itemize}
+	\item \textbf{Reverse engineering:} the goal is to understand the device's internal structure and analyze its functionality. This is a challenging task with modern devices featuring millions of gates. The first step is to build a map of the microcontroller, typically using an optical microscope to produce a high-resolution photograph of the device surface. Deeper layers can then be analyzed after the metal layers have been stripped away by etching.
+	\item \textbf{Reading the data:} using an electron microscope, the data represented by electric charges becomes visible, making it possible to read the entire contents of the device's memory.
+	\item \textbf{Micro-probing and internal fault injection:} micro-probing consists of interacting with the device at the metal-layer level. Thin electrodes are used to establish direct electrical contact with the device's surface, allowing the attacker to observe, manipulate, and interfere with it while it is running.
+	\item \textbf{Device modification:} more sophisticated tools, such as focused ion beam (FIB) workstations, simplify the manual probing of deep metal and polysilicon lines. They can also be used to modify the device's structure by cutting existing interconnection lines or creating new ones, and even new transistors.
+\end{itemize}
+
+The increasing frequency and sophistication of these attacks have highlighted the importance of embedded security and have driven significant investment from both industry and regulatory bodies toward secure-by-design products.
+
+
+\subsection{Overview of the STM32 Security Ecosystem}
+
+To address these challenges, STMicroelectronics provides a comprehensive security ecosystem for the STM32 family of micro-controllers STM32Trust.
+Figure~\ref{fig:STM32Trust} provides an overview of STM32Trust ecosystem.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/st_security_ecosystem.png}
+	\caption{STM32Trust framework}
+	\label{fig:STM32Trust}
+\end{figure}
+The STM32Trust ecosystem is built upon six foundations that answers both industry and regulatory bodies: 
+\begin{itemize}
+	\item \textbf{Security Functions \& Services:} Hardware and software security mechanisms, provides 12 security functions such as secure boot, secure update, isolation and more. 
+	
+	\item \textbf{Standards \& Regulations:} Compliance with international security standards and regulations, enabling developers to design products that meet industry and governmental requirements.
+	
+	\item \textbf{Security Assurance:} Security evaluation and certifications for STM32 products.
+	
+	\item \textbf{ST Partners:} A network of trusted partners providing complementary security solutions, services, and expertise around the STM32 ecosystem.
+	
+	\item \textbf{Developer Resources:} Documentation, application notes, training material, examples, community support, and development tools that facilitate the adoption of embedded security.
+	
+	\item \textbf{Software Security Policies:} ST's secure development lifecycle, vulnerability disclosure process, incident response, and policies governing the development and maintenance of secure software products.
+\end{itemize}
+
+STM32Trust provides developers with a robust, multilevel strategy to enhance security in their new product design.\cite{STM32Trust}.
+Its architecture and security features are presented in detail in Chapter~2.
+
+\section{Project Objectives}
+
+Despite the richness of the STM32 security ecosystem, many developers encounter difficulties when adopting its security features. The available information is often scattered across application notes, user manuals, wiki pages, and community discussions, making it difficult to obtain a clear and unified understanding of the ecosystem. Furthermore, the STM32 security community contains recurring questions and pain points, particularly regarding secure boot, secure firmware update, and the relationships between the various security mechanisms.
+
+The primary objective of this internship was to adopt a user-centric approach to embedded security by analyzing the needs and difficulties expressed by developers in the STM32 security community and transforming these insights into educational resources and practical demonstrations.
+
+To achieve this objective, the internship was organized around the following activities:
+
+\begin{itemize}
+	\item Conduct a documentation and research phase to gain a comprehensive understanding of the STM32 security ecosystem.
+	\item Analyze discussions and recurring questions from the STM32 security forum to identify developers' needs and pain points.
+	\item Produce structured and user-centric articles that address the most common questions and provide a clear learning path through the security ecosystem.
+	\item Develop an IoT demonstration application showcasing the security capabilities offered by STMicroelectronics and illustrating the concepts presented in the documentation.
+	\item Contribute to the support community by participating in security-related discussions and assisting developers.
+\end{itemize}
+
+\section{Kanban project management methodology}
+Selecting the right project management methodology is essential to ensuring the successful execution of a project. Given the continuous and iterative nature of this internship, the Kanban methodology was adopted.
+\subsection{kanban methodology}
+\tab Kanban is a visual project management methodology that focuses on continuous delivery
+without overburdening the development team. It is a popular method in software development for its simplicity and effectiveness \cite{kanban}. 
+
+\subsection{Key Principles of Kanban}
+In this section we present the key principles of Kanban. 
+\begin{itemize}
+    \item \textbf{Visualize the Workflow:} Use a Kanban board to represent all tasks
+    visually, making bottlenecks immediately identifiable and allowing the team to
+    optimize the flow of work.
+
+    \item \textbf{Limit Work in Progress (WIP):} Set explicit limits on the number of
+    tasks in progress at any given time, preventing overload and ensuring steady,
+    focused progress.
+
+    \item \textbf{Focus on Flow:} Aim to create a smooth, uninterrupted flow of tasks
+    through the system, using metrics such as cycle time and throughput to measure
+    and improve performance.
+
+    \item \textbf{Continuous Improvement:} Regularly review the workflow and processes
+    to identify areas for improvement and implement changes incrementally.
+\end{itemize}
+\subsection{Kanban Board }
+A Kanban board is the central tool of this methodology. It consists of columns
+representing the different stages of the workflow, typically \textit{To Do},
+\textit{In Progress}, and \textit{Done}. Tasks are represented as cards that advance
+through these columns as work progresses, providing a real-time overview of project
+status, as illustrated in Figure~\ref{fig:kanbanboard}.
+
+\begin{figure}[htb!]
+   \centering 
+   \includegraphics[width=0.8\textwidth]{img/kanban.png}
+   \caption{A representation of Kanban board}
+   \label{fig:kanbanboard}
+\end{figure}
+\newpage
+\subsection{Benefits of Kanban}
+In this section we present the benefits of Kanban. 
+\begin{itemize}
+    \item \textbf{Improved Efficiency:} Visualizing the workflow and limiting WIP helps
+    identify and eliminate bottlenecks, improving overall throughput.
+
+    \item \textbf{Greater Flexibility:} Kanban allows teams to respond quickly to
+    changing priorities and requirements without disrupting ongoing work.
+
+    \item \textbf{Enhanced Collaboration:} The visual nature of the board fosters
+    clearer communication and better coordination among team members.
+
+    \item \textbf{Continuous Improvement:} Regular retrospectives and workflow reviews
+    encourage teams to incrementally refine their processes and performance.
+\end{itemize}
+
+\newpage
+\subsection{Project Kanban Board}
+The Kanban board shown below in Figure~\ref{fig:pfe_kanbanboard_pfe_tasks} illustrates the project organization during the month of June.
+\begin{figure}[htb!]
+	\centering 
+	\includegraphics[width=0.8\textwidth]{img/pfe_tasks_kanban.png}
+	\caption{A representation of my tasks in a Kanban board}
+	\label{fig:pfe_kanbanboard_pfe_tasks}
+\end{figure}
+\begin{itemize}
+\item The \textbf{All tasks} column represents all the tasks that we currently have and are waiting to work on. 
+\item The \textbf{This Week} column represents the tasks we plan to work on during the current week. 
+\item The \textbf{Today} column represents the tasks we are currently working on. 
+\item The \textbf{Done} column represents the tasks that have been completed.
+\end{itemize}
+\section{Analysis of ST's Community Posts}
+
+As described earlier, the core objective of this internship is to analyze community forums and recurring questions from the STM32 security forum in order to identify users' needs and issues. We first introduce the ST Community, then present the analysis methods that were employed, and finally share the results of the analysis.
+
+\subsection{ST Community}
+
+The ST Community is STMicroelectronics' official online platform, which exists to help customers, partners, employees, students, and technology enthusiasts solve design challenges, share knowledge, and learn about ST products. The community encourages collaboration: ST experts participate, but much of its value comes from users helping one another. It has become one of the largest online community platforms of its kind, with over 100,000 members providing mutual support \cite{stcommunity}. Figure~\ref{fig:stcommunity} represents the ST Community.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/stcommunity.png}
+	\caption{ST Community}
+	\label{fig:stcommunity}
+\end{figure}
+
+The community offers the following features:
+\begin{itemize}
+	\item \textbf{Product forums:} live Q\&A boards where users post technical questions, which are answered by ST support teams and experienced members. Posts can be tagged for better discoverability.
+	\item \textbf{Knowledge base:} curated technical articles and FAQs written by ST experts.
+	\item \textbf{Learning:} online courses, video lessons, and MOOCs (Massive Open Online Courses) created by ST.
+	\item \textbf{Developer news:} technical insights and updates on the latest products and software.
+	\item \textbf{STM32Sidekick:} an official ST chatbot that helps users quickly find relevant technical information, summarize complex documentation (datasheets, reference manuals, application notes, etc.), and obtain direct links to official STM32 resources.
+\end{itemize}
+
+The analysis focuses specifically on the STM32 product forum, and more precisely on the STM32 MCUs Security sub-forum, which contains over 2,170 topics related to security.
+
+Figure~\ref{fig:stcommunitysec} represents the STM32 MCUs Security forum.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/stcommunity_security_forum.png}
+	\caption{STM32 MCUs Security}
+	\label{fig:stcommunitysec}
+\end{figure}
+
+During the analysis, a choice was made to focus only on \textbf{posts related to secure boot and secure firmware update}.
+
+The analysis is divided into two tasks:
+\begin{itemize}
+	\item Collect the community posts related to security.
+	\item Perform the analysis.
+\end{itemize}
+
+\subsection{Community Posts Collection}
+
+During this phase, we relied on an API providing access to the ST Community, called Khoros, to scrape community posts and save them in JSON format. The Khoros API uses embedded SQL in the URL to perform searches and requests, and returns data in JSON format \cite{khoros}.
+
+\newpage
+
+Figure~\ref{fig:khoros_examples} illustrates the queries used to fetch the posts.
+
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{img/khoros_example_queries.png}
+	\caption{Khoros example API queries}
+	\label{fig:khoros_examples}
+\end{figure}
+
+The fetching process is divided into two parts:
+\begin{itemize}
+	\item The first part retrieves the links of all posts containing the term \texttt{sbsfu}; this is achieved through the \textbf{Search} query.
+	\item The second part iterates over each collected link to fetch the post content and format it as JSON; this is achieved through the \textbf{Get posts} query.
+\end{itemize}
+
+Based on this API, we developed a scraper tool using the Python programming language, which allowed us to fetch SBSFU-related posts. A total of approximately 600 posts were collected.
+
+Figure~\ref{fig:scraping_comb} illustrates the result of the scraping tool and how the community posts are saved.
+
+\newpage
+
+\begin{figure}[htb!]
+	\centering
+	\begin{subfigure}[b]{1.0\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{img/scraping_result.png}
+		\caption{First part of the scraped JSON output}
+		\label{fig:scraping1}
+	\end{subfigure}
+	\vspace{0.5cm}
+	\begin{subfigure}[b]{0.7\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{img/scraping_result_2.png}
+		\caption{Second part of the scraped JSON output}
+		\label{fig:scraping2}
+	\end{subfigure}
+	\caption{Scraping result in JSON format}
+	\label{fig:scraping_comb}
+\end{figure}
+
+\subsection{Community Posts Analysis}
+
+For the posts analysis, we iterated on multiple methods to identify the best approach and the best results in terms of user pain points and recurring issues.
+
+\begin{enumerate}[label=\arabic*.]
+	\item \textbf{Analysis with MyriamX (internal ST chatbot):}
+	Posts were split into three groups: zero-reply, unsolved, and solved. A knowledge base was built from this dataset and fed to MyriamX. A 4-step approach was used: rank the most common technical issues, surface unanswered or unresolved questions, analyze porting/customization challenges, and propose articles and FAQs.
+	
+	\textit{Outcome:} Unreliable. MyriamX was overwhelmed by the dataset size (number of posts), resulting in a partial and inconsistent analysis.
+	
+	\item \textbf{Analysis with Claude.}
+	Claude was chosen for its strong reasoning capabilities. The entire dataset (approximately 4~MB) was fed in a single pass, following the same 4-step strategy used with MyriamX.
+	
+	\textit{Outcome:} The results were impressive; however, the analysis was constrained by free-tier usage limits, and there was no way to audit or verify how the conclusions were reached.
+	
+	\item \textbf{Analysis with a custom pipeline.}
+	This was the most elaborate approach, designed to reduce the dataset size and introduce a transparent, tunable scoring system before handing the data off to an AI model. The goal was to reduce the dataset size by keeping only the important posts, making the AI's task easier. Figure~\ref{fig:custom_pipeline} illustrates the architecture of the custom pipeline. It consisted of three phases:
+	
+	\begin{figure}[htb!]
+		\centering
+		\includegraphics[width=0.8\textwidth]{img/custom_pipeline.png}
+		\caption{Analysis with a custom pipeline: architecture}
+		\label{fig:custom_pipeline}
+	\end{figure}
+	
+	\begin{itemize}
+		\item \textbf{Multi-dimensional classification:} posts were classified along four axes:
+		\begin{itemize}
+			\item Status (solved / unsolved / zero-reply)
+			\item SBSFU component: represents ST's SBSFU solutions (7 categories, 85.5\% coverage)
+			\item Theme (19 domain-specific categories, 99.5\% coverage)
+			\item User tags (top 20 tags extracted)
+		\end{itemize}
+		\item \textbf{Weighted Priority Index (WPI):} a score ranging from 0 to 100 was computed for each post, combining status weight (40\%), views weight (20\%), tag popularity (15\%), theme popularity (15\%), and SBSFU popularity (10\%), prioritizing unresolved, high-visibility, and highly relevant posts.
+		\item \textbf{AI analysis and article recommendation:} the top 10 scored posts per theme (approximately 200 posts, a $\sim$34\% reduction from the original 595) were fed to Claude.
+	\end{itemize}
+	
+	\textit{Outcome:} The findings were significantly better than those obtained with the previous methods. However, the approach required significant manual tuning and maintenance, along with iterative adjustment of the scoring system, and some posts still fell outside the scope of any classifier category.
+	
+	\item \textbf{Manual analysis.}
+	Building on the results of the previous analyses, we decided to perform a manual analysis based on an entirely new approach. Only posts from 2025 to 2026 (over 100 posts) were analyzed, since older posts were less relevant: their issues were typically fixed in newer software releases and targeted very old versions.
+	
+	Posts were also categorized according to the STM32 secure boot and secure firmware update solution they related to:
+	\begin{itemize}
+		\item STM32 Legacy SBSFU
+		\item iRoT (immutable Root of Trust) solutions
+		\item Trusted Firmware-M (TF-M)
+		\item Secure Manager
+	\end{itemize}
+	These solutions are described in detail in Chapter~2.
+	
+	\textit{Outcome:} Although this method was more time-consuming, it proved more reliable and allowed us to obtain dependable results and better understand what the community was missing and what it needed.
+\end{enumerate}
+
+\subsection{Analysis Conclusion}
+
+After analyzing the user issues, we present the actions taken in response, in the form of articles and FAQs (Frequently Asked Questions) to be published on the ST Community. In summary, the analysis showed a lack of documentation and hands-on examples, as well as outdated articles and examples. We decided to address these issues as follows (further details are provided in Chapter~3):
+
+\begin{itemize}
+	\item FAQ: SBSFU Legacy
+	\item Article: Porting a CubeMX project to SBSFU Legacy
+	\item Article: TF-M — What's New
+	\item Article: STM32H5 OEMiRoT + OEMuRoT
+	\item Article: Secure memory area pitfalls on the STM32H7
+	\item Article: Introduction to ST's Secure Storage
+	\item Article: Introduction to MCUboot
+	\item Article: How to Get Started with TF-M
+	\item Article: Porting mbedTLS to STM32H5 with Hardware Cryptography
+	\item Article: STM32 AES Byte Ordering — Why Your Encryption/Decryption Doesn't Match the Test Vector
+\end{itemize}
+
+Moreover, we created new TF-M documentation, as the existing documentation was outdated. We also created an internal ST library, called the STM32 Security Offer, containing notes and documentation about STM32 security; an overview of this is provided in Chapter~2.
+
+Finally, we noticed that many users struggle with creating a secure application. We therefore developed an IoT application on an STM32U585 IoT Discovery board, performed threat modeling and security analysis, and then used TF-M, ST's security solution, to secure the application. Further details are provided in Chapter~4.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion} 
+In this chapter, we introduced STMicroelectronics as the host organization, presented the context and motivations behind this internship by showcasing the security challenges in the embedded and IoT field, and provided an overview of ST's security ecosystem. Moreover, we stated the problem statement and defined the objectives for this internship. We also described the Kanban methodology adopted to manage our work throughout the internship.
+
+The following chapter provides the theoretical background necessary to understand the core concepts underlying the STM32 security ecosystem.

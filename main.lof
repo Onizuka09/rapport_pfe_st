@@ -1,0 +1,31 @@
+\babel@toc {english}{}\relax 
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {xchapter}{Project Framework}{3}{chapter.1}%
+\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces Global Presence of STMicroelectronics \cite {stgalance}}}{4}{figure.caption.10}%
+\contentsline {figure}{\numberline {\if@rl \I {2.1}\else \textLR {1.2}\fi }{\ignorespaces STMicroelectronics Product Portfolio \cite {stgalance}}}{5}{figure.caption.11}%
+\contentsline {figure}{\numberline {\if@rl \I {3.1}\else \textLR {1.3}\fi }{\ignorespaces ST Tunisia Site}}{5}{figure.caption.12}%
+\contentsline {figure}{\numberline {\if@rl \I {4.1}\else \textLR {1.4}\fi }{\ignorespaces Organization of the Teams at the STMicroelectronics Tunis Site}}{6}{figure.caption.13}%
+\contentsline {figure}{\numberline {\if@rl \I {5.1}\else \textLR {1.5}\fi }{\ignorespaces Expected number of connected devices worldwide from 2022 to 2034.}}{7}{figure.caption.14}%
+\contentsline {figure}{\numberline {\if@rl \I {6.1}\else \textLR {1.6}\fi }{\ignorespaces Overview of a DDoS attack.}}{8}{figure.caption.15}%
+\contentsline {figure}{\numberline {\if@rl \I {7.1}\else \textLR {1.7}\fi }{\ignorespaces Peak IoT-driven DDoS attack volume by year.}}{9}{figure.caption.16}%
+\contentsline {figure}{\numberline {\if@rl \I {8.1}\else \textLR {1.8}\fi }{\ignorespaces STM32Trust framework}}{14}{figure.caption.19}%
+\contentsline {figure}{\numberline {\if@rl \I {9.1}\else \textLR {1.9}\fi }{\ignorespaces A representation of Kanban board}}{17}{figure.caption.20}%
+\contentsline {figure}{\numberline {\if@rl \I {10.1}\else \textLR {1.10}\fi }{\ignorespaces A representation of my tasks in a Kanban board}}{18}{figure.caption.21}%
+\contentsline {figure}{\numberline {\if@rl \I {11.1}\else \textLR {1.11}\fi }{\ignorespaces ST Community}}{19}{figure.caption.22}%
+\contentsline {figure}{\numberline {\if@rl \I {12.1}\else \textLR {1.12}\fi }{\ignorespaces STM32 MCUs Security}}{20}{figure.caption.23}%
+\contentsline {figure}{\numberline {\if@rl \I {13.1}\else \textLR {1.13}\fi }{\ignorespaces Khoros example API queries}}{21}{figure.caption.24}%
+\contentsline {figure}{\numberline {\if@rl \I {14.1}\else \textLR {1.14}\fi }{\ignorespaces Scraping result in JSON format}}{22}{figure.caption.25}%
+\contentsline {figure}{\numberline {\if@rl \I {15.1}\else \textLR {1.15}\fi }{\ignorespaces Analysis with a custom pipeline: architecture}}{23}{figure.caption.26}%
+\addvspace {10\p@ }
+\contentsline {xchapter}{STM32 security theoretical background}{27}{chapter.2}%
+\contentsline {figure}{\numberline {\if@rl \I {1.2}\else \textLR {2.1}\fi }{\ignorespaces Secure bootloader firmware authentication overview}}{30}{figure.caption.28}%
+\contentsline {figure}{\numberline {\if@rl \I {2.2}\else \textLR {2.2}\fi }{\ignorespaces Secure bootloader jump to user application}}{31}{figure.caption.30}%
+\contentsline {figure}{\numberline {\if@rl \I {3.2}\else \textLR {2.3}\fi }{\ignorespaces Secure firmware update overview}}{33}{figure.caption.31}%
+\contentsline {figure}{\numberline {\if@rl \I {4.2}\else \textLR {2.4}\fi }{\ignorespaces Secure bootloader flash layout 2 slot configuration}}{34}{figure.caption.33}%
+\babel@toc {arabic}{}\relax 
+\babel@toc {french}{}\relax 
+\babel@toc {english}{}\relax 
+\babel@toc {french}{}\relax 
+\babel@toc {arabic}{}\relax 
+\babel@toc {english}{}\relax 

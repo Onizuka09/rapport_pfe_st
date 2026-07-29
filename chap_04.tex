@@ -1,0 +1,123 @@
+\chapter{Testing and Validation}
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction} 
+\tab This chapter presents the testing and validation results for the custom Seabot Yocto distribution. After building and deploying the image, we conducted systematic tests to verify that all core components function correctly on the NVIDIA Jetson Orin hardware.
+
+\section{System Verification}
+\tab Following the image build and flashing process, we performed comprehensive testing to validate the system's core functionality.
+
+\subsubsection{Systemd Service Management}
+\tab We created a test recipe \texttt{systemd-test} to verify systemd operation. This service writes "Hello World" with a timestamp to \texttt{/tmp/test-seabot-service.log}, confirming that service management and logging work properly.
+
+\subsubsection{Virtualization Support}
+\tab Docker functionality was tested using the \texttt{docker-test} recipe, which builds and runs a basic "Hello World" container. This validates that the containerization stack works and is ready for ROS 2 Docker deployments.
+
+\subsubsection{NVIDIA Driver Validation}
+\tab We tested the CUDA toolkit and GPU drivers using several methods:
+
+\begin{itemize}
+	\item \textbf{CUDA Device Query:} Running \texttt{/usr/bin/cuda-samples/deviceQuery} returned \texttt{Result = PASS}, confirming GPU detection works. The output showed the Orin GPU with 512 CUDA cores and 3.6GB memory.
+	
+	\item \textbf{NVIDIA System Management:} The \texttt{nvidia-smi} command successfully displayed GPU performance, temperature, and memory usage.
+	
+	\item \textbf{Jetson Utilities:} \texttt{nvidia-jetson-stats} provided complete hardware monitoring capabilities.
+\end{itemize}
+\newpage
+\subsubsection{ZED Camera Integration}
+\tab - The ZED 2i camera stack was validated using the official diagnostic tool:
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.5\columnwidth]{img/zed2i-orin.png}	
+	\caption{ZED 2i Camera Integrated with NVIDIA Jetson Orin Nano Development Kit}
+	\label{fig:zedorin}
+\end{figure}
+
+\tab - The diagnostic confirmed \texttt{ZED SDK version 5.0.5} with \texttt{CUDA 12.6.68}, and properly detected the ZED 2i camera.
+
+\begin{verbatim}
+root@seabot-orin-nvme:/usr/local/zed# ZED_Diagnostic -c 
+ZED Diagnostic Tool
+
+- Running ZED SDK Diagnostic : OK  
+ZED SDK version: 5.0.5
+CUDA version: V12.6.68
+- Running Processor Diagnostic : OK  
+Processor:   ARMv8 Processor rev 1 (v8l)
+Motherboard:  Jetson, NVIDIA
+Error: unable to open display stic : 50%
+- Running Graphics Card Diagnostic : OK  
+Graphics card:  Orin
+- Running AI Models Diagnostic : OK  
+MULTI CLASS DETECTION is not optimized
+MULTI CLASS MEDIUM DETECTION is not optimized
+MULTI CLASS ACCURATE DETECTION is not optimized
+HUMAN BODY FAST DETECTION is not optimized
+HUMAN BODY MEDIUM DETECTION is not optimized
+HUMAN BODY ACCURATE DETECTION is not optimized
+HUMAN BODY 38 FAST DETECTION is not optimized
+HUMAN BODY 38 MEDIUM DETECTION is not optimized
+HUMAN BODY 38 ACCURATE DETECTION is not optimized
+PERSON HEAD DETECTION is not optimized
+PERSON HEAD ACCURATE DETECTION is not optimized
+REID ASSOCIATION is not optimized
+NEURAL LIGHT DEPTH is not optimized
+NEURAL DEPTH is not optimized
+NEURAL PLUS DEPTH is not optimized
+- Running Camera Test Diagnostic : OK  
+Camera: ZED 2i
+Firmware: 1523
+- Running Devices Diagnostic : Warning
+No GMSL driver found. USB camera are not impacted by this.
+USB Bandwidth:  OK
+- Running Log Kernel Trace (for ZED X) Diagnostic : OK  
+\end{verbatim}
+
+\newpage
+
+\subsubsection{ROS 2 Camera Streaming}
+
+\tab - We tested the ZED ROS 2 wrapper by running:
+\begin{verbatim}
+	ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2i
+\end{verbatim}
+\vspace{2mm}
+\tab - Topic verification on a host system confirmed ROS 2 communication works:
+
+\vspace{2mm}
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.8\columnwidth]{img/ros_list.png}	
+	\caption{ROS 2 available topics }
+	\label{fig:ros2t}
+\end{figure}
+\newpage
+
+\tab - RViz2 successfully displayed the camera stream from this \texttt{ros} topic:
+\begin{verbatim}
+	/zed/zed\_node/left\_raw/image\_raw\_color
+\end{verbatim}
+
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=1\columnwidth]{img/rivz2_test.png}	
+	\caption{Rivz2 output}
+	\label{fig:rviz2out}
+\end{figure}
+\newpage
+\section{Boot Time Performance}
+
+\tab We used the \texttt{grabserial} tool Boot time for measurement:
+\begin{verbatim}
+	grabserial -d /dev/ttyUSB0 -b 115200 -t
+\end{verbatim}
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=1\columnwidth]{img/grabserial.png}	
+	\caption{Grabserial Output}
+	\label{fig:grs}
+\end{figure}
+\tab Our custom image boots in \texttt{38s}, compared to \texttt{45s} for the standard Ubuntu distribution. Given the optimization work completed in the available time, this represents good progress, though further improvements are possible.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+\tab The testing phase confirms that the custom Seabot distribution operates correctly on the target hardware. All essential components: system services, NVIDIA GPU support, ZED 2i camera integration, and ROS 2 communication, function as expected. While there is more work to be done, the current implementation provides a solid foundation for an embedded Linux distribution. The system meets the core requirements and demonstrates the viability of our custom Yocto-based approach.

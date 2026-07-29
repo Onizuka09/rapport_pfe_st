@@ -1,0 +1,99 @@
+
+%========= File containing the main LaTex document ========%
+%                                                          %
+% Copyright (C) ISI - All Rights Reserved                  %
+% Proprietary                                              %
+% Written b												   %
+%                                                          %
+% @author: Moktar SELLAMI                       		   %
+% @linkedin:            %
+%==========================================================%
+
+\documentclass[pfe, titlesmallcaps]{./tpl/isipfe}
+
+% To enable links of references uncomment the line below
+%\usepackage{hyperref}
+
+\input{./tpl/new_commands}
+
+\usepackage[english]{babel}
+\usepackage{enumitem}
+\usepackage{tableau}
+\usepackage{multirow}
+\usepackage{pdfpages}	
+\usepackage{color, colortbl}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[colorlinks]{hyperref}	
+\definecolor{Gray}{gray}{0.9}
+\addto\captionsenglish{
+  \renewcommand{\contentsname}%
+    {Table of contents}%
+}
+
+\begin{document}
+    \input{global_config}
+    
+    \frontmatter
+        
+        \input{tpl/cover_page}
+        \include{blank}
+        \include{tpl/cover_page_black}
+
+
+		\include{tpl/signatures.tex}        
+        \setcounter{page}{0}
+        
+        \input{dedicaces}
+        \thispagestyle{frontmatter}
+        \input{remerciement}
+        \thispagestyle{frontmatter}
+        
+        \setcounter{secnumdepth}{3}
+        \setcounter{tocdepth}{2}
+        \dominitoc
+        \hypersetup{linkcolor=black}
+        \tableofcontents
+        \adjustmtc
+        \thispagestyle{frontmatter}
+        
+        \listoffigures
+        \thispagestyle{frontmatter}
+        
+         % ===== ADD ACRONYMS HERE =====
+        \input{acronymes}
+        \thispagestyle{frontmatter}
+        % =============================
+        
+      
+    \mainmatter
+ 		\input{introduction}
+ 		\adjustmtc     
+  		\clearpage
+        
+   		\input{chap_01}
+    	\clearpage
+
+        \input{chap_02}
+        \clearpage
+       % \input{chap_03}
+        %\clearpage
+        
+        %\input{chap_04}
+        %\clearpage
+      
+        % \input{conclusion}
+        % \clearpage
+
+     \renewcommand{\bibname}{Bibliography} 
+         \bibliographystyle{./tpl/IEEEtran}
+         \nocite{*}
+        \bibliography{biblio}
+        %%%%% update the biblio.bib file to get the bibliography section
+       
+       \backmatter
+        \input{./tpl/resume}
+       
+  
+\end{document}

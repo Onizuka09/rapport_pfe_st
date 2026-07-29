@@ -1,0 +1,236 @@
+\chapter{STM32 security theoretical background}
+
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction} 
+As we previously expressed in the previous chapter, security has evolved from a supplementary feature into a fundamental and non-negotiable requirement.
+Protecting MCUs is crucial, a single compromised device can lead to large-scale attacks, intellectual property theft, privacy breaches, or even physical safety hazards in critical infrastructures.
+In this chapter we will focus on the ST security offer:
+\begin{itemize}
+	\item basic security concepts. 
+	\item the laws, standards and certification schemes that are shaping the embedded systems field and impacting devices. 
+	\item ST security ecosystem  
+	\item ST security features 
+	
+\end{itemize}
+
+\section{Basic security concepts}
+
+Secure boot secure firmware update become a baseline for modern embedded and connected devices. It's a preventive solution, that prevents catastrophes (a malicious actor having access to critical devices, cars, medical devices, …).  
+\subsection{Cryptography Fundamentals}
+
+Cryptography is a fundamental component of information security. It uses mathematical algorithms to protect data and provide the following security services:
+
+\begin{itemize}
+	\item \textbf{Confidentiality:} Protects sensitive information from unauthorized access using \textbf{encryption}.
+	\item \textbf{Integrity:} Ensures data has not been modified using \textbf{hash functions}, \textbf{MACs}, or \textbf{digital signatures}.
+	\item \textbf{Authentication:} Verifies the identity of a user or the origin of data using \textbf{MACs} or \textbf{digital signatures}.
+	\item \textbf{Non-repudiation:} Prevents a sender from denying the authenticity of a message using \textbf{digital signatures}.
+\end{itemize}
+
+Cryptographic Primitives
+
+\begin{itemize}
+	\item \textbf{Hash Functions:} Generate a fixed-size digest used to verify data integrity.
+	\item \textbf{Symmetric Cryptography:} Uses a single shared key for encryption and decryption (e.g., AES). It is fast and suitable for protecting data at rest or in transit.
+	\item \textbf{Asymmetric Cryptography:} Uses a public/private key pair for key exchange, authentication, and digital signatures (e.g., RSA, ECC).
+	\item \textbf{MAC (Message Authentication Code):} Verifies both data integrity and authenticity using a shared secret key.
+	\item \textbf{Digital Signature:} Provides integrity, authentication, and non-repudiation using asymmetric cryptography.
+	\item \textbf{RNG (Random Number Generator):} Generates cryptographically secure random values for keys, nonces, and other security operations.
+\end{itemize}
+
+For STM32 devices, STMicroelectronics provides both hardware accelerators and software libraries to support cryptographic operations. Hardware accelerators offload cryptographic computations from the CPU, improving both performance and security:
+
+\begin{itemize}
+	\item \textbf{AES/CRYP peripheral:} Accelerates symmetric encryption algorithms (AES-ECB, CBC, CTR, GCM, etc.).
+	\item \textbf{PKA (Public Key Accelerator):} Accelerates asymmetric algorithms such as RSA, ECDSA, and ECDH.
+	\item \textbf{Hardware RNG:} Generates true random numbers for cryptographic operations.
+	\item \textbf{HASH accelerator:} Supports hash functions such as MD5, SHA-1, SHA-256, and others.
+\end{itemize}
+
+In addition to hardware acceleration, ST offers software cryptographic libraries that complement and extend the hardware capabilities:
+
+\begin{itemize}
+	\item \textbf{STM32Cryptolib:} A proprietary STMicroelectronics library providing a comprehensive set of cryptographic functions optimized for STM32 microcontrollers. It supports symmetric encryption (AES, DES, etc.), hash functions (SHA-1, SHA-256, MD5), MAC algorithms (HMAC, CMAC), and asymmetric cryptography (RSA, ECC). The library provides high-level APIs and can leverage hardware accelerators when available for improved performance.
+	
+	\item \textbf{mbedTLS:} An open-source, portable SSL/TLS library that includes a lightweight cryptographic library. It is widely adopted in embedded systems due to its small footprint and ease of integration. mbedTLS supports a full range of cryptographic primitives and protocols, including TLS/DTLS, X.509 certificates, and secure communication channels. STM32 developers often use mbedTLS alongside STM32Cryptolib or hardware accelerators to build secure IoT applications.
+\end{itemize}
+
+Cryptography is the backbone of the security without it we cannot ensure the system protection.
+
+\subsection{Secure bootloader overview}
+The first code that gets executed; it must not be bypassed. 
+%A secure bootloader must always be ensured  This is a unique boot-entry security feature in STM32 products that allows the STM32 MCUs to boot from a designated address in flash memory.
+The secure bootloader offers these features:
+\begin{itemize}
+	\item Firmware signature authentication and verification
+	\item Secure firmware update
+	\item Integrity checking
+	\item Anti-rollback
+	\item Key protection
+\end{itemize}
+
+Figure~\ref{fig:securebootloaderfirwmareauthoverview} illustrates the flash layout of a secure bootloader and firmware authentication and verification process. 
+\begin{figure}[htb!]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/secure_bootloader_firwmare_auth_overview}
+	\caption{Secure bootloader firmware authentication overview}
+	\label{fig:securebootloaderfirwmareauthoverview}
+\end{figure}
+The MCU flash layout is split into sections:
+\begin{itemize}
+	\item Secure bootloader code area (has its own vector table + secure key)
+	\item Application code area (has its own vector table)
+	\item The application image includes a metadata section ( image header) generated by the user containing information about the application, such as:
+	\begin{itemize}
+		\item A metadata signature
+		\item Application size
+		\item Application hash
+		\item Other information
+	\end{itemize}
+\end{itemize}
+
+The metadata is used by the bootloader to validate and authenticate the user application. The authentication process done by the secure bootloader is as follows:
+\begin{enumerate}[label=\arabic*.]
+	\item Signature generation (metadata) by the user before firmware install to the flash memory:
+		\begin{enumerate}[label=\arabic*.]
+			\item Calculate the application firmware hash (digest 1).
+			\item Calculate the hash of digest 1 plus other metadata (FW size, etc.) (digest 2).
+			\item Sign digest 2 using the private key (metadata signature).
+			\item Store the metadata and metadata signature in FLASH.
+		\end{enumerate}
+	\item Signature authentication (performed by the secure bootloader):
+		\begin{enumerate}[label=\arabic*.]
+			\item Decrypt the metadata signature using the public key.
+			\item  Verify the metadata hash (compare the hashes), indicated by (1) in the bootloader architecture figure~\ref{fig:securebootloaderfirwmareauthoverview}.
+			\item Verify the firmware digest by comparison, indicated by (2) in the bootloader architecture figure~\ref{fig:securebootloaderfirwmareauthoverview}.
+			\item Jump to the user application if the comparison result is OK.
+		\end{enumerate}
+\end{enumerate}
+
+\paragraph{Secure boot sequence}
+Both the application and the secure boot code have separate vector tables. Figure~\ref{fig:securebootloaderjumping} illustrates the system flash layout and the associated boot sequence. The system begins execution at the secure bootloader reset vector, from which control is transferred to the secure bootloader code. Upon successful authentication, the secure bootloader passes execution to the user application reset vector, which subsequently branches to the user application code.
+
+\begin{figure}[!tbh]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/secure_bootloader_jumping}
+	\caption{Secure bootloader jump to user application}
+	\label{fig:securebootloaderjumping}
+\end{figure}
+
+\newpage
+\subsection{Secure firmware update overview}
+Secure updates are especially needed in IoT devices, for:
+\begin{itemize}
+	\item Bug fixing
+	\item Updating to a new firmware version
+	\item Adding new features
+\end{itemize}
+
+With the advantages the secure update adds, it creates another attack surface for the system:
+\begin{itemize}
+	\item Malware injection through the update
+	\item Firmware content could be jeopardized or leaked
+	\item Device firmware could be downgraded to an older, vulnerable version (rollback attack)
+\end{itemize}
+
+The secure firmware update, ensures the confidentiality during the upload and features anti-rollback mechanism.
+
+
+Usually, the firmware update process is split into three steps:
+\begin{enumerate}[label=\arabic*.]
+	\item \textbf{Firmware download:} performed by the user application, which stores the incoming firmware in a dedicated download slot.
+	\item \textbf{Firmware install:} the downloaded firmware is verified.
+	\item \textbf{Firmware update:} the verified firmware is copied to the primary slot.
+\end{enumerate}
+
+For now, we will focus on the last two steps, as illustrated in Figure~\ref{fig:securefwupdate}. The firmware is now encrypted using a symmetric key to ensure its confidentiality. This key is stored in a secure area. The user application handles the download process of the encrypted firmware and stores it in a dedicated slot (a region in flash memory). The secure bootloader then decrypts the downloaded firmware and authenticates it, following the same process described previously, this corresponds to the firmware install step.
+
+According to the update algorithm used, the new firmware is then installed in a location in flash memory reserved for the main application, the flash layout architecture will be explained later. The update strategy can either be a \textit{swap}, where the new and old firmware versions exchange locations, or an \textit{overwrite}, where the new firmware directly replaces the old one.
+
+An important step that is not shown in the diagram is the version check, performed before jumping to the user application.\\
+One thing to note that the firmware download code doesn't necessary have to be part of the application code, this is just an example. it can be just a standalone code that resides in a separate region. 
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.5\linewidth]{img/secure_fw_update}
+	\caption{Secure firmware update overview}
+	\label{fig:securefwupdate}
+\end{figure}
+
+
+\paragraph{Secure Bootloader flash layout}
+
+A secure bootloader requires a dedicated Flash memory organization to store the bootloader, firmware images, and application data. Figure~\ref{fig:securebootloaderflashlayout} illustrates an example of a Flash memory layout using a dual-slot configuration.
+
+Two Flash layout configurations are commonly used:
+
+\begin{itemize}
+	\item \textbf{Single-slot configuration:} The device contains only one firmware image. During an update, the new firmware is temporarily downloaded into RAM before replacing the existing application. Since only one firmware image is stored in Flash, rollback to a previous version is not possible.
+	
+	\item \textbf{Dual-slot configuration:} The device stores two firmware images, allowing rollback if an update fails. One slot serves as the \textit{primary slot}, which contains the running application, while the second slot is used as the \textit{download slot} for the new firmware. After the new image is verified, it can replace the primary image while preserving the previous version for recovery if necessary.
+\end{itemize}
+
+Each slot can be further partitioned depending on the application requirements. Typical regions include the user application, persistent user data, secure configuration data, cryptographic assets, and other application-specific storage areas.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.5\linewidth]{img/secure_bootloader_flashLayout}
+	\caption{Secure bootloader flash layout 2 slot configuration}
+	\label{fig:securebootloaderflashlayout}
+\end{figure}
+\newpage
+\subsection{Provisioning}
+Provisioning is the process where the user installs the necessary configurations and secrets into flash before installing the bootloader and the user application. These secrets are installed in a specified region and defined by the user as secure.
+ST provides tools to help with this:
+
+- STM32CubeProgrammer's Package Creator: A tool for creating provisioning packages.
+- STM32Programmer: A tool for programming the device.
+
+Other methods, such as SFI (Secure Firmware Install), are used and will be discussed in later documents.
+
+\subsection{Root of Trust (RoT)}
+Root of trust: is a first stage of a secure boot process.
+It defines a unique entry boot address, makes the boot process authenticated, and the bootloader code is placed in an immutable (ROM or locked flash).
+A RoT of trust support these services:
+\begin{itemize}
+	\item Secure boot
+	\item Secure firmware update
+	\item Secure runtime services
+	\item Cryptographic services
+	\item Secure Provisioning and Firmware Installation  
+\end{itemize}
+A RoT enables a multi-stage secure boot process, where each stage authenticates the next, this is called chain of trust.
+The presence of immutable secure boot code is the defining requirement of a RoT.
+
+\section{Certifications, LAWS and standards}
+
+The security ecosystem is being shaped by laws and standards, in a race to have a standard and unified architecture to protect consumer products. The EU is the forefront of this movement the CRA  regulation. 
+\subsection{ Cyber Resilience Act (CRA)} 
+The EU Cyber Resilience Act: is a regulation entered into force on December 10, 2024, with a compliance deadline of December 11, 2027. The CRA is mandatory and targets digital products and services with digital elements, aiming to ensure the security of these products throughout their lifecycle.
+
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/cra_intro}
+	\caption{CRA overview}
+	\label{fig:craintro}
+\end{figure}
+
+
+The CRA provides a framework for businesses to ensure their products are secure by design and remain secure throughout the products life cycle.  
+The CRA relies on 4 pillars :
+\begin{itemize}
+\item Secure by design: products must be designed with security from the beginning and with minimal vulnerabilities "no product with a known exploitable vulnerability can be placed on the market". This involves conducting a cybersecurity risk assessment to identify potential threats and defining the necessary security requirements    
+\item Conformity: products must be assessed against essential requirements through self assessment or third-party audit depending on the product classification. This will issue an EU declaration of conformity and affix CE marking.  
+\item Vulnerability handling: Setup process and practices to handle vulnerabilities throughout the product life cycle.  
+\item Maintenance: Support period of at least 5 years after the last sale, Security updates for minimum 10 years.  
+\end{itemize}
+
+\subsection{ARM security platform architecture}
+
+ARM being a pioneer in computer security, introducing PSA platform security architecture\cite{psa} is standard for IoT security introduced by ARM. It was built to include an array of specifications such as threat models, security analyses, hardware and firmware architecture specifications, trusted execution environemnet specification and open source reference implemtation.
+
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion} 
+This chapter has detailed the operational blueprint for our platform, covering actor identification, requirement specifications, and system workflows. The analysis confirms that the defined architecture and functionalities align with the project's core objectives. In the following chapter, we will transition to implementation, presenting the hardware material used, technical framework for the solution.

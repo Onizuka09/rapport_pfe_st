@@ -1,0 +1,324 @@
+\chapter{Work Environment and Implementation}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction} 
+\tab The success of any project depends on the stage of implementation used to guarantee an accurate achievement of the project. Therefore, throughout this chapter, we focus on the implementation of our application and provide screen prints of the interfaces.
+\section{Hardware Material}
+\subsection{Computer}
+The development and build environment for this project was hosted on a personal computer with the following specifications:
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=1\columnwidth]{img/myLaptop.png}
+	\caption{My home computer}
+	\label{fig:hcp}
+\end{figure}
+\newpage
+\subsection{NVIDIA Jetson Orin Nano \cite{nvidiajw}}
+The target deployment platform for the custom Yocto distribution is the NVIDIA Jetson Orin Nano developer kit. This embedded system provides the computational power required for underwater robotic applications.
+\begin{itemize}
+	\item \textbf{GPU:} 512-core NVIDIA Ampere architecture
+	\item \textbf{CPU:} 6-core ARM Cortex-A78AE v8.2
+	\item \textbf{RAM:} 4 GB LPDDR5
+	\item \textbf{Storage:} 1 TB NVMe SSD
+\end{itemize}
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.35\columnwidth]{img/nvdia.jpg}
+	\caption{NVIDIA Jetson Orin Nano developer kit}
+	\label{fig:nvd}
+\end{figure}
+
+
+\subsection{ZED 2i Camera \cite{zed2iw}}
+The ZED 2i stereo camera was integrated for underwater vision and perception tasks. The camera was used for testing the image.
+\begin{itemize}
+	\item \textbf{Type:} Stereo depth sensing camera
+	\item \textbf{Resolution:} 2x 3840x1080 (side-by-side)
+	\item \textbf{Interface:} USB 3.0
+	\item \textbf{Features:} Built-in IMU, water-resistant design
+\end{itemize}
+\newpage
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.35\columnwidth]{img/Zed2ifacedawn.png}
+	\caption{ZED 2i Camera}
+	\label{fig:zed2i}
+\end{figure}
+\subsection{FTDI USB-to-serial converter}
+An FTDI USB-to-serial converter was used for early stage development to see the boot log and communicate with the nvidia jetson board.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.35\columnwidth]{img/ftdi.jpg}
+	\caption{FTDI USB-to-serial converter}
+	\label{fig:ftdi}
+\end{figure}
+
+\newpage
+\section{Software Tools}
+
+\subsection{Development Environment}
+The following tools constituted the primary development and build environment for creating the custom Yocto distribution.
+
+\textbf{Visual Studio Code:} Used as the primary code editor for writing recipes, configuration files, and scripts. Its integrated terminal and extension ecosystem streamlined the development workflow.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.35\columnwidth]{img/62a79050e42d729d928b1756.png}
+	\caption{Visual Studio Code}
+	\label{fig:vsc}
+\end{figure}
+
+\textbf{Git:} Employed for version control of the custom Yocto layer, recipes, and configuration files, ensuring proper tracking of changes throughout the project lifecycle.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.35\columnwidth]{img/Git-logo-orange.png}
+	\caption{Git Version Control}
+	\label{fig:git}
+\end{figure}
+
+\textbf{Docker:} Served as the isolated build environment for the Yocto project, providing a consistent and reproducible foundation for compiling the custom Linux distribution.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.25\columnwidth]{img/docker.png}
+	\caption{Docker Container Platform}
+	\label{fig:dk}
+\end{figure}
+\newpage
+\textbf{Kitty Terminal:} Used as the primary terminal emulator for running Yocto build commands and interacting with the development environment due to its performance and feature set.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.25\columnwidth]{img/kitty.png}
+	\caption{Kitty Terminal Emulator}
+	\label{fig:kt}
+\end{figure}
+
+\textbf{SSH:} Enabled remote access to the NVIDIA Jetson Orin device for deployment, testing, and debugging of the custom-built image.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.25\columnwidth]{img/ssh.png}
+	\caption{SSH Remote Access}
+	\label{fig:ssh}
+\end{figure}
+
+\subsection{Programming Languages}
+The development of Yocto recipes and system configurations utilized these programming and scripting languages.
+
+\textbf{Bash:} The primary shell and scripting language for creating custom bitbake classes, initialization scripts, and automation tasks within the Yocto build system.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.18\columnwidth]{img/bash.png}
+	\caption{Bash Shell}
+	\label{fig:bsh}
+\end{figure}
+
+\textbf{Python:} Extensively used for writing complex Yocto recipes, custom bitbake tasks, and system configuration scripts that required more advanced logic than shell scripting could provide.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.14\columnwidth]{img/python3.png}
+	\caption{Python Programming Language}
+	\label{fig:py}
+\end{figure}
+
+\subsection{Yocto \cite{YoctoWe}}
+\tab The Yocto Project is a Linux Foundation collaborative open source project whose goal is to produce tools and processes that enable the creation of Linux distributions for embedded and IoT software that are independent of the underlying architecture of the embedded hardware.
+In this project we are using Yocto \texttt{scrathgap} release.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.14\columnwidth]{img/yocto.png}
+	\caption{Yocto}
+	\label{fig:yc}
+\end{figure}
+
+
+\begin{table}[!h]
+	\centering
+	\begin{tabular}{|p{0.2\linewidth}|p{0.75\linewidth}|}
+		\hline
+		\textbf{Term} & \textbf{Description} \\
+		\hline
+		Bitbake & The core build engine and task executor of the Yocto Project. It processes metadata and manages the build process. \\
+		\hline
+		Metadata & Collection of all configuration files, recipes, and classes that define how to build a Linux distribution. \\
+		\hline
+		Recipes (.bb) & Files that contain information about building a specific software package, including dependencies, source locations, and build instructions. \\
+		\hline
+		Classes (.bbclass) & Files containing common functionality and settings that can be inherited and shared across multiple recipes. \\
+		\hline
+		Configuration (.conf) & Files that define global build settings, machine-specific configurations, and distribution policies. \\
+		\hline
+		Layer & A collection of related recipes, classes, and configurations organized in a directory structure. \\
+		\hline
+	\end{tabular}
+	%\caption{Yocto Project Key Terminology}
+	\caption{Yocto Project Key Terminology}
+	
+	\label{tab:yocto-terms}
+\end{table}
+
+\subsection{ROS2 \cite{Ros2w}}
+\tab ROS2 (Robot Operating System 2) is a framework for developing robotic applications, providing tools, libraries, and conventions for complex robot behavior. In this project, ROS 2 Humble is deployed within Docker containers to manage the robotic software stack of the seabot robot. 
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.5\columnwidth]{img/ros2.png}
+	\caption{ROS2}
+	\label{fig:ros}
+\end{figure}
+
+\subsection{Rviz \cite{rvizw}}
+\tab RViz2 is the ROS 2 visualization tool that provides a 3D environment for debugging and monitoring robotic systems. It is used in this project to visualize stereo camera feeds from the ZED 2i.
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.5\columnwidth]{img/rviz2.png}
+	\caption{Rviz}
+	\label{fig:rvz}
+\end{figure}
+
+\newpage
+\section{Implementation}
+\subsection{Work Environment Setup}
+\begin{enumerate}
+	\item[1] \textbf{Install Prerequisites:}
+	\begin{enumerate}
+		\item[--] Install system dependencies: \texttt{git}, \texttt{curl}, \texttt{tar}
+		\item[--] Install \texttt{vcstool} using: \texttt{scripts/setup\_vcstool.sh}
+		\item[--] Install Docker and Docker Compose
+	\end{enumerate}
+	
+	\item[2] \textbf{Setup Project Environment:}
+	\begin{enumerate}
+		\item[--] Clone the repository
+		\item[--] Source the helper script: \texttt{source scripts/setup-helper.sh}
+		\item[--] Run the project setup: \texttt{scripts/setup-project.sh}
+		\item[--] In a separate terminal, run: \texttt{docker compose watch} (for file synchronization)
+		\item[--] In another terminal, run: \texttt{cd docker \&\& docker compose run --rm yocto-builder}
+	\end{enumerate}
+\end{enumerate}
+
+\subsection{Seabot Distribution Overview}
+Seabot is a custom Yocto distribution layer specifically designed for the NVIDIA Jetson Orin 4GB platform.
+
+\begin{itemize}
+	\item \textbf{Distribution:} \texttt{seabot}
+	\item \textbf{Target:} \texttt{nvidia-jetson-orin-4gb}
+	\item \textbf{Configuration:} Set in \texttt{local.conf}:
+	\begin{verbatim}
+		DISTRO = "seabot"
+		MACHINE = "seabot-orin-nvme"
+	\end{verbatim}
+\end{itemize}
+
+\paragraph{Core Features}
+\begin{itemize}
+	\item \textbf{Init System:} systemd
+	\item \textbf{Package Manager:} Debian packages (deb)
+	\item \textbf{Kernel:} linux-jammy-nvidia-tegra
+	\item \textbf{Key Features:} virtualization, multiarch, USB gadget, OpenGL
+\end{itemize}
+
+\paragraph{System Configuration}
+\begin{itemize}
+	\item \textbf{Default User:} seabot
+	\item \textbf{Password:} orin (SHA-512 encrypted)
+	\item \textbf{Package Server:} Configurable DEB repository server
+	\item \textbf{Optimizations:} Minimal footprint by excluding unnecessary packages (WiFi, Bluetooth)
+\end{itemize}
+\subsection{Machine Support}
+Currently supports one machine configuration:
+\begin{itemize}
+	\item \texttt{seabot-orin-nvme} - NVIDIA Jetson Orin 4GB with NVMe boot
+	\item Includes custom partition layout with 4GB swap space
+	\item Based on Tegra BSP layer configuration \texttt{p3767-0004}
+\end{itemize}
+
+\subsection{Seabot Image Configuration}
+The seabot-layer provides a custom \texttt{seabot-image} based on the seabot distribution, structured through modular include files.
+
+\paragraph{Image Architecture}
+The image is organized under \texttt{meta-seabot-orin/recipes-core/images/} with a main recipe file and modular includes for specific functionalities.
+
+\paragraph{Core Functionalities}
+\begin{itemize}
+	\item \textbf{Base Image (\texttt{image-seabot-base.inc})}: Core system configuration with \texttt{IMAGE\_FSTYPES += "tegraflash tar.gz"} for flash-ready image generation
+	\item \textbf{Flash Support}: Generates \texttt{tegraflash} compatible tar.gz archives for deployment
+\end{itemize}
+
+\paragraph{System Services}
+\begin{itemize}
+	\item \textbf{Network (\texttt{network-config.inc})}: Dropbear SSH server and Netplan for dual interface management (Ethernet + USB)
+	\item \textbf{User Management (\texttt{seabot-extrausers.inc})}: Root user configuration via extrausers class
+	\item \textbf{Virtualization (\texttt{virtualization.inc})}: Docker and Docker Compose runtime
+	\item \textbf{Power Management (\texttt{seabot-power-manager.inc})}: \texttt{nvpower} utility integration
+\end{itemize}
+
+\paragraph{Hardware Acceleration}
+\begin{itemize}
+	\item \textbf{GPU Support (\texttt{seabot-acceleration.inc})}: Full CUDA toolchain, drivers, and libraries
+	\item \textbf{Camera Integration}: NVIDIA L4T multimedia, GStreamer, and UVC libraries for ZED2i support
+	\item \textbf{GPU-Enabled Docker}: NVIDIA Docker configuration for containerized GPU access
+\end{itemize}
+
+\paragraph{Development Tools}
+\begin{itemize}
+	\item \textbf{Package Management (\texttt{seabot-pkg-conf-base.inc})}: DEB repository configuration for remote package installation
+	\item \textbf{System Tools (\texttt{seabot-tools.inc})}: Git, Vim, I2C utilities, jetson-stats, and disk management tools
+	\item \textbf{Swap Management (\texttt{jetson-swap-image.inc})}: Swap file creation and management utilities
+	\item \textbf{USB Ethernet (\texttt{usb-ethernet.inc})}: USB gadget Ethernet drivers and libraries
+\end{itemize}
+
+\section{Building The image}
+The custom Seabot image is built using the Bitbake build system with the following command:
+
+\begin{verbatim}
+	bitbake image-seabot
+\end{verbatim}
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=1\columnwidth]{img/bitbake.png}
+	\caption{Bitbake command}
+	\label{fig:btc}
+\end{figure}
+\section{Flashing Procedure}
+
+The generated \texttt{tegraflash} tar file is used to deploy the image to the NVIDIA Jetson device.
+
+\subsection{Preparation}
+\begin{enumerate}
+\item[1] Put the device in recovery mode by shorting pins 9 \& 10 (FC\_REC to GND)
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.5\columnwidth]{img/recovery_mode.png}
+	\caption{Recovery mode}
+	\label{fig:rec1}
+\end{figure}
+\item[2] Connect the device via USB-C to the host computer
+\begin{figure}[!h]
+	\centering
+	\includegraphics[width=0.5\columnwidth]{img/rec_mode2.png}
+	\caption{Connecting the device via USB-C}
+	\label{fig:rec2}
+\end{figure}
+\item[3] Run the udev rules script: \texttt{./scripts/setup-udev-rules}
+\end{enumerate}
+
+\subsection{Extraction and Verification}
+\begin{enumerate}
+\item[1] Extract the flash archive:
+\begin{verbatim}
+tar xvf project/yocto-buildir/tmp/deploy/images/seabot-orin-nvme/\
+image-seabot-seabot-orin-nvme.rootfs.tegraflash.tar.gz -C tmp
+\end{verbatim}
+\item[2] Verify recovery mode detection:
+\begin{verbatim}
+lsusb | grep "NVIDIA Corp. APX"
+\end{verbatim}
+\end{enumerate}
+
+\subsection{Flashing}
+\begin{enumerate}
+\item[1] Navigate to extracted directory: \texttt{cd tmp}
+\item[2] Execute the flash utility: \texttt{./initrd-flash}
+\item[3] For subsequent updates, skip bootloader: \texttt{./initrd-flash --skip-bootloader}
+\end{enumerate}
+\newpage
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion} 
+\tab In this chapter, we've provided an overview of the tools we used in the different stages of our project implementation. We have also described our work environment and the tasks we completed to ensure a smooth and efficient implementation. In the next chapter we will see the tests that has been performed.
