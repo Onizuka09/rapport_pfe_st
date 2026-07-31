@@ -88,6 +88,21 @@ Khoros.com. Khoros. 2026. Available on: \url{https://khoros.ai/developer/}
   Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
 
+\bibitem{psa}
+\BIBentryALTinterwordspacing
+ARM. Psa platform security architecture. 2026. Available on:
+  \url{https://developer.arm.com/documentation/101892/0100/Security---Platform-Security-Architecture}
+  Accessed March 12, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{trutzone}
+\BIBentryALTinterwordspacing
+STMicroelectronics. Introduction to arm® trustzone® features on stm32l5,
+  stm32u5, and stm32u3 mcus. 2026. Available on:
+  \url{(https://www.st.com/resource/en/application_note/an5347-introduction-to-arm-trustzone-features-on-stm32l5-stm32u5-and-stm32u3-mcus-stmicroelectronics.pdf}
+  Accessed March 12, 2026.
+\BIBentrySTDinterwordspacing
+
 \bibitem{nistan4230}
 \BIBentryALTinterwordspacing
 STMicroelectronics{{{}}}. Application note an4230 -- stm32 microcontroller

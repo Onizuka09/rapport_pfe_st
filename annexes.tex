@@ -1,2 +1,129 @@
-\chapter*{Annexes}
+\chapter{Appendix}
+\addcontentsline{toc}{section}{Introduction}
 
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+This appendix provides supplementary information that supports the concepts presented throughout this report. It includes background material on the STM32 bootloader architecture and the Arm Cortex\textsuperscript{\textregistered}-M modes of operation, which are referenced in the main chapters but are not essential to the core discussion.
+
+\section{Bootloader Overview}
+
+This section provides a brief introduction to bootloaders and their role in embedded systems. It then presents the Flash memory organization commonly found on STM32 microcontrollers, followed by an overview of the ST System Bootloader and its different implementations across STM32 device families.
+
+\subsection{STM32 Flash Memory Organization}
+\label{sec:flash_mem_org}
+Although the exact Flash memory organization depends on the STM32 family, device series, and Flash size, most STM32 microcontrollers share a common structure:
+
+\begin{itemize}
+	\item \textbf{Flash Banks:} Depending on the device, the internal Flash memory may be divided into one or two independent Flash banks instead of a single contiguous memory space. Dual-bank organization enables features such as bank swapping and firmware updates while maintaining code execution.
+	
+	\item \textbf{One-Time Programmable (OTP) Area:} A dedicated memory region that can only be programmed once. It is typically used to store permanent information such as device configuration data, calibration values, or security-related assets.
+	
+	\item \textbf{System Memory:} A protected ROM area containing the ST System Bootloader, which is programmed by ST during manufacturing.
+\end{itemize}
+
+Depending on the STM32 device family, additional memory regions and may also be available.
+
+\subsection{ST System Bootloader Overview}
+\label{sec:st_sys_bootloader}
+The ST System Bootloader is a factory-programmed bootloader stored in the System Memory (ROM). Its primary purpose is to program or update the user application without requiring a JTAG or SWD debug probe. Depending on the STM32 family, it also provides advanced security services that support secure provisioning and firmware updates.
+
+ST provides several bootloader-related solutions:
+
+\begin{itemize}
+	\item \textbf{ST System Bootloader:} The factory-programmed ROM bootloader used for device programming and firmware updates through supported communication interfaces.
+	
+	\item \textbf{Root Security Services (RSS):} A security layer integrated into recent STM32 devices that provides trusted security services to the system bootloader and user applications.
+	
+	\item \textbf{STM32 OpenBootloader (IAP):} A software bootloader provided by ST as a reference implementation for In-Application Programming (IAP), allowing users to integrate bootloader functionality into their own applications.
+\end{itemize}
+
+As illustrated in Figure~\ref{fig:systembootloaderversions}, different STM32 families implement different generations of the ST System Bootloader.
+
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/system_bootloader_versions}
+	\caption{ST System Bootloader versions across STM32 families.}
+	\label{fig:systembootloaderversions}
+\end{figure}
+
+\begin{table}[ht]
+	\centering
+	\caption{System Bootloader versions by STM32 family.}
+	\label{tab:bootloader_versions}
+	\begin{tabular}{|l|c|}
+		\hline
+		\textbf{STM32 Family} & \textbf{Bootloader Version} \\
+		\hline
+		STM32H5 & BL\_V2.3 \\
+		STM32L5, STM32U3, STM32U5, STM32WBA & BL\_V2.2 \\
+		STM32H7 & BL\_V2.1 \\
+		Most other STM32 families & BL\_V1 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Beginning with the BL\_V2 family, ST introduced the \textbf{System Flash Security Package (SFSP)}. SFSP is a collection of security firmware components permanently stored in the System Memory (ROM) and programmed by ST during device manufacturing.
+
+Figure~\ref{fig:systembootloaderv3} illustrates the main components of the System Flash Security Package.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/system_bootloader_v3}
+	\caption{Overview of the System Flash Security Package (SFSP).}
+	\label{fig:systembootloaderv3}
+\end{figure}
+
+The System Flash Security Package includes the following components:
+
+\begin{itemize}
+	\item \textbf{Root Security Services (RSS):} Provides security services such as Secure Firmware Install (SFI), boot authentication, firmware verification, runtime protection, and provisioning of cryptographic keys and Option Bytes.
+	
+	\item \textbf{STiRoT (ST Immutable Root of Trust):} Implements the immutable first stage of the secure boot chain. It enables runtime protections, authenticates firmware images, verifies their integrity, and manages secure firmware updates.
+	
+	\item \textbf{RSS\_DA (Debug Authentication):} Implements secure debug authentication, device regression, secure debug reopening, and forced firmware download.
+	
+	\item \textbf{RSS\_LIB:} A library exposing trusted security services that can be invoked by user applications.
+	
+	\item \textbf{NSS\_LIB:} A library providing security-related services to the Non-Secure world on TrustZone-enabled STM32 devices.
+\end{itemize}
+
+\section {ARM Cortex-M modes of operation}
+\label{sec:annex-cortex-m-modes}
+The Arm Cortex\textsuperscript{\textregistered}-M processor supports different execution modes depending on the code being executed and the current execution context. Figure~\ref{fig:cortx-mmodesops} illustrates the different operating modes of the Cortex-M processor.
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/cortx-m_modes_ops}
+	\caption{Arm Cortex-M modes of operation.}
+	\label{fig:cortx-mmodesops}
+\end{figure}
+
+\paragraph{Thread Mode and Handler Mode}
+
+The Cortex-M processor operates in one of two execution modes:
+
+\begin{itemize}
+	\item \textbf{Thread Mode:} The normal execution mode in which the processor runs the application code or an operating system task.
+	
+	\item \textbf{Handler Mode:} The execution mode entered when servicing an interrupt or an exception.
+\end{itemize}
+
+\paragraph{Privilege Levels}
+
+In addition to the execution mode, the processor also defines two privilege levels:
+
+\begin{itemize}
+	\item \textbf{Privileged Mode:} Software has unrestricted access to processor resources, including system control registers, interrupt configuration, and memory management features.
+	
+	\item \textbf{Unprivileged Mode:} Software executes with restricted permissions and cannot access privileged system registers or perform privileged operations directly.
+\end{itemize}
+
+The relationship between the execution modes and privilege levels is summarized as follows:
+
+\begin{itemize}
+	\item Handler Mode always executes in \textbf{Privileged} mode.
+	\item Thread Mode can execute in either \textbf{Privileged} or \textbf{Unprivileged} mode.
+	\item An unprivileged Thread Mode typically uses the \textbf{Process Stack Pointer (PSP)}.
+	\item Handler Mode and privileged Thread Mode typically use the \textbf{Main Stack Pointer (MSP)}.
+\end{itemize}

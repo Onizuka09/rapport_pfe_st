@@ -23,6 +23,22 @@
 \contentsline {figure}{\numberline {\if@rl \I {2.2}\else \textLR {2.2}\fi }{\ignorespaces Secure bootloader jump to user application}}{31}{figure.caption.30}%
 \contentsline {figure}{\numberline {\if@rl \I {3.2}\else \textLR {2.3}\fi }{\ignorespaces Secure firmware update overview}}{33}{figure.caption.31}%
 \contentsline {figure}{\numberline {\if@rl \I {4.2}\else \textLR {2.4}\fi }{\ignorespaces Secure bootloader flash layout 2 slot configuration}}{34}{figure.caption.33}%
+\contentsline {figure}{\numberline {\if@rl \I {5.2}\else \textLR {2.5}\fi }{\ignorespaces CRA process overview}}{36}{figure.caption.34}%
+\contentsline {figure}{\numberline {\if@rl \I {6.2}\else \textLR {2.6}\fi }{\ignorespaces Overview of the RDP lifecycle.}}{40}{figure.caption.35}%
+\contentsline {figure}{\numberline {\if@rl \I {7.2}\else \textLR {2.7}\fi }{\ignorespaces Secure Memory overview.}}{42}{figure.caption.36}%
+\contentsline {figure}{\numberline {\if@rl \I {8.2}\else \textLR {2.8}\fi }{\ignorespaces Product state overview}}{44}{figure.caption.37}%
+\contentsline {figure}{\numberline {\if@rl \I {9.2}\else \textLR {2.9}\fi }{\ignorespaces firewallovr}}{46}{figure.caption.38}%
+\contentsline {figure}{\numberline {\if@rl \I {10.2}\else \textLR {2.10}\fi }{\ignorespaces Overview of the legacy SBSFU architecture.}}{54}{figure.caption.40}%
+\contentsline {figure}{\numberline {\if@rl \I {11.2}\else \textLR {2.11}\fi }{\ignorespaces MCUboot Flash memory layout.}}{56}{figure.caption.41}%
+\contentsline {figure}{\numberline {\if@rl \I {12.2}\else \textLR {2.12}\fi }{\ignorespaces OEMiRoT Flash layout overview.}}{57}{figure.caption.42}%
+\contentsline {figure}{\numberline {\if@rl \I {13.2}\else \textLR {2.13}\fi }{\ignorespaces OEMuRoT Flash layout overview.}}{59}{figure.caption.44}%
+\contentsline {figure}{\numberline {\if@rl \I {14.2}\else \textLR {2.14}\fi }{\ignorespaces OEMiSB Flash memory layout.}}{61}{figure.caption.46}%
+\contentsline {figure}{\numberline {\if@rl \I {15.2}\else \textLR {2.15}\fi }{\ignorespaces Overview of the Trusted Firmware-M architecture.}}{62}{figure.caption.48}%
+\addvspace {10\p@ }
+\contentsline {xchapter}{Appendix}{66}{chapter.3}%
+\contentsline {figure}{\numberline {\if@rl \I {1.3}\else \textLR {3.1}\fi }{\ignorespaces ST System Bootloader versions across STM32 families.}}{67}{figure.caption.52}%
+\contentsline {figure}{\numberline {\if@rl \I {2.3}\else \textLR {3.2}\fi }{\ignorespaces Overview of the System Flash Security Package (SFSP).}}{68}{figure.caption.54}%
+\contentsline {figure}{\numberline {\if@rl \I {3.3}\else \textLR {3.3}\fi }{\ignorespaces Arm Cortex-M modes of operation.}}{69}{figure.caption.55}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 
