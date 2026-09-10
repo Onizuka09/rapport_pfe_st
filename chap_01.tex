@@ -1,5 +1,5 @@
 \chapter{Project Framework}
-
+\label{chap1}
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction} 
 This chapter presents the general context of the internship project. We begin by introducing the host organization, STMicroelectronics, along with its history and the Tunis site where the internship took place. We then describe the project context, introducing the security challenges faced by embedded and IoT systems, including the various types of attacks, and present an overview of the STM32 security ecosystem. We continue by presenting the project objectives, followed by the project management methodology adopted throughout the internship. The chapter concludes with the analysis of ST's community posts.
@@ -60,11 +60,12 @@ nine engineers. Since then, it has experienced significant growth and now compri
 
 The site primarily focuses on the development, design, verification, and validation of applications based on microcontrollers. It is recognized as both a design and application center. Employees are organized into two main divisions: the GPAM Division and IT
 Services \cite{sttunisppt}.
-
+Figure~\ref{fig:siteST} presents ST Tunisia site where the internship took place.
 \begin{figure}[hbt!]
    \centering 
    \frame{\includegraphics[width=0.7\textwidth]{img/stTunis.png}}
-    \caption{ST Tunisia Site}
+   \caption{ST Tunisia Site}
+   \label{fig:siteST}
 \end{figure}
 
 \subsection{GPAM Division}
@@ -88,11 +89,12 @@ range of applications, from industrial automation to automotive systems. This st
    \label{fig:GPM}
 \end{figure}
 
-\subsubsection{Central Support Ecosystem} 
+
 Our internship took place within the Support team, which is part of the Application sub-division of GPAM. The primary responsibility of the Central Technical Support \& Communities team is to guide and assist clients and hobbyists through the ST Community platform. This support focuses on answering technical questions about ST products,
 providing recommendations aligned with customer needs, and helping users debug issues through professional assistance and practical workarounds.
 
 \section{Project Context}
+\label{projetcontext}
 This section provides an in-depth overview of the project context. It first presents the security challenges associated with modern embedded and IoT systems, followed by an overview of the security solutions offered by STMicroelectronics for the STM32 MCUs. We then introduce the problem statement that motivated this internship project. 
 %and 
 \subsection{Security Challenges in Embedded and IoT Systems}
@@ -149,12 +151,13 @@ In summary, an attack is the realization of a threat that exploits a system's vu
 \newpage
 \subsection{Types of Attacks}
 
-Attacks can be classified into two main categories \cite{stm32sec}
+Attacks can be classified into two main categories \cite{stm32sec}:
 
 \begin{itemize}
 	\item \textbf{Software attacks:} exploit software vulnerabilities (bugs or protocol weaknesses). Attacks on communication channels (interception or usurpation) also fall into this category. These attacks are low cost, do not require physical access to the device, and can be executed remotely. As a result, they represent the vast majority of cases and can be widely spread, repeated, and cause significant damage.
 	
 	\item \textbf{Hardware attacks:}
+	The hardware attacks are also classified into two categories:
 	\begin{itemize}
 		\item \textbf{Non-invasive attacks:} focus on the MCU's interfaces and environmental information.
 		\item \textbf{Invasive attacks:} destructive attacks requires direct access to the silicon, hence rendering it .
@@ -353,7 +356,7 @@ The Kanban board shown below in Figure~\ref{fig:pfe_kanbanboard_pfe_tasks} illus
 \item The \textbf{Done} column represents the tasks that have been completed.
 \end{itemize}
 \section{Analysis of ST's Community Posts}
-
+\label{ref:AnalysisSection}
 As described earlier, the core objective of this internship is to analyze community forums and recurring questions from the STM32 security forum in order to identify users' needs and issues. We first introduce the ST Community, then present the analysis methods that were employed, and finally share the results of the analysis.
 
 \subsection{ST Community}
@@ -495,21 +498,24 @@ For the posts analysis, we iterated on multiple methods to identify the best app
 	\textit{Outcome:} Although this method was more time-consuming, it proved more reliable and allowed us to obtain dependable results and better understand what the community was missing and what it needed.
 \end{enumerate}
 
-\subsection{Analysis Conclusion}
-
+\subsection{Analysis results and Identified development areas}
+\label{ref:AnalysisConc}
 After analyzing the user issues, we present the actions taken in response, in the form of articles and FAQs (Frequently Asked Questions) to be published on the ST Community. In summary, the analysis showed a lack of documentation and hands-on examples, as well as outdated articles and examples. We decided to address these issues as follows (further details are provided in Chapter~3):
 
 \begin{itemize}
-	\item FAQ: SBSFU Legacy
-	\item Article: Porting a CubeMX project to SBSFU Legacy
-	\item Article: TF-M — What's New
-	\item Article: STM32H5 OEMiRoT + OEMuRoT
-	\item Article: Secure memory area pitfalls on the STM32H7
-	\item Article: Introduction to ST's Secure Storage
-	\item Article: Introduction to MCUboot
-	\item Article: How to Get Started with TF-M
-	\item Article: Porting mbedTLS to STM32H5 with Hardware Cryptography
 	\item Article: STM32 AES Byte Ordering — Why Your Encryption/Decryption Doesn't Match the Test Vector
+	
+	\item FAQ: SBSFU Legacy
+	\item Article: How to port CubeMX generated application to SBSFU project ?
+	\item Article: How to activate firmware update in SBSFU using minicom ?
+	\item Article: STM32 secure storage and key management
+	\item Article: Introduction to MCUboot.
+	\item Article: How to port MbedTLS to STM32H573-DK with hardware acceleration ?
+	\item Article: STM32 security resources map
+	\item Article: TF-M, What's New ?
+	\item Article: How to port CubeMX generated application to TF-M ?
+	\item Wiki: Getting started with TF-M
+
 \end{itemize}
 
 Moreover, we created new TF-M documentation, as the existing documentation was outdated. We also created an internal ST library, called the STM32 Security Offer, containing notes and documentation about STM32 security; an overview of this is provided in Chapter~2.

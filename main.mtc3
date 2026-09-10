@@ -4,8 +4,7 @@
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.1.1}\else \textLR {1.1.2}\fi }ST Product and solutions}{\reset@font\mtcSSfont 4}{subsection.1.1.2}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {3.1.1}\else \textLR {1.1.3}\fi }ST Tunisia Site}{\reset@font\mtcSSfont 5}{subsection.1.1.3}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {4.1.1}\else \textLR {1.1.4}\fi }GPAM Division}{\reset@font\mtcSSfont 6}{subsection.1.1.4}}
-{\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode \numberline {\if@rl \I {4.1.1}\else \textLR {1.1.4}\fi .1}Central Support Ecosystem}{\reset@font\mtcSSSfont 6}{subsubsection.1.1.4.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}2}Project Context}{\reset@font\mtcSfont 7}{section.1.2}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}2}Project Context}{\reset@font\mtcSfont 6}{section.1.2}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {1.2.1}\else \textLR {1.2.1}\fi }Security Challenges in Embedded and IoT Systems}{\reset@font\mtcSSfont 7}{subsection.1.2.1}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.2.1}\else \textLR {1.2.2}\fi }Types of Attacks}{\reset@font\mtcSSfont 10}{subsection.1.2.2}}
 {\reset@font\mtcSSSfont\mtc@string\contentsline{subsubsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.2.1}\else \textLR {1.2.2}\fi .1}Software-Based Attacks}{\reset@font\mtcSSSfont 10}{subsubsection.1.2.2.1}}
@@ -25,5 +24,5 @@
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {1.5.1}\else \textLR {1.5.1}\fi }ST Community}{\reset@font\mtcSSfont 19}{subsection.1.5.1}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.5.1}\else \textLR {1.5.2}\fi }Community Posts Collection}{\reset@font\mtcSSfont 20}{subsection.1.5.2}}
 {\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {3.5.1}\else \textLR {1.5.3}\fi }Community Posts Analysis}{\reset@font\mtcSSfont 22}{subsection.1.5.3}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {4.5.1}\else \textLR {1.5.4}\fi }Analysis Conclusion}{\reset@font\mtcSSfont 24}{subsection.1.5.4}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {4.5.1}\else \textLR {1.5.4}\fi }Analysis results and Identified development areas}{\reset@font\mtcSSfont 24}{subsection.1.5.4}}
 {\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode Conclusion}{\reset@font\mtcSfont 25}{subsection.1.5.4}}

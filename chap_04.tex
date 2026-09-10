@@ -1,122 +1,354 @@
-\chapter{Testing and Validation}
+\chapter{Developing a secure IoT application}
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction} 
-\tab This chapter presents the testing and validation results for the custom Seabot Yocto distribution. After building and deploying the image, we conducted systematic tests to verify that all core components function correctly on the NVIDIA Jetson Orin hardware.
+As mentioned earlier in Chapter~\ref{chap1}, Section~\ref{projetcontext}, the growing adoption of IoT technologies has introduced new challenges, particularly regarding cybersecurity. As connected products become increasingly integrated into everyday life, ensuring their security throughout the development process has become essential. Despite the support, documentation, and technical resources provided by ST, customers may still face difficulties when developing their products, addressing security requirements, and ensuring compliance with applicable regulations and standards.
 
-\section{System Verification}
-\tab Following the image build and flashing process, we performed comprehensive testing to validate the system's core functionality.
+Hence, the objective of this chapter is to provide a practical roadmap for developing a \textit{secure-by-design} IoT product using the ST platform and showcasing its security capabilities. To achieve this objective, we initially adopt the perspective of a customer by designing and developing an IoT solution: a smart thermostat.
 
-\subsubsection{Systemd Service Management}
-\tab We created a test recipe \texttt{systemd-test} to verify systemd operation. This service writes "Hello World" with a timestamp to \texttt{/tmp/test-seabot-service.log}, confirming that service management and logging work properly.
+Once the application is functional, we switch perspectives and take the role of a security engineer. Starting from the already developed and operational application, we perform a series of activities to progressively improve its security and align it with relevant security requirements, regulations, and standards. This approach allows us to illustrate how security considerations can be integrated into an existing IoT product throughout its development lifecycle.
 
-\subsubsection{Virtualization Support}
-\tab Docker functionality was tested using the \texttt{docker-test} recipe, which builds and runs a basic "Hello World" container. This validates that the containerization stack works and is ready for ROS 2 Docker deployments.
-
-\subsubsection{NVIDIA Driver Validation}
-\tab We tested the CUDA toolkit and GPU drivers using several methods:
+This chapter covers the following aspects:
 
 \begin{itemize}
-	\item \textbf{CUDA Device Query:} Running \texttt{/usr/bin/cuda-samples/deviceQuery} returned \texttt{Result = PASS}, confirming GPU detection works. The output showed the Orin GPU with 512 CUDA cores and 3.6GB memory.
-	
-	\item \textbf{NVIDIA System Management:} The \texttt{nvidia-smi} command successfully displayed GPU performance, temperature, and memory usage.
-	
-	\item \textbf{Jetson Utilities:} \texttt{nvidia-jetson-stats} provided complete hardware monitoring capabilities.
+	\item The hardware and software platforms used to develop the IoT solution.
+	\item The design of the IoT application.
+	\item The implementation of the IoT application.
+	\item Threat modeling and security assessment.
+	\item The definition of security functional requirements.
 \end{itemize}
-\newpage
-\subsubsection{ZED Camera Integration}
-\tab - The ZED 2i camera stack was validated using the official diagnostic tool:
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.5\columnwidth]{img/zed2i-orin.png}	
-	\caption{ZED 2i Camera Integrated with NVIDIA Jetson Orin Nano Development Kit}
-	\label{fig:zedorin}
-\end{figure}
 
-\tab - The diagnostic confirmed \texttt{ZED SDK version 5.0.5} with \texttt{CUDA 12.6.68}, and properly detected the ZED 2i camera.
+\section{Design of the Secure IoT Application}
+\label{sec:design_secure_iot}
 
-\begin{verbatim}
-root@seabot-orin-nvme:/usr/local/zed# ZED_Diagnostic -c 
-ZED Diagnostic Tool
+To keep the scope of the project manageable while maintaining a realistic use case, we developed a simple IoT application based on a smart thermostat. The selected application is representative of a common IoT use case and serves a practical purpose while providing several assets that can be considered from a security perspective.
 
-- Running ZED SDK Diagnostic : OK  
-ZED SDK version: 5.0.5
-CUDA version: V12.6.68
-- Running Processor Diagnostic : OK  
-Processor:   ARMv8 Processor rev 1 (v8l)
-Motherboard:  Jetson, NVIDIA
-Error: unable to open display stic : 50%
-- Running Graphics Card Diagnostic : OK  
-Graphics card:  Orin
-- Running AI Models Diagnostic : OK  
-MULTI CLASS DETECTION is not optimized
-MULTI CLASS MEDIUM DETECTION is not optimized
-MULTI CLASS ACCURATE DETECTION is not optimized
-HUMAN BODY FAST DETECTION is not optimized
-HUMAN BODY MEDIUM DETECTION is not optimized
-HUMAN BODY ACCURATE DETECTION is not optimized
-HUMAN BODY 38 FAST DETECTION is not optimized
-HUMAN BODY 38 MEDIUM DETECTION is not optimized
-HUMAN BODY 38 ACCURATE DETECTION is not optimized
-PERSON HEAD DETECTION is not optimized
-PERSON HEAD ACCURATE DETECTION is not optimized
-REID ASSOCIATION is not optimized
-NEURAL LIGHT DEPTH is not optimized
-NEURAL DEPTH is not optimized
-NEURAL PLUS DEPTH is not optimized
-- Running Camera Test Diagnostic : OK  
-Camera: ZED 2i
-Firmware: 1523
-- Running Devices Diagnostic : Warning
-No GMSL driver found. USB camera are not impacted by this.
-USB Bandwidth:  OK
-- Running Log Kernel Trace (for ZED X) Diagnostic : OK  
-\end{verbatim}
+The application collects environmental data, including ambient temperature, relative humidity, and atmospheric pressure, and transmits this information to a local server. The server hosts a dashboard that displays the collected data and provides additional information about the device. Both the IoT device and the server operate on the same local network.
 
-\newpage
+The IoT device used for the implementation is the \textbf{STM32 B-U585I-IOT02A RevC} development board. The board provides the required connectivity and sensor peripherals for implementing the proposed application.
 
-\subsubsection{ROS 2 Camera Streaming}
+\subsection{Application Requirements}
 
-\tab - We tested the ZED ROS 2 wrapper by running:
-\begin{verbatim}
-	ros2 launch zed_wrapper zed_camera.launch.py camera_model:=zed2i
-\end{verbatim}
-\vspace{2mm}
-\tab - Topic verification on a host system confirmed ROS 2 communication works:
+An important objective of this project was to reproduce, as closely as possible, the development approach that could be followed by a customer with limited cybersecurity expertise. Therefore, rather than starting from a fully secured architecture, we first developed a functional application and subsequently evaluated and improved its security.
 
-\vspace{2mm}
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.8\columnwidth]{img/ros_list.png}	
-	\caption{ROS 2 available topics }
-	\label{fig:ros2t}
-\end{figure}
-\newpage
+The following requirements were defined for the initial application:
 
-\tab - RViz2 successfully displayed the camera stream from this \texttt{ros} topic:
-\begin{verbatim}
-	/zed/zed\_node/left\_raw/image\_raw\_color
-\end{verbatim}
+\begin{itemize}
+	\item Develop a custom MQTT communication layer for sending sensor data to the server and receiving data from the server.
+	\item Develop a lightweight HTTP client capable of performing HTTP GET requests for downloading firmware updates.
+	\item Integrate \textbf{Mbed TLS 3.6} to provide TLS-based encryption for communication between the device and the server.
+	\item Implement a firmware update mechanism using the STM32 dual-bank flash and bank-swap functionality.
+	\item Develop a local server hosting a dashboard capable of:
+	\begin{itemize}
+		\item Receiving sensor data through MQTT.
+		\item Handling secure MQTT communication.
+		\item Handling HTTPS requests.
+		\item Providing firmware images for device updates.
+		\item Displaying device and firmware information.
+	\end{itemize}
+\end{itemize}
 
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=1\columnwidth]{img/rivz2_test.png}	
-	\caption{Rivz2 output}
-	\label{fig:rviz2out}
-\end{figure}
-\newpage
-\section{Boot Time Performance}
+The dashboard provides the following firmware and device information:
 
-\tab We used the \texttt{grabserial} tool Boot time for measurement:
-\begin{verbatim}
-	grabserial -d /dev/ttyUSB0 -b 115200 -t
-\end{verbatim}
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=1\columnwidth]{img/grabserial.png}	
-	\caption{Grabserial Output}
-	\label{fig:grs}
-\end{figure}
-\tab Our custom image boots in \texttt{38s}, compared to \texttt{45s} for the standard Ubuntu distribution. Given the optimization work completed in the available time, this represents good progress, though further improvements are possible.
+\begin{itemize}
+	\item Wi-Fi SSID.
+	\item IP address.
+	\item Firmware hash.
+	\item Board name.
+	\item Current flash bank.
+	\item Firmware version.
+	\item Firmware build date.
+\end{itemize}
+
+\subsection{Sensors}
+
+The smart thermostat uses the following sensors to collect environmental information:
+
+\begin{itemize}
+	\item \textbf{HTS221}: A capacitive digital sensor for relative humidity and temperature measurement.
+	\item \textbf{LPS22HH}: A MEMS nano pressure sensor used to measure atmospheric pressure.
+\end{itemize}
+
+These sensors provide the environmental data that is periodically transmitted to the local server and displayed through the dashboard.
+
+\subsection{Initial Security Measures}
+
+Although the initial objective was to reproduce a relatively simple customer-developed application, a number of basic security mechanisms were included in the implementation.
+
+First, the device maintains a counter associated with the MQTT messages containing sensor information. This counter provides the server with an indication of the number of messages transmitted by the device. It can therefore be used as a basis for detecting abnormal communication behavior. For example, if an attacker attempts to inject forged sensor data, the server could potentially identify inconsistencies between the expected message sequence and the received messages.
+
+At this stage, the server-side detection mechanism has not yet been implemented. The counter is therefore considered an initial mechanism that can later be extended to provide message monitoring and anomaly detection.
+
+Second, communication between the IoT device and the server is protected using \textbf{TLS}. TLS provides confidentiality and integrity for the exchanged data, preventing an attacker on the network from directly reading or modifying the protected communication.
+
+\subsection{Justification of the Functional Requirements}
+
+The application was deliberately designed to operate without relying on an external cloud platform. This decision was motivated by the objective of keeping the developed solution independent from third-party cloud services and their APIs. Cloud services and their interfaces may evolve over time, potentially requiring modifications to the application. By using a local server, the application remains self-contained and provides a stable environment for demonstrating the different security mechanisms.
+
+For this reason, we implemented our own lightweight MQTT and HTTP communication layers. These implementations are intentionally limited in scope and are not intended to replace mature communication stacks used in production systems. Instead, they provide only the functionality required by the proposed application and allow the communication process to remain under our control.
+
+This design choice also provides a second benefit: the application can serve as a practical reference for customers who need to implement TLS communication using the Mbed TLS APIs. In particular, the application demonstrates how the Mbed TLS TLS APIs can be integrated into an STM32 IoT application to establish an encrypted communication channel with a server.
+
+Consequently, the application serves two purposes. First, it provides a realistic IoT use case on which security analysis and security improvements can be performed. Second, it provides a practical example that can help illustrate the implementation of security mechanisms that may otherwise be difficult for customers to integrate into their own applications.
+
+This approach therefore allows us to start from a functional IoT application resembling a typical customer implementation and progressively introduce additional security measures. The following sections build upon this initial implementation by analyzing its security properties, identifying potential threats, and defining the security requirements necessary to move towards a \textit{secure-by-design} product.
+
+\section{Threat Modeling, Security Assessment, and Security Functional Requirements}
+\label{sec:threat_modeling}
+
+After developing the initial IoT application, the next step is to evaluate its security posture. The objective is not only to identify individual vulnerabilities, but also to understand how an attacker could compromise the different assets of the system and how the identified risks can be mitigated.
+
+The security assessment follows a structured approach based on four main questions:
+
+\begin{enumerate}
+	\item \textbf{What do we have to protect?}
+	\
+	The first step is to identify the assets present in the system and determine their importance. These assets may include sensitive data, credentials, firmware, intellectual property, or resources required for the correct operation of the product.
+	
+	\item \textbf{What are we worried about?}
+	\\
+	Once the assets have been identified, potential threats and attack vectors are considered. This step aims to determine how an attacker could compromise, modify, disclose, or disrupt the identified assets.
+	
+	\item \textbf{Are there security issues?}
+	\\
+	The identified attack vectors are then used to assess the security weaknesses and vulnerabilities of the current implementation. This step determines whether existing mechanisms adequately protect the assets against the identified threats.
+	
+	\item \textbf{What security functions are required?}
+	\\
+	Finally, appropriate security mechanisms and requirements are defined to mitigate the identified risks. These requirements can then be mapped to the security functions provided by the STM32 platform and implemented as part of the security architecture.
+	```
+	
+\end{enumerate}
+
+This methodology allows the security requirements to be derived from the actual assets and threats identified in the application rather than introducing security mechanisms without a clearly defined purpose.
+
+\subsection{Asset Identification}
+\label{subsec:asset_identification}
+
+The first step of the assessment is to identify the assets that need to be protected. The question considered at this stage is:
+
+\begin{quote}
+	\textit{What are the things that we want to protect?}
+\end{quote}
+
+For the smart thermostat, the identified assets can be categorized according to their importance and the consequences of their compromise.
+
+\subsubsection{Server Certificate}
+
+The server certificate is considered a \textbf{critical asset}. It is used by the device to authenticate the server and establish a trusted TLS communication channel.
+
+The main security properties associated with this asset are \textbf{confidentiality and integrity}. If an attacker is able to obtain or replace the certificate or otherwise compromise the trust configuration, the attacker may be able to impersonate the legitimate server. This could allow the attacker to establish a connection with the device and potentially manipulate subsequent communication or deliver malicious content through an update mechanism.
+
+\subsubsection{Wi-Fi Credentials}
+
+The Wi-Fi credentials are also considered a \textbf{critical asset}. They provide access to the local network on which the IoT device and server communicate.
+
+If an attacker obtains these credentials, the attacker may gain access to the same network as the IoT device. This provides an important prerequisite for several network-based attacks, including traffic interception, service disruption, device discovery, and attacks against other systems connected to the network.
+
+Consequently, protecting the credentials is important not only for protecting the device itself, but also for limiting the attacker's ability to interact with the rest of the network.
+
+\subsubsection{MQTT Credentials}
+
+The MQTT credentials are considered a \textbf{critical asset}. They are used to authenticate the device with the MQTT broker and restrict unauthorized access to MQTT services.
+
+If these credentials are compromised, an attacker may be able to connect to the broker using the identity of the legitimate device. Depending on the broker configuration, this could allow the attacker to publish forged sensor data, subscribe to information, or interfere with legitimate communication.
+
+\subsubsection{Server IP Address}
+
+The server IP address is considered a \textbf{security-relevant asset}. Although disclosure of an IP address does not by itself compromise the system, knowledge of the address allows an attacker to directly target the server.
+
+For example, an attacker could attempt a denial-of-service attack or use the address as part of a broader reconnaissance operation. Furthermore, if the device does not adequately authenticate the server, an attacker who can manipulate network traffic may attempt to redirect the device towards a rogue server.
+
+\subsubsection{Firmware Version}
+
+The firmware version is considered a \textbf{less-critical asset}, but it remains security-relevant.
+
+An attacker who can manipulate the firmware version or influence the update mechanism may attempt a rollback attack by installing an older, legitimately signed firmware version containing a known vulnerability. The attacker may subsequently exploit this vulnerability to compromise the device.
+
+Therefore, firmware version information must be associated with an anti-rollback mechanism rather than being treated only as informational metadata.
+
+\subsubsection{Sensor Readings}
+
+Sensor readings are considered \textbf{less-critical assets} in the context of the smart thermostat because the collected temperature, humidity, and pressure values are not considered highly sensitive.
+
+However, their integrity remains important. An attacker capable of injecting or modifying sensor readings could cause the server to display incorrect information or could influence the behavior of an application relying on these values.
+
+The sensitivity of sensor data is highly application-dependent. In other IoT applications, sensor readings may represent sensitive information and could reveal information about users, their environment, or the operation of industrial systems.
+
+\subsubsection{Firmware and Proprietary Code}
+
+The firmware is an important asset because it contains both the software required to operate the device and potentially proprietary algorithms or intellectual property.
+
+An attacker who obtains a copy of the firmware can perform reverse engineering and analyze the implementation for vulnerabilities. Proprietary algorithms or implementation details may also be extracted and reused without authorization.
+
+More importantly, in the initial implementation, sensitive information such as certificates and credentials is stored within the firmware image. Consequently, a successful firmware extraction may expose several other assets simultaneously.
+
+For this reason, the firmware can be considered a \textit{treasure map} from an attacker's perspective: extracting it may reveal both the application's implementation and the secrets required to interact with the system.
+
+\subsubsection{Debug Access Port}
+
+The debug access port, such as SWD, is a \textbf{critical asset and attack interface} that must be protected in a production device.
+
+During development, debug access is necessary for programming, debugging, and analyzing the application. However, leaving unrestricted debug access enabled in a production device can allow an attacker with physical access to read memory, extract firmware, modify device configuration, or potentially execute code.
+
+Furthermore, compromise through the debug interface can serve as an initial step for compromising several other assets.
+
+\subsubsection{Physical Device}
+
+The physical device itself is also an asset that must be protected. An attacker with physical access may attempt to manipulate the device, inject faults, access debug interfaces, extract firmware, or interfere with its normal operation.
+
+Physical attacks may include fault injection, probing, or other forms of hardware manipulation. The required level of protection depends on the physical attack capabilities assumed in the product's threat model.
+
+\subsection{Asset-to-Attack-Vector Mapping}
+\label{subsec:asset_attack_mapping}
+
+Once the assets have been identified, the next step is to determine how an attacker could attempt to compromise them. Table~\ref{tab:asset_attack_mapping} summarizes the main attack vectors considered for the initial implementation.
+\begin{table}[htbp] \centering \caption{Asset-to-attack-vector mapping} \label{tab:asset_attack_mapping} \begin{tabularx}{\textwidth}{|p{2.8cm}|X|X|} \hline \textbf{Asset} & \textbf{Attack Vector} & \textbf{Potential Impact} \\ \hline \textbf{Server certificate} & Flash extraction, debug access, firmware reverse engineering, network interception, or provisioning compromise & Server impersonation, compromise of the trust relationship, interception or manipulation of communication, and potentially malicious firmware delivery. \\ \hline \textbf{Wi-Fi credentials} & Debug access, flash extraction, insecure provisioning, or memory disclosure & Unauthorized access to the local network, network reconnaissance, traffic interception, and attacks against connected devices. \\ \hline \textbf{MQTT credentials} & Flash extraction, memory disclosure, insecure provisioning, or credential compromise & Unauthorized MQTT connections, publication of forged data, unauthorized subscription, and impersonation of the device. \\ \hline \textbf{Server IP address} & Network reconnaissance, passive traffic observation, or extraction from firmware/configuration & Targeting of the server through denial-of-service attacks and network reconnaissance. \\ \hline \textbf{Firmware version} & Manipulation of the update mechanism or firmware rollback & Installation of an older vulnerable firmware version and subsequent exploitation. \\ \hline \textbf{Sensor readings} & MQTT injection, unauthorized publishing, replay, or modification of messages & False measurements, incorrect dashboard information, and potentially incorrect system behavior. \\ \hline \textbf{Firmware / proprietary code} & Debug access, flash extraction, physical attacks, or firmware extraction & Reverse engineering, intellectual-property theft, vulnerability discovery, and exposure of embedded secrets. \\ \hline \textbf{Debug access port} & Physical connection through SWD/JTAG & Firmware extraction, memory access, configuration modification, and execution or injection of unauthorized code. \\ \hline \textbf{Physical device} & Physical manipulation, fault injection, probing, or debug access & Device malfunction, extraction of sensitive information, bypass of software protections, and facilitation of further attacks. \\ \hline \end{tabularx} \end{table}
+
+The mapping demonstrates that a single attack vector can affect several assets simultaneously. For example, unrestricted debug access can provide an attacker with access to the firmware, certificates, Wi-Fi credentials, MQTT credentials, and configuration data. This makes the debug interface one of the most important attack surfaces to address.
+
+Similarly, the compromise of credentials can have consequences beyond the IoT device itself. A compromised device may potentially be hijacked and incorporated into a botnet, allowing an attacker to use a large number of compromised IoT devices as part of a larger attack.
+
+\subsection{Identification of Vulnerabilities}
+\label{subsec:vulnerability_identification}
+
+After identifying the assets and attack vectors, the next step is to evaluate the weaknesses of the initial implementation. The following vulnerabilities were identified:
+
+\begin{itemize}
+	
+	\item \textbf{Insufficient flash protection:}
+	The production device does not provide an adequate mechanism to prevent unauthorized access to the contents of flash memory. This may allow an attacker with physical access to extract firmware and sensitive information.
+	
+	\item \textbf{Unprotected debug interface:}
+	The debug interface is available during development but is not sufficiently restricted for production use. An attacker with physical access could use SWD/JTAG to access memory, extract firmware, or modify the device.
+	
+	\item \textbf{Absence of a secure boot mechanism:}
+	The device does not establish a hardware-backed root of trust capable of verifying the authenticity and integrity of the firmware before execution.
+	
+	\item \textbf{Absence of firmware authentication:}
+	The firmware update process does not adequately authenticate the firmware image before it is installed. Consequently, an attacker who compromises the update path could attempt to introduce unauthorized firmware.
+	
+	\item \textbf{Absence of anti-rollback protection:}
+	The update mechanism does not enforce a minimum accepted firmware version. A previously valid but vulnerable firmware image could therefore be reinstalled.
+	
+	\item \textbf{Insecure storage of credentials and certificates:}
+	Sensitive credentials and certificates are stored in a manner that does not provide sufficient isolation or access control. Extraction of flash or firmware may therefore expose multiple security-critical assets simultaneously.
+	
+	\item \textbf{Insufficient protection of the firmware update process:}
+	Although TLS can protect the communication channel, transport security alone does not guarantee that the firmware image itself is trusted. The update process requires image authentication, integrity verification, version control, and secure installation.
+	
+	\item \textbf{Insufficient protection against physical attacks:}
+	The current implementation does not include mechanisms to detect or respond to relevant physical tampering or fault-injection attacks.
+	
+	\item \textbf{Insufficient security isolation:}
+	Sensitive operations and assets are not sufficiently isolated from the application. A vulnerability in the MQTT, HTTP, or application code could therefore potentially provide an attacker with access to sensitive information.
+	
+	\item \textbf{Insufficient device identity and state verification:}
+	The server does not have a sufficiently strong mechanism to verify the identity of the device and determine whether it is running an authorized firmware version and security state.
+	
+	\item \textbf{Insufficient message-level protection:}
+	The MQTT message counter implemented in the initial application is currently informational. Since the server does not yet enforce sequence validation or anomaly detection, the mechanism does not by itself prevent forged or replayed messages.
+
+\end{itemize}
+
+These vulnerabilities demonstrate that protecting the communication channel alone is not sufficient to secure the complete IoT product. Security must cover the device lifecycle, firmware, credentials, communication, physical interfaces, and execution environment.
+
+\subsection{Security Functional Requirements}
+\label{subsec:security_functional_requirements}
+
+Based on the identified assets, threats, and vulnerabilities, a set of Security Functional Requirements (SFRs) can be defined. These requirements describe the security functions that the final product should provide.
+
+The requirements are intentionally expressed as actionable statements that can subsequently be mapped to concrete STM32 security mechanisms.
+
+\subsubsection{SFR-01: Secure Boot and Root of Trust}
+
+\textbf{Requirement:} The device shall establish a hardware-backed root of trust and shall verify the authenticity and integrity of the firmware before allowing it to execute.
+
+\textbf{Rationale:} Secure boot establishes the foundation for the device security architecture. Without a trusted starting point, an attacker who modifies the firmware may bypass higher-level security mechanisms. The boot chain must therefore verify each authorized software image before execution.
+
+\subsubsection{SFR-02: Firmware Authentication and Integrity}
+
+\textbf{Requirement:} The device shall cryptographically authenticate every firmware image before installation and shall reject any image whose authenticity or integrity verification fails.
+
+\textbf{Rationale:} This prevents an attacker from injecting arbitrary firmware through the update interface. TLS protects the communication channel, but firmware authentication protects the firmware itself.
+
+\subsubsection{SFR-03: Secure Firmware Update}
+
+\textbf{Requirement:} The device shall implement a secure firmware update process that verifies the firmware image before activation and shall ensure that an interrupted or failed update cannot leave the device in an unusable state.
+
+\textbf{Rationale:} A secure update mechanism must protect not only the transfer of the image but also its installation and activation. The use of the dual-bank architecture can support safe update and recovery mechanisms when correctly implemented.
+
+\subsubsection{SFR-04: Anti-Rollback Protection}
+
+\textbf{Requirement:} The device shall maintain a trusted minimum firmware version and shall reject firmware images whose security version is lower than the currently authorized version.
+
+\textbf{Rationale:} Signature verification alone does not prevent rollback attacks. An attacker could replay an older firmware image that is correctly signed but contains a known vulnerability. Anti-rollback protection prevents this scenario.
+
+\subsubsection{SFR-05: Production Debug Protection}
+
+\textbf{Requirement:} The device shall restrict debug access in the production security state and shall prevent unauthorized access to firmware, memory, and security-sensitive configuration through the debug interface.
+
+\textbf{Rationale:} Unrestricted SWD/JTAG access can bypass many software-level protections and expose several assets simultaneously. Debug access must therefore be treated as a security boundary in the production lifecycle.
+
+\subsubsection{SFR-06: Controlled Debug Lifecycle}
+
+\textbf{Requirement:} The device shall implement a controlled security lifecycle in which debug access is disabled in the production state and can only be re-enabled through an authenticated and authorized recovery or servicing procedure.
+
+\textbf{Rationale:} Completely disabling debug access may prevent legitimate field servicing. A controlled lifecycle provides a balance between production security and authorized maintenance. The exact STM32 mechanism used to implement this requirement depends on the target device and its lifecycle capabilities.
+
+\subsubsection{SFR-07: Secure Storage of Sensitive Data}
+
+\textbf{Requirement:} The device shall store Wi-Fi credentials, MQTT credentials, private keys, certificates, and other security-sensitive information in protected storage with controlled access.
+
+\textbf{Rationale:} Flash read protection alone is not equivalent to secure storage. A defense-in-depth architecture must ensure that sensitive assets are separately protected and that application code cannot access them without authorization.
+
+\subsubsection{SFR-08: Security Isolation}
+
+\textbf{Requirement:} The device shall isolate security-sensitive functions and assets from untrusted application components and shall enforce access control across the security boundary.
+
+\textbf{Rationale:} A vulnerability in the application, MQTT stack, HTTP stack, or other non-security-critical component should not automatically provide access to cryptographic keys or other sensitive assets. Hardware-enforced isolation mechanisms such as TrustZone-M and appropriate memory protections can be used to establish this boundary.
+
+\subsubsection{SFR-09: Mutual Authentication and Secure Communication}
+
+\textbf{Requirement:} The device shall authenticate the remote server before establishing a trusted communication session and shall authenticate the device to the server when device authentication is required by the system security policy.
+
+\textbf{Rationale:} Encryption alone is insufficient if the communicating endpoint cannot be trusted. Authentication prevents the device from establishing a trusted session with an unauthorized server and prevents unauthorized devices from impersonating legitimate devices.
+
+\subsubsection{SFR-10: MQTT Message Integrity and Replay Protection}
+
+\textbf{Requirement:} The server shall verify the authenticity, integrity, and freshness of security-relevant MQTT messages and shall reject messages that fail authentication or violate the expected message sequence.
+
+\textbf{Rationale:} The message counter implemented in the initial application becomes a security mechanism only when the server actively validates it. This requirement therefore transforms the counter from an informational value into a mechanism that can contribute to replay and anomaly detection.
+
+\subsubsection{SFR-11: Physical Tamper Protection}
+
+\textbf{Requirement:} The device shall provide appropriate mechanisms to detect and mitigate physical attacks identified as relevant to the product threat model, including unauthorized physical access or fault-injection attempts where applicable.
+
+\textbf{Rationale:} Software security mechanisms cannot address every physical attack. Where the threat model includes physical attacks, hardware security mechanisms must be considered to prevent or limit extraction of sensitive assets.
+
+\subsubsection{SFR-12: Device Identity and Security State}
+
+\textbf{Requirement:} The device shall provide a mechanism by which the remote server can authenticate the device identity and verify relevant security-state information, including the authorized firmware state where applicable.
+
+\textbf{Rationale:} The server must be able to distinguish a legitimate device from an impersonated device and, where required, determine whether the device is operating an authorized software configuration. This provides a foundation for device attestation and remote security monitoring.
+
+\subsection{Defense in Depth: The ``Security Onion'' Principle}
+\label{subsec:security_onion}
+
+The security architecture should not rely on a single protection mechanism. Instead, security should be considered as a set of complementary layers, similar to the layers of an onion. The compromise of one layer should not automatically result in the compromise of every protected asset.
+
+For example, enabling a strong flash read-protection mechanism can significantly reduce the risk of firmware extraction through the debug interface. However, this protection alone does not guarantee that credentials and certificates are secure. An attacker may attempt to access the same information through a different attack vector, such as a software vulnerability, a compromised application component, or another physical attack.
+
+Similarly, enabling TLS protects the communication channel but does not protect the firmware against malicious modification. Secure boot protects the execution chain but does not, by itself, provide secure storage for application credentials. Anti-rollback protects against the installation of older firmware but does not prevent the installation of unauthorized firmware if firmware authentication is absent.
+
+Therefore, each asset must be protected according to its own security requirements while considering the interactions between assets and security mechanisms.
+
+For example, the server certificate should not simply be considered protected because flash read protection is enabled. It should additionally be stored in a protected storage environment and accessed only through an authorized security service. Likewise, cryptographic operations should be isolated from the main application so that a vulnerability in the application does not directly expose the associated keys.
+
+This defense-in-depth approach is particularly important for IoT devices because a successful attack often does not rely on a single vulnerability. Instead, an attacker may combine several weaknesses to progressively move from one compromised component to another. The objective of the security architecture is therefore not merely to prevent individual attacks, but to ensure that compromising one layer does not provide unrestricted access to the complete system.
+
+Consequently, the security requirements defined in this section should be considered as complementary rather than independent controls. Together, they establish a layered security architecture covering the firmware, execution environment, communication channels, credentials, physical interfaces, device lifecycle, and remote verification mechanisms.
+
+
 
 \section*{Conclusion}
 \addcontentsline{toc}{section}{Conclusion}

@@ -26,6 +26,7 @@
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage{tabularx}
+\usepackage{float}
 \usepackage[colorlinks]{hyperref}	
 \definecolor{Gray}{gray}{0.9}
 \addto\captionsenglish{
@@ -58,7 +59,7 @@
         \tableofcontents
         \adjustmtc
         \thispagestyle{frontmatter}
-        
+%        
         \listoffigures
         \thispagestyle{frontmatter}
         
@@ -78,16 +79,21 @@
 
         \input{chap_02}
         \clearpage
-       % \input{chap_03}
-        %\clearpage
         
-        %\input{chap_04}
-        %\clearpage
+       	\input{chap_03}
+       	\clearpage
+        
+        \input{chap_04}
+        \clearpage
+        
         \input{annexes}
         \clearpage
-      
-        % \input{conclusion}
-        % \clearpage
+        
+        \input{bilancarbone}
+        \clearpage
+        
+        \input{conclusion}
+        \clearpage
 
      \renewcommand{\bibname}{Bibliography} 
          \bibliographystyle{./tpl/IEEEtran}

@@ -99,8 +99,22 @@ ARM. Psa platform security architecture. 2026. Available on:
 \BIBentryALTinterwordspacing
 STMicroelectronics. Introduction to arm® trustzone® features on stm32l5,
   stm32u5, and stm32u3 mcus. 2026. Available on:
-  \url{(https://www.st.com/resource/en/application_note/an5347-introduction-to-arm-trustzone-features-on-stm32l5-stm32u5-and-stm32u3-mcus-stmicroelectronics.pdf}
+  \url{https://www.st.com/resource/en/application_note/an5347-introduction-to-arm-trustzone-features-on-stm32l5-stm32u5-and-stm32u3-mcus-stmicroelectronics.pdf}
   Accessed March 12, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{aesarticle}
+\BIBentryALTinterwordspacing
+------. Stm32 aes byte ordering: Why your encryption/decryption output doesn't
+  match the test vector. 2026. Available on:
+  \url{https://community.st.com/stm32-mcus-60/stm32-aes-byte-ordering-why-your-encryption-decryption-output-doesn-t-match-the-test-vector-165241}
+\BIBentrySTDinterwordspacing
+
+\bibitem{securestoragearticle}
+\BIBentryALTinterwordspacing
+STMicroelectronics{}. How to navigate stm32 secure storage and key management
+  across stm32 series. 2026. Available on:
+  \url{https://community.st.com/stm32-mcus-60/how-to-navigate-stm32-secure-storage-and-key-management-across-stm32-series-167818}
 \BIBentrySTDinterwordspacing
 
 \bibitem{nistan4230}

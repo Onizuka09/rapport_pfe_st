@@ -231,7 +231,8 @@ The CRA relies on 4 pillars :
 
 \subsection{ARM security platform architecture*}
 
-ARM being a pioneer in computer security, introducing PSA platform security architecture\cite{psa} is standard for IoT security introduced by ARM. It was built to include an array of specifications such as threat models, security analyses, hardware and firmware architecture specifications, trusted execution environment specification and open source reference implementation.
+ARM being a pioneer in computer security, introducing PSA platform security architecture\cite{psa} is standard for IoT security introduced by ARM. It was built to include an array of specifications such as threat modeling, security analyses, hardware and firmware architecture specifications (hardware and software and software security requirements on ARM chips) and  enabling trusted execution environment. Based on these specifications ARM provides open source reference implementation such as (trusted-firmware-m) as a solution for customers to use.
+
 
 \subsection{PSA certification scheme}
 
@@ -678,7 +679,8 @@ Depending on the STM32 device family and configuration, Debug Authentication sup
 	\item \textbf{Certificate-based authentication}
 \end{itemize}
 
-\section{Legacy SBSFU}
+\section{SBSFU}
+\label{ref:sbsfu_overview}
 
 \textit{Secure Boot and Secure Firmware Update (SBSFU)} is ST's original software solution for implementing secure boot and secure firmware update on legacy STM32 microcontrollers. It provides a complete security framework built on top of the hardware security features available on STM32 devices.
 

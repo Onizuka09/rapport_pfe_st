@@ -1,324 +1,543 @@
-\chapter{Work Environment and Implementation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter 3 - Technical Documentation and Community Contributions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\chapter{Technical Documentation and Community Contributions}
+\label{chap:documentation}
+
+%------------------------------------------------------------------------------
 \section*{Introduction}
-\addcontentsline{toc}{section}{Introduction} 
-\tab The success of any project depends on the stage of implementation used to guarantee an accurate achievement of the project. Therefore, throughout this chapter, we focus on the implementation of our application and provide screen prints of the interfaces.
-\section{Hardware Material}
-\subsection{Computer}
-The development and build environment for this project was hosted on a personal computer with the following specifications:
-\begin{figure}[!h]
+\addcontentsline{toc}{section}{Introduction}
+
+The analysis of the STM32 security community presented in Chapter~\ref{ref:AnalysisSection} highlighted several recurring difficulties faced by developers. Based on this analysis (see Section~\ref{ref:AnalysisConc}), a set of technical articles and FAQs was selected and developed.
+
+The goal of this chapter is to present the tools used during the documentation work and to describe the articles contributed to the ST Community knowledge base. In addition, active participation in the ST Community allowed direct support of developers facing security-related issues. This chapter presents the main deliverables resulting from this work.
+
+%------------------------------------------------------------------------------
+\section{Tools}
+\label{sec:tools}
+
+During the development of the articles, both software and hardware materials were used. They are introduced in this section.
+
+\subsection{Software Materials}
+
+This subsection presents the main software tools used during the development of the articles.
+
+\subsubsection{STM32CubeIDE}
+STM32CubeIDE is an integrated development environment (IDE) provided by STMicroelectronics. It is based on Eclipse and includes a complete set of tools for developing, compiling, debugging, and programming applications on STM32 microcontrollers. In this work, STM32CubeIDE was used to build and debug SBSFU, Mbed TLS, and TF-M projects.
+Figure~\ref{fig:stm32cubeide} represents the logo of STM32CubeIDE software.
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=1\columnwidth]{img/myLaptop.png}
-	\caption{My home computer}
-	\label{fig:hcp}
+	\includegraphics[width=0.7\linewidth]{img/STM32CubeIDE}
+	\caption{STM32CUbeIDE}
+	\label{fig:stm32cubeide}
 \end{figure}
-\newpage
-\subsection{NVIDIA Jetson Orin Nano \cite{nvidiajw}}
-The target deployment platform for the custom Yocto distribution is the NVIDIA Jetson Orin Nano developer kit. This embedded system provides the computational power required for underwater robotic applications.
+
+\subsubsection{STM32CubeMX}
+STM32CubeMX is a graphical configuration tool that allows the generation of initialization code for STM32 microcontrollers. It enables the configuration of peripherals, clock trees, middleware, and pin assignments. In this project, it was used to create and configure Mbed TLS projects and to reproduce user issues reported on the community in order to provide accurate solutions.
+Figure~\ref{fig:stm32cubeide} represents the logo of STM32CubeMX software.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/STM32CubMX}
+	\caption{STM32CubeMX logo}
+	\label{fig:stm32cubmx}
+\end{figure}
+
+\subsubsection{STM32CubeProgrammer}
+STM32CubeProgrammer is a multi-platform tool used to program and configure STM32 microcontrollers. It supports flash programming, option-byte configuration, and device provisioning. In this work, it was used to flash secure bootloaders, configure RDP levels, and manage product states during the development and validation of secure applications.
+Figure~\ref{fig:stm32cubeprogrammer} represents the logo of VSCode software.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/STM32CubeProgrammer}
+	\caption{STM32CubeProgrammer}
+	\label{fig:stm32cubeprogrammer}
+\end{figure}
+
+
+\subsubsection{Visual Studio Code}
+Visual Studio Code (VS Code) is a lightweight and extensible source-code editor. It was used as a complementary development environment for editing source files, reviewing configuration scripts, and working with Markdown documentation and CMake-based TF-M projects.
+Figure~\ref{fig:vscode} represents the logo of VSCode software.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/vscode_logo.png}
+	\caption{VSCode logo}
+	\label{fig:vscode}
+\end{figure}
+\subsubsection{Minicom}
+Minicom is a text-based serial communication program commonly used on Linux systems. It was employed to perform YMODEM firmware updates on SBSFU projects and to visualize serial logs.
+Figure~\ref{fig:minicom} represents the logo of Minicom software.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/minicom}
+	\caption{Minicom logo}
+	\label{fig:minicom}
+\end{figure}
+
+\subsubsection{Tera Term}
+Tera Term is a free terminal emulator for Windows. It was used as an alternative to Minicom for serial communication and YMODEM firmware transfer when working in a Windows environment with SBSFU examples, as well as for visualizing serial logs.
+Figure~\ref{fig:teraterm} represents the logo of Tera Term software.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/TeraTerm}
+	\caption{Tera Term logo}
+	\label{fig:teraterm}
+\end{figure}
+
+\subsection{Hardware Materials}
+
+Several STM32 development boards were used during the internship (including STM32G431, STM32H755, and STM32C071). The main boards used for the articles presented in this chapter are described below.
+
+\subsubsection{STM32U585 IoT Discovery Kit B-U585I-IOT02A}
+The B-U585I-IOT02A is an IoT discovery kit based on the STM32U585AI microcontroller. It features an Arm Cortex-M33 core with TrustZone, a rich set of connectivity peripherals, and onboard sensors. This board was used as the main platform for Trusted Firmware-M (TF-M) experiments and secure IoT application development.
+Figure~\ref{fig:u585} represents the STM32U585 IoT discovery kit.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/u585}
+	\caption{STM32 B-U585I-IOT02A}
+	\label{fig:u585}
+\end{figure}
+
+\subsubsection{NUCLEO-L476RG}
+The NUCLEO-L476RG is a development board based on the STM32L476RG microcontroller (Arm Cortex-M4). It was primarily used for evaluating and demonstrating the Legacy SBSFU (X-CUBE-SBSFU) solution, including secure boot, dual-slot firmware update, and YMODEM update procedures.
+Figure~\ref{fig:nucleol4} represents the STM32 Nucleo-L476 device.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/nucleol4}
+	\caption{STM32 Nucleo-L476 device}
+	\label{fig:nucleol4}
+\end{figure}
+
+\subsubsection{STM32H573I-DK}
+The STM32H573I-DK is a Discovery kit based on the STM32H573II microcontroller (Arm Cortex-M33 with TrustZone). It was used for TF-M development, cryptographic acceleration experiments (including Mbed TLS with hardware support), and evaluation of advanced security features available on the STM32H5 series.
+Figure~\ref{fig:nucleol4} represents the STM32H573I-DK device.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/stm32h573dk}
+	\caption{STM32H573-DK}
+	\label{fig:stm32h573dk}
+\end{figure}
+
+\section{Articles Related to SBSFU}
+\label{sec:sbsfu}
+
+This section presents the documentation produced around the Legacy SBSFU solution. A theoretical overview of SBSFU was already provided in Chapter~2 (Section~\ref{ref:sbsfu_overview}).
+
+\subsection{Legacy SBSFU FAQ}
+
+This article is structured as a set of questions and answers addressing the most frequent issues reported by the community regarding SBSFU.
+
+The following questions are covered in the article:
+
 \begin{itemize}
-	\item \textbf{GPU:} 512-core NVIDIA Ampere architecture
-	\item \textbf{CPU:} 6-core ARM Cortex-A78AE v8.2
-	\item \textbf{RAM:} 4 GB LPDDR5
-	\item \textbf{Storage:} 1 TB NVMe SSD
+	\item Can I configure an SBSFU project with CubeMX?
+	\item What is the purpose of the SBSFU package?
+	\item Can I use the STM32 system bootloader DFU with SBSFU?
+	\item Do I need to configure option bytes manually?
+	\item How to download the firmware image?
+	\item What to do before uploading SBSFU to the device?
+	\item How to recover an SBSFU device?
+	\item How do I debug an SBSFU project?
+	\begin{itemize}
+		\item What are the debug access limitations?
+		\item Can I still access the device via JTAG when SBSFU is enabled and the device is set to RDP Level 1 or Level 2?
+	\end{itemize}
+	\item How to make the device production-ready?
+	\item What is the relationship between SBSFU and SFI?
+	\item How do I enable rollback and image verification?
+	\item Can SBSFU protections interfere with X-CUBE-CLASSB or RAMECC?
+	\item What to do without KMS (Key Management System) in SBSFU?
+	\item How to develop a custom protocol for downloading the application?
+	\item Where should I start with SBSFU?
+	\item How to adapt SBSFU to another STM32 platform?
 \end{itemize}
-\begin{figure}[!h]
+
+\textbf{Status:} Not published yet.
+
+\subsection{Porting a CubeMX-generated Application to an SBSFU Project}
+
+A frequent difficulty reported by users was the integration of an existing CubeMX-generated application into an SBSFU project (replacing the default user application template).
+
+This practical, hands-on article provides a step-by-step guide covering project configuration, memory mapping, hardware adaptation, and debugging techniques. It also provides workarounds for common issues encountered when building SBSFU.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Prerequisites and System Configuration
+	\item Creating the User Application with CubeMX
+	\item Project Configuration
+	\begin{itemize}
+		\item Importing the SBSFU Project into STM32CubeIDE
+		\item User Application Compiler Configuration
+		\item Include Paths
+		\item Compiler Flags
+		\item Linker Configuration
+		\item Post-Build Command
+	\end{itemize}
+	\item User Application Flash Memory Adaptation
+	\item User Application Software Configuration
+	\begin{itemize}
+		\item Reset RCC / Clock State
+		\item Set the Vector Table Offset (VTOR)
+		\item De-initialize Peripherals Used by SBSFU
+		\item Watchdog Handling (IWDG)
+	\end{itemize}
+	\item Hardware Adaptation
+	\item Debugging the Application
+	\item SBSFU Issues and Workarounds
+	\item Conclusion
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Not published yet.
+
+\subsection{Activating Firmware Updates in SBSFU Using Minicom}
+\label{subsec:minicom}
+
+Many developers encountered practical difficulties when testing the firmware update feature on Linux machines using Minicom.
+
+This practical article provides a guide to patching the firmware update mechanism in SBSFU for better compatibility with Minicom. It also covers the issues encountered when building SBSFU on Linux and the corresponding workarounds. The SBSFU 2\_Images example available for the NUCLEO-L476RG was used for testing purposes.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Getting Started
+	\item SBSFU General Overview
+	\item Environment Setup on Linux
+	\item Patching SBSFU for Minicom YMODEM Compatibility
+	\begin{itemize}
+		\item Enabling \texttt{MINICOM\_YMODEM}
+		\item Adjusting the Download Address
+		\item Adapting Packet Reception
+	\end{itemize}
+	\item Updating Software Using Minicom
+	\item Building SBSFU on Linux: Known Issues and Workarounds
+	\begin{itemize}
+		\item Script Permission Issues
+		\item Wrong Script Formatting (Shebang and Line Endings)
+		\item Python Configuration
+		\item Compilation Issues with Arm GCC 14
+	\end{itemize}
+	\item Using the Attached Project
+	\item Conclusion
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Not published yet.
+
+%------------------------------------------------------------------------------
+\section{Other Articles}
+\label{sec:other-articles}
+
+This section presents additional articles that could not be grouped under a single theme.
+
+\subsection{STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}
+
+Several community posts reported unexpected AES results that did not match NIST standard test vectors. The root cause was often related to byte ordering rather than to the cryptographic algorithm itself.
+
+This hands-on article clarifies the difference between logical data representation and memory representation, and provides a practical method to identify and correct byte-ordering issues when comparing STM32 cryptographic results with reference test vectors.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item AES on STM32: What Matters Here?
+	\item The Byte-Order Problem
+	\item Endianness Reminder
+	\item Case Study
+	\begin{itemize}
+		\item Case study: Array of bytes (\texttt{uint8\_t[]})
+		\item Case study: Array of words (\texttt{uint32\_t[]})
+	\end{itemize}
+	\item Fixing the Issue with the Swap Mechanism
+	\item Does This Only Affect ECB Mode?
+	\item Complete Working Example
+	\item Expected Result
+	\item Recommendations When Working with AES
+	\item Annex
+	\begin{itemize}
+		\item OpenSSL Example
+		\item Python Cryptodome Library
+	\end{itemize}
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Published on the ST Community~\cite{aesarticle}.
+
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=0.35\columnwidth]{img/nvdia.jpg}
-	\caption{NVIDIA Jetson Orin Nano developer kit}
-	\label{fig:nvd}
+	\includegraphics[width=0.75\linewidth]{img/st_article_aes}
+	\caption{STM32 AES byte ordering article published on the ST Community}
+	\label{fig:starticleaes}
 \end{figure}
 
+\subsection{How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}
 
-\subsection{ZED 2i Camera \cite{zed2iw}}
-The ZED 2i stereo camera was integrated for underwater vision and perception tasks. The camera was used for testing the image.
+Protecting cryptographic keys and sensitive data is a recurring concern among STM32 developers. During the learning and documentation process, a lack of unified documentation covering all available solutions was identified, resulting in a steep learning curve.
+
+The purpose of this article is to provide a getting-started guide that presents the main secure storage mechanisms available on STM32 microcontrollers and explains recommended practices for key management in the context of the STM32Trust ecosystem.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Secure Storage
+	\begin{itemize}
+		\item OBKeys
+		\item Hardware Keys
+		\item Secure Storage for H7S/R
+		\item Secure Storage for H5
+		\item Comparison between H7R/S and H5
+		\item Customer Secure Storage (CKS)
+		\item Software-based Secure Storage
+	\end{itemize}
+	\item Key Management
+	\begin{itemize}
+		\item Secure AES (SAES)
+		\item Coupling and Chaining Bridge (CCB)
+		\item Private Key Protection, Wrapping and Unwrapping
+		\item Key Management Across STM32 Products Matrix
+	\end{itemize}
+	\item Annex: System Configuration, Boot and Security
+	\item Conclusion
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Published on the ST Community~\cite{securestoragearticle}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\linewidth]{img/st_article_secure_storage}
+	\caption{STM32 Secure Storage and Key Management article published on the ST Community}
+	\label{fig:starticlesecurestorage}
+\end{figure}
+
+\subsection{Porting Mbed TLS to the STM32H573-DK with Hardware Acceleration}
+\label{subsec:mbedtls}
+
+This article is an updated version of a previous community article on porting Mbed TLS to the STM32H5 platform with hardware crypto acceleration.
+
+It provides a practical guide to integrating \textbf{mbedTLS v3.6.6} with STM32CubeIDE and enabling hardware-accelerated cryptographic operations on the STM32H5 series, using the STM32H573I-DK as the reference platform.
+
+The article covers:
 \begin{itemize}
-	\item \textbf{Type:} Stereo depth sensing camera
-	\item \textbf{Resolution:} 2x 3840x1080 (side-by-side)
-	\item \textbf{Interface:} USB 3.0
-	\item \textbf{Features:} Built-in IMU, water-resistant design
+	\item Integrating mbedTLS into an STM32CubeIDE project;
+	\item Adding the STM32H5-specific \texttt{mbedtls\_alt} implementations;
+	\item Configuring mbedTLS to use the available hardware cryptographic accelerators;
+	\item Running the self-tests provided by the mbedTLS library to verify the configuration.
 \end{itemize}
-\newpage
-\begin{figure}[!h]
+
+\textbf{Status:} Not published yet.
+
+
+%------------------------------------------------------------------------------
+\section{Articles related to Trusted Firmware-M}
+\label{sec:tfm}
+In this section we cover the articles related to Trusted Firmware-M (TF-M).
+\subsection{TF-M: What’s New?}
+\label{subsec:tfm-whats-new}
+
+This article summarises the main evolutions of Trusted Firmware-M and highlights the features most relevant to STM32 developers. It also provides useful resources.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Supported Devices
+	\item TF-M Overview
+	\begin{itemize}
+		\item Secure Processing Environment (SPE)
+		\item Non-Secure Processing Environment (NSPE)
+		\item TF-M Core
+		\item Platform Root of Trust (PRoT) Services
+		\item Application Root of Trust (ARoT) Services
+	\end{itemize}
+	\item Project Structure
+	\begin{itemize}
+		\item Comparison: Old Method vs New Method
+		\item New Project Structure (SPE)
+	\end{itemize}
+	\item Key Configuration Changes
+	\item Available Examples
+	\item Resources
+\end{enumerate}
+
+\textbf{Status:} Not published yet.
+
+\subsection{Porting a CubeMX-generated Application to TF-M}
+\label{subsec:porting-tfm}
+
+Porting an existing application to a TF-M-based project was frequently reported as complex. This practical, hands-on article describes a methodology to integrate a CubeMX-generated TrustZone application into a TF-M project.
+
+It covers:
+\begin{itemize}
+	\item Creation of a TF-M project (SPE and NSPE);
+	\item Porting of secure services and creation of a secure partition using different backend implementations (SFN and IPC);
+	\item Setup of a VS Code development environment;
+	\item Debugging of TF-M projects and stepping through the code.
+\end{itemize}
+
+\textbf{Status:} Published on the ST Community.
+
+\subsection{Getting Started with TF-M}
+\label{subsec:tfm-getting-started}
+
+This document provides an up-to-date alternative to the official ST documentation on TF-M, which has become partially obsolete. The following documents are now outdated:
+
+\begin{itemize}
+	\item TF-M Pointers (STM32U5);
+	\item UM2851 – Getting started with STM32CubeU5 TFM application;
+	\item UM2671 – Getting started with STM32CubeL5 TF-M application;
+	\item UM3128 – Getting started with STM32CubeWBA TFM application;
+	\item ST Wiki pages on TF-M.
+\end{itemize}
+
+ST has moved its TF-M porting from the previous SBSFU-style approach to full alignment with the official Trusted Firmware-M project. Consequently, the project structure, build system, and configuration method have significantly changed.
+
+This document provides a complete overview of TF-M internals, the ST porting, supported features, a getting-started guide, and the recommended development model. It is intended to be published on the STM32 Wiki.
+
+\textbf{Status:} To be published on the STM32 Wiki. 
+\subsection{Introduction to MCUboot}
+\label{subsec:mcuboot-intro}
+
+The lack of clear documentation and the steep learning curve were the main motivations for writing this article. This is particularly relevant because MCUboot forms the basis of several STM32 security solutions (STiRoT, OEMiRoT, OEMuRoT, SBSFU based on MCUboot, and Trusted Firmware-M).
+
+The article introduces the fundamental concepts of MCUboot and provides the essential background needed to understand its architecture, functionality, and ST platform support.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Primary Functions of MCUboot
+	\item Key Features
+	\item STM32-Specific Enhancements
+	\begin{itemize}
+		\item Hardware Cryptographic Acceleration
+		\item Platform-Specific Configuration Options
+		\item STM32Cube Integration
+	\end{itemize}
+	\item MCUboot ST Platform Support
+	\begin{itemize}
+		\item Supported Solutions (SBSFU, OEMiRoT/OEMuRoT, TF-M)
+		\item TF-M MCUboot Platform Support
+		\item SBSFU by MCUboot Platform Support
+	\end{itemize}
+	\item MCUboot Structure
+	\item Configuration Options
+	\begin{itemize}
+		\item Upgrade Strategies
+		\item Signature Types and Other Options
+	\end{itemize}
+	\item Flash Layout
+	\begin{itemize}
+		\item Image Header
+		\item TLV Area
+		\item Protected TLV
+		\item Trailer Metadata
+	\end{itemize}
+	\item Key Management
+	\begin{itemize}
+		\item Keys for Image Verification
+		\item Keys for Image Decryption
+	\end{itemize}
+	\item References
+\end{enumerate}
+
+\textbf{Status:} Not published yet.
+
+The STM32 Wiki provides a structured documentation environment covering STM32 products, development tools, software, and step-by-step guides. It is particularly suited to broader documentation and guides that organize information around a topic or development workflow. In contrast, the ST Community Knowledge Base provides focused technical articles and FAQ-style content, with ST describing it as a collection of technical information, real-world use cases, and “how-to” resources provided by ST experts.
+%------------------------------------------------------------------------------
+\section{Articles Summary}
+In this section we provide a summery of the articles we presented during this internship.
+\begin{table}[htbp]
 	\centering
-	\includegraphics[width=0.35\columnwidth]{img/Zed2ifacedawn.png}
-	\caption{ZED 2i Camera}
-	\label{fig:zed2i}
-\end{figure}
-\subsection{FTDI USB-to-serial converter}
-An FTDI USB-to-serial converter was used for early stage development to see the boot log and communicate with the nvidia jetson board.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.35\columnwidth]{img/ftdi.jpg}
-	\caption{FTDI USB-to-serial converter}
-	\label{fig:ftdi}
-\end{figure}
-
-\newpage
-\section{Software Tools}
-
-\subsection{Development Environment}
-The following tools constituted the primary development and build environment for creating the custom Yocto distribution.
-
-\textbf{Visual Studio Code:} Used as the primary code editor for writing recipes, configuration files, and scripts. Its integrated terminal and extension ecosystem streamlined the development workflow.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.35\columnwidth]{img/62a79050e42d729d928b1756.png}
-	\caption{Visual Studio Code}
-	\label{fig:vsc}
-\end{figure}
-
-\textbf{Git:} Employed for version control of the custom Yocto layer, recipes, and configuration files, ensuring proper tracking of changes throughout the project lifecycle.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.35\columnwidth]{img/Git-logo-orange.png}
-	\caption{Git Version Control}
-	\label{fig:git}
-\end{figure}
-
-\textbf{Docker:} Served as the isolated build environment for the Yocto project, providing a consistent and reproducible foundation for compiling the custom Linux distribution.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.25\columnwidth]{img/docker.png}
-	\caption{Docker Container Platform}
-	\label{fig:dk}
-\end{figure}
-\newpage
-\textbf{Kitty Terminal:} Used as the primary terminal emulator for running Yocto build commands and interacting with the development environment due to its performance and feature set.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.25\columnwidth]{img/kitty.png}
-	\caption{Kitty Terminal Emulator}
-	\label{fig:kt}
-\end{figure}
-
-\textbf{SSH:} Enabled remote access to the NVIDIA Jetson Orin device for deployment, testing, and debugging of the custom-built image.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.25\columnwidth]{img/ssh.png}
-	\caption{SSH Remote Access}
-	\label{fig:ssh}
-\end{figure}
-
-\subsection{Programming Languages}
-The development of Yocto recipes and system configurations utilized these programming and scripting languages.
-
-\textbf{Bash:} The primary shell and scripting language for creating custom bitbake classes, initialization scripts, and automation tasks within the Yocto build system.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.18\columnwidth]{img/bash.png}
-	\caption{Bash Shell}
-	\label{fig:bsh}
-\end{figure}
-
-\textbf{Python:} Extensively used for writing complex Yocto recipes, custom bitbake tasks, and system configuration scripts that required more advanced logic than shell scripting could provide.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.14\columnwidth]{img/python3.png}
-	\caption{Python Programming Language}
-	\label{fig:py}
-\end{figure}
-
-\subsection{Yocto \cite{YoctoWe}}
-\tab The Yocto Project is a Linux Foundation collaborative open source project whose goal is to produce tools and processes that enable the creation of Linux distributions for embedded and IoT software that are independent of the underlying architecture of the embedded hardware.
-In this project we are using Yocto \texttt{scrathgap} release.
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.14\columnwidth]{img/yocto.png}
-	\caption{Yocto}
-	\label{fig:yc}
-\end{figure}
-
-
-\begin{table}[!h]
-	\centering
-	\begin{tabular}{|p{0.2\linewidth}|p{0.75\linewidth}|}
-		\hline
-		\textbf{Term} & \textbf{Description} \\
-		\hline
-		Bitbake & The core build engine and task executor of the Yocto Project. It processes metadata and manages the build process. \\
-		\hline
-		Metadata & Collection of all configuration files, recipes, and classes that define how to build a Linux distribution. \\
-		\hline
-		Recipes (.bb) & Files that contain information about building a specific software package, including dependencies, source locations, and build instructions. \\
-		\hline
-		Classes (.bbclass) & Files containing common functionality and settings that can be inherited and shared across multiple recipes. \\
-		\hline
-		Configuration (.conf) & Files that define global build settings, machine-specific configurations, and distribution policies. \\
-		\hline
-		Layer & A collection of related recipes, classes, and configurations organized in a directory structure. \\
-		\hline
-	\end{tabular}
-	%\caption{Yocto Project Key Terminology}
-	\caption{Yocto Project Key Terminology}
-	
-	\label{tab:yocto-terms}
+	\caption{Summary of the articles and documentation produced}
+	\label{tab:articles-summary}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{|l|l|l|l|l|}
+			\hline
+			\textbf{Document} & \textbf{Type} & \textbf{Main Topic} & \textbf{Initial Problem} & \textbf{Status} \\
+			\hline
+			STM32 AES Byte Ordering & Article & Cryptography & Mismatch with NIST test vectors & Published \\
+			Legacy SBSFU FAQ & FAQ & Secure boot \& update & Recurring introductory questions & Not published \\
+			Porting CubeMX to SBSFU & Article & Project integration & Difficulty adapting projects & Not published \\
+			Firmware Update with Minicom & Article & Firmware update & Issues with firmware update using minicom & Not published \\
+			Secure Storage \& Key Management & Article & Key management & Lack of architectural understanding & Published \\
+			Introduction to MCUboot & Article & Secure boot & Lack of architectural understanding & Not published \\
+			TF-M: What’s New? & Article & TF-M & Outdated understanding of TF-M & Not published \\
+			Porting CubeMX to TF-M & Article & TF-M integration & Difficulty creating TF-M projects & Not published \\
+			Getting Started with TF-M & Wiki & TF-M procedure & Lack of updated practical guidance & Wiki (planned) \\
+			\hline
+		\end{tabular}%
+	}
 \end{table}
 
-\subsection{ROS2 \cite{Ros2w}}
-\tab ROS2 (Robot Operating System 2) is a framework for developing robotic applications, providing tools, libraries, and conventions for complex robot behavior. In this project, ROS 2 Humble is deployed within Docker containers to manage the robotic software stack of the seabot robot. 
-\begin{figure}[!h]
+
+Figure~\ref{fig:allarticles} showcases the articles that are published in the STCommunity.
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=0.5\columnwidth]{img/ros2.png}
-	\caption{ROS2}
-	\label{fig:ros}
+	\includegraphics[width=0.7\linewidth]{img/All_articles}
+	\caption{Other's published articles}
+	\label{fig:allarticles}
 \end{figure}
 
-\subsection{Rviz \cite{rvizw}}
-\tab RViz2 is the ROS 2 visualization tool that provides a 3D environment for debugging and monitoring robotic systems. It is used in this project to visualize stereo camera feeds from the ZED 2i.
-\begin{figure}[!h]
+%------------------------------------------------------------------------------
+\section{Internal Documentation}
+\label{sec:internal}
+
+In parallel with the public articles, an internal documentation library (STM32 Security Officer library) was developed. Its main objectives were to:
+
+\begin{itemize}
+	\item Centralise technical knowledge related to STM32 security solutions;
+	\item Record solutions to recurring support cases;
+	\item Facilitate knowledge transfer within the support team;
+	\item Serve as a basis for the preparation of future public articles.
+\end{itemize}
+
+The documentation covers the main security topics addressed during the internship, including secure boot solutions, firmware update mechanisms, TrustZone configuration, cryptographic services, and practical troubleshooting notes.
+
+%------------------------------------------------------------------------------
+\section{Contributions to the ST Community}
+\label{sec:community}
+
+In addition to writing documentation, active support was provided on the STM32 security forums of the ST Community.
+
+Figure~\ref{fig:stcommunityprofile} shows the author’s profile on the ST Community. It indicates the number of topics (articles) contributed, as well as the level of engagement: 41 replies, including 6 accepted solutions, answering 15 questions.
+
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=0.5\columnwidth]{img/rviz2.png}
-	\caption{Rviz}
-	\label{fig:rvz}
+	\includegraphics[width=0.75\linewidth]{img/st_community_profile}
+	\caption{Author’s profile on the ST Community}
+	\label{fig:stcommunityprofile}
 \end{figure}
 
-\newpage
-\section{Implementation}
-\subsection{Work Environment Setup}
-\begin{enumerate}
-	\item[1] \textbf{Install Prerequisites:}
-	\begin{enumerate}
-		\item[--] Install system dependencies: \texttt{git}, \texttt{curl}, \texttt{tar}
-		\item[--] Install \texttt{vcstool} using: \texttt{scripts/setup\_vcstool.sh}
-		\item[--] Install Docker and Docker Compose
-	\end{enumerate}
-	
-	\item[2] \textbf{Setup Project Environment:}
-	\begin{enumerate}
-		\item[--] Clone the repository
-		\item[--] Source the helper script: \texttt{source scripts/setup-helper.sh}
-		\item[--] Run the project setup: \texttt{scripts/setup-project.sh}
-		\item[--] In a separate terminal, run: \texttt{docker compose watch} (for file synchronization)
-		\item[--] In another terminal, run: \texttt{cd docker \&\& docker compose run --rm yocto-builder}
-	\end{enumerate}
+The questions addressed covered a wide range of topics and different STM32 targets. A selection of the supported threads is listed below:
+
+\begin{enumerate}[label=\arabic*.]
+	\item STSAFE-A120 authentication chip part number STSAFA120S8SPL05
+	\item STM32H7Sx – Use HDPL \(x\) DHUK within HDPL \(y\) (where \(x \neq y\))
+	\item Unable to disable write protection on an STM32G431K using CubeProgrammer
+	\item No STM32 target found – Debug Authentication on STM32H755
+	\item Compatibility of X-CUBE-SBSFU examples with STM32H755 series
+	\item How to set PCROP protection to default – STM32H755
+	\item Boot pin behaviour with RDP level
+	\item SBSFU build structure
+	\item Changing RDP level from Level 1 to Level 0 on STM32C071
+	\item How to securely store LoRaWAN keys on STM32WL5MOC6HTR (without STSAFE)
+	\item SBSFU on STM32H753 Eval board – Unable to transfer application firmware
+	\item Validating FW image on NUCLEO-H753 SBSFU example
+	\item STM32U535CCT6 TrustZone – Non-secure is not flashable
+	\item Built-in bootloader – Jump to address
+	\item Procedure for sending AES-ECB encrypted data to STM32WLE5 for decryption
 \end{enumerate}
 
-\subsection{Seabot Distribution Overview}
-Seabot is a custom Yocto distribution layer specifically designed for the NVIDIA Jetson Orin 4GB platform.
+Answering these questions provided continuous feedback on the clarity and completeness of the published documentation and helped identify additional topics that required clarification.
 
-\begin{itemize}
-	\item \textbf{Distribution:} \texttt{seabot}
-	\item \textbf{Target:} \texttt{nvidia-jetson-orin-4gb}
-	\item \textbf{Configuration:} Set in \texttt{local.conf}:
-	\begin{verbatim}
-		DISTRO = "seabot"
-		MACHINE = "seabot-orin-nvme"
-	\end{verbatim}
-\end{itemize}
-
-\paragraph{Core Features}
-\begin{itemize}
-	\item \textbf{Init System:} systemd
-	\item \textbf{Package Manager:} Debian packages (deb)
-	\item \textbf{Kernel:} linux-jammy-nvidia-tegra
-	\item \textbf{Key Features:} virtualization, multiarch, USB gadget, OpenGL
-\end{itemize}
-
-\paragraph{System Configuration}
-\begin{itemize}
-	\item \textbf{Default User:} seabot
-	\item \textbf{Password:} orin (SHA-512 encrypted)
-	\item \textbf{Package Server:} Configurable DEB repository server
-	\item \textbf{Optimizations:} Minimal footprint by excluding unnecessary packages (WiFi, Bluetooth)
-\end{itemize}
-\subsection{Machine Support}
-Currently supports one machine configuration:
-\begin{itemize}
-	\item \texttt{seabot-orin-nvme} - NVIDIA Jetson Orin 4GB with NVMe boot
-	\item Includes custom partition layout with 4GB swap space
-	\item Based on Tegra BSP layer configuration \texttt{p3767-0004}
-\end{itemize}
-
-\subsection{Seabot Image Configuration}
-The seabot-layer provides a custom \texttt{seabot-image} based on the seabot distribution, structured through modular include files.
-
-\paragraph{Image Architecture}
-The image is organized under \texttt{meta-seabot-orin/recipes-core/images/} with a main recipe file and modular includes for specific functionalities.
-
-\paragraph{Core Functionalities}
-\begin{itemize}
-	\item \textbf{Base Image (\texttt{image-seabot-base.inc})}: Core system configuration with \texttt{IMAGE\_FSTYPES += "tegraflash tar.gz"} for flash-ready image generation
-	\item \textbf{Flash Support}: Generates \texttt{tegraflash} compatible tar.gz archives for deployment
-\end{itemize}
-
-\paragraph{System Services}
-\begin{itemize}
-	\item \textbf{Network (\texttt{network-config.inc})}: Dropbear SSH server and Netplan for dual interface management (Ethernet + USB)
-	\item \textbf{User Management (\texttt{seabot-extrausers.inc})}: Root user configuration via extrausers class
-	\item \textbf{Virtualization (\texttt{virtualization.inc})}: Docker and Docker Compose runtime
-	\item \textbf{Power Management (\texttt{seabot-power-manager.inc})}: \texttt{nvpower} utility integration
-\end{itemize}
-
-\paragraph{Hardware Acceleration}
-\begin{itemize}
-	\item \textbf{GPU Support (\texttt{seabot-acceleration.inc})}: Full CUDA toolchain, drivers, and libraries
-	\item \textbf{Camera Integration}: NVIDIA L4T multimedia, GStreamer, and UVC libraries for ZED2i support
-	\item \textbf{GPU-Enabled Docker}: NVIDIA Docker configuration for containerized GPU access
-\end{itemize}
-
-\paragraph{Development Tools}
-\begin{itemize}
-	\item \textbf{Package Management (\texttt{seabot-pkg-conf-base.inc})}: DEB repository configuration for remote package installation
-	\item \textbf{System Tools (\texttt{seabot-tools.inc})}: Git, Vim, I2C utilities, jetson-stats, and disk management tools
-	\item \textbf{Swap Management (\texttt{jetson-swap-image.inc})}: Swap file creation and management utilities
-	\item \textbf{USB Ethernet (\texttt{usb-ethernet.inc})}: USB gadget Ethernet drivers and libraries
-\end{itemize}
-
-\section{Building The image}
-The custom Seabot image is built using the Bitbake build system with the following command:
-
-\begin{verbatim}
-	bitbake image-seabot
-\end{verbatim}
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=1\columnwidth]{img/bitbake.png}
-	\caption{Bitbake command}
-	\label{fig:btc}
-\end{figure}
-\section{Flashing Procedure}
-
-The generated \texttt{tegraflash} tar file is used to deploy the image to the NVIDIA Jetson device.
-
-\subsection{Preparation}
-\begin{enumerate}
-\item[1] Put the device in recovery mode by shorting pins 9 \& 10 (FC\_REC to GND)
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.5\columnwidth]{img/recovery_mode.png}
-	\caption{Recovery mode}
-	\label{fig:rec1}
-\end{figure}
-\item[2] Connect the device via USB-C to the host computer
-\begin{figure}[!h]
-	\centering
-	\includegraphics[width=0.5\columnwidth]{img/rec_mode2.png}
-	\caption{Connecting the device via USB-C}
-	\label{fig:rec2}
-\end{figure}
-\item[3] Run the udev rules script: \texttt{./scripts/setup-udev-rules}
-\end{enumerate}
-
-\subsection{Extraction and Verification}
-\begin{enumerate}
-\item[1] Extract the flash archive:
-\begin{verbatim}
-tar xvf project/yocto-buildir/tmp/deploy/images/seabot-orin-nvme/\
-image-seabot-seabot-orin-nvme.rootfs.tegraflash.tar.gz -C tmp
-\end{verbatim}
-\item[2] Verify recovery mode detection:
-\begin{verbatim}
-lsusb | grep "NVIDIA Corp. APX"
-\end{verbatim}
-\end{enumerate}
-
-\subsection{Flashing}
-\begin{enumerate}
-\item[1] Navigate to extracted directory: \texttt{cd tmp}
-\item[2] Execute the flash utility: \texttt{./initrd-flash}
-\item[3] For subsequent updates, skip bootloader: \texttt{./initrd-flash --skip-bootloader}
-\end{enumerate}
-\newpage
+%------------------------------------------------------------------------------
 \section*{Conclusion}
-\addcontentsline{toc}{section}{Conclusion} 
-\tab In this chapter, we've provided an overview of the tools we used in the different stages of our project implementation. We have also described our work environment and the tasks we completed to ensure a smooth and efficient implementation. In the next chapter we will see the tests that has been performed.
+\addcontentsline{toc}{section}{Conclusion}
+
+This chapter presented the main documentation and community support contributions carried out during the internship. A set of technical articles and FAQs was produced to address the most frequent difficulties identified in the STM32 security community, covering Legacy SBSFU, MCUboot, secure storage, and Trusted Firmware-M. Internal documentation was also developed to organise technical knowledge within the support team. Finally, direct participation in the ST Community allowed practical assistance to be provided to developers while refining the published material.
+
+The knowledge and practical experience gained through this work form the foundation of the IoT demonstration application presented in the next chapter.

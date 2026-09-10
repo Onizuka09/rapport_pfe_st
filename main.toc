@@ -5,7 +5,7 @@
 \select@language {english}
 \select@language {english}
 \select@language {english}
-\contentsline {chapter}{Abbreviations List}{vii}{chapter*.7}%
+\contentsline {chapter}{Abbreviations List}{viii}{chapter*.7}%
 \select@language {english}
 \contentsline {chapter}{General Introduction}{1}{chapter*.8}%
 \select@language {english}
@@ -16,8 +16,7 @@
 \contentsline {subsection}{\numberline {\if@rl \I {2.1.1}\else \textLR {1.1.2}\fi }ST Product and solutions}{4}{subsection.1.1.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {3.1.1}\else \textLR {1.1.3}\fi }ST Tunisia Site}{5}{subsection.1.1.3}%
 \contentsline {subsection}{\numberline {\if@rl \I {4.1.1}\else \textLR {1.1.4}\fi }GPAM Division}{6}{subsection.1.1.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.1.1}\else \textLR {1.1.4}\fi .1}Central Support Ecosystem}{6}{subsubsection.1.1.4.1}%
-\contentsline {section}{\numberline {\filterminitoc {1.}2}Project Context}{7}{section.1.2}%
+\contentsline {section}{\numberline {\filterminitoc {1.}2}Project Context}{6}{section.1.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.2.1}\else \textLR {1.2.1}\fi }Security Challenges in Embedded and IoT Systems}{7}{subsection.1.2.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.2.1}\else \textLR {1.2.2}\fi }Types of Attacks}{10}{subsection.1.2.2}%
 \contentsline {subsubsection}{\numberline {\if@rl \I {2.2.1}\else \textLR {1.2.2}\fi .1}Software-Based Attacks}{10}{subsubsection.1.2.2.1}%
@@ -37,7 +36,7 @@
 \contentsline {subsection}{\numberline {\if@rl \I {1.5.1}\else \textLR {1.5.1}\fi }ST Community}{19}{subsection.1.5.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.5.1}\else \textLR {1.5.2}\fi }Community Posts Collection}{20}{subsection.1.5.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {3.5.1}\else \textLR {1.5.3}\fi }Community Posts Analysis}{22}{subsection.1.5.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.5.1}\else \textLR {1.5.4}\fi }Analysis Conclusion}{24}{subsection.1.5.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.5.1}\else \textLR {1.5.4}\fi }Analysis results and Identified development areas}{24}{subsection.1.5.4}%
 \contentsline {section}{Conclusion}{25}{subsection.1.5.4}%
 \select@language {english}
 \contentsline {chapter}{\numberline {\textLR {2}}\bgroup \beginL \latintext STM32 security theoretical background\endL \egroup }{26}{chapter.2}%
@@ -76,7 +75,7 @@
 \contentsline {subsection}{\numberline {\if@rl \I {3.4.2}\else \textLR {2.4.3}\fi }Secure manufacturing solutions}{51}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {\if@rl \I {4.4.2}\else \textLR {2.4.4}\fi }Secure Storage}{52}{subsection.2.4.4}%
 \contentsline {subsection}{\numberline {\if@rl \I {5.4.2}\else \textLR {2.4.5}\fi }Debug Authentication}{52}{subsection.2.4.5}%
-\contentsline {section}{\numberline {\filterminitoc {2.}5}Legacy SBSFU}{53}{section.2.5}%
+\contentsline {section}{\numberline {\filterminitoc {2.}5}SBSFU}{53}{section.2.5}%
 \contentsline {section}{\numberline {\filterminitoc {2.}6}Immutable Root Of Trust solutions}{54}{section.2.6}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.6.2}\else \textLR {2.6.1}\fi }MCUboot}{55}{subsection.2.6.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.6.2}\else \textLR {2.6.2}\fi }OEMiRoT}{56}{subsection.2.6.2}%
@@ -90,17 +89,91 @@
 \contentsline {paragraph}{Boot Flow}{63}{paragraph*.50}%
 \contentsline {section}{Conclusion}{64}{paragraph*.50}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {3}}\bgroup \beginL \latintext Appendix\endL \egroup }{65}{chapter.3}%
+\contentsline {chapter}{\numberline {\textLR {3}}\bgroup \beginL \latintext Technical Documentation and Community Contributions\endL \egroup }{65}{chapter.3}%
 \contentsline {section}{Introduction}{66}{section*.51}%
-\contentsline {section}{Introduction}{66}{section*.51}%
-\contentsline {section}{\numberline {\filterminitoc {3.}1}Bootloader Overview}{66}{section.3.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi }STM32 Flash Memory Organization}{66}{subsection.3.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi }ST System Bootloader Overview}{66}{subsection.3.1.2}%
-\contentsline {section}{\numberline {\filterminitoc {3.}2}ARM Cortex-M modes of operation}{69}{section.3.2}%
-\contentsline {paragraph}{Thread Mode and Handler Mode}{69}{paragraph*.56}%
-\contentsline {paragraph}{Privilege Levels}{70}{paragraph*.57}%
+\contentsline {section}{\numberline {\filterminitoc {3.}1}Tools}{66}{section.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi }Software Materials}{66}{subsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .1}STM32CubeIDE}{66}{subsubsection.3.1.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .2}STM32CubeMX}{67}{subsubsection.3.1.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .3}STM32CubeProgrammer}{67}{subsubsection.3.1.1.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .4}Visual Studio Code}{68}{subsubsection.3.1.1.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .5}Minicom}{68}{subsubsection.3.1.1.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .6}Tera Term}{68}{subsubsection.3.1.1.6}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi }Hardware Materials}{69}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .1}STM32U585 IoT Discovery Kit B-U585I-IOT02A}{69}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .2}NUCLEO-L476RG}{70}{subsubsection.3.1.2.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .3}STM32H573I-DK}{71}{subsubsection.3.1.2.3}%
+\contentsline {section}{\numberline {\filterminitoc {3.}2}Articles Related to SBSFU}{71}{section.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.2.3}\else \textLR {3.2.1}\fi }Legacy SBSFU FAQ}{71}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.3}\else \textLR {3.2.2}\fi }Porting a CubeMX-generated Application to an SBSFU Project}{72}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.3}\else \textLR {3.2.3}\fi }Activating Firmware Updates in SBSFU Using Minicom}{73}{subsection.3.2.3}%
+\contentsline {section}{\numberline {\filterminitoc {3.}3}Other Articles}{74}{section.3.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.3}\else \textLR {3.3.1}\fi }STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}{75}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.3}\else \textLR {3.3.2}\fi }How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}{76}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.3.3}\else \textLR {3.3.3}\fi }Porting Mbed TLS to the STM32H573-DK with Hardware Acceleration}{77}{subsection.3.3.3}%
+\contentsline {section}{\numberline {\filterminitoc {3.}4}Articles related to Trusted Firmware-M}{78}{section.3.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.3}\else \textLR {3.4.1}\fi }TF-M: What’s New?}{78}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.3}\else \textLR {3.4.2}\fi }Porting a CubeMX-generated Application to TF-M}{79}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.4.3}\else \textLR {3.4.3}\fi }Getting Started with TF-M}{79}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.4.3}\else \textLR {3.4.4}\fi }Introduction to MCUboot}{80}{subsection.3.4.4}%
+\contentsline {section}{\numberline {\filterminitoc {3.}5}Articles Summary}{81}{section.3.5}%
+\contentsline {section}{\numberline {\filterminitoc {3.}6}Internal Documentation}{82}{section.3.6}%
+\contentsline {section}{\numberline {\filterminitoc {3.}7}Contributions to the ST Community}{82}{section.3.7}%
+\contentsline {section}{Conclusion}{84}{Item.107}%
 \select@language {english}
-\contentsline {chapter}{Bibliography}{71}{chapter*.58}%
+\contentsline {chapter}{\numberline {\textLR {4}}\bgroup \beginL \latintext Developing a secure IoT application\endL \egroup }{85}{chapter.4}%
+\contentsline {section}{Introduction}{86}{section*.66}%
+\contentsline {section}{\numberline {\filterminitoc {4.}1}Design of the Secure IoT Application}{86}{section.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Application Requirements}{87}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi }Sensors}{88}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi }Initial Security Measures}{88}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.1.4}\else \textLR {4.1.4}\fi }Justification of the Functional Requirements}{89}{subsection.4.1.4}%
+\contentsline {section}{\numberline {\filterminitoc {4.}2}Threat Modeling, Security Assessment, and Security Functional Requirements}{89}{section.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi }Asset Identification}{90}{subsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .1}Server Certificate}{91}{subsubsection.4.2.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .2}Wi-Fi Credentials}{91}{subsubsection.4.2.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .3}MQTT Credentials}{91}{subsubsection.4.2.1.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .4}Server IP Address}{91}{subsubsection.4.2.1.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .5}Firmware Version}{92}{subsubsection.4.2.1.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .6}Sensor Readings}{92}{subsubsection.4.2.1.6}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .7}Firmware and Proprietary Code}{92}{subsubsection.4.2.1.7}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .8}Debug Access Port}{93}{subsubsection.4.2.1.8}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .9}Physical Device}{93}{subsubsection.4.2.1.9}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.4}\else \textLR {4.2.2}\fi }Asset-to-Attack-Vector Mapping}{93}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.4}\else \textLR {4.2.3}\fi }Identification of Vulnerabilities}{93}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi }Security Functional Requirements}{96}{subsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .1}SFR-01: Secure Boot and Root of Trust}{96}{subsubsection.4.2.4.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .2}SFR-02: Firmware Authentication and Integrity}{96}{subsubsection.4.2.4.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .3}SFR-03: Secure Firmware Update}{97}{subsubsection.4.2.4.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .4}SFR-04: Anti-Rollback Protection}{97}{subsubsection.4.2.4.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .5}SFR-05: Production Debug Protection}{97}{subsubsection.4.2.4.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .6}SFR-06: Controlled Debug Lifecycle}{97}{subsubsection.4.2.4.6}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .7}SFR-07: Secure Storage of Sensitive Data}{97}{subsubsection.4.2.4.7}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .8}SFR-08: Security Isolation}{98}{subsubsection.4.2.4.8}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .9}SFR-09: Mutual Authentication and Secure Communication}{98}{subsubsection.4.2.4.9}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .10}SFR-10: MQTT Message Integrity and Replay Protection}{98}{subsubsection.4.2.4.10}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .11}SFR-11: Physical Tamper Protection}{98}{subsubsection.4.2.4.11}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .12}SFR-12: Device Identity and Security State}{99}{subsubsection.4.2.4.12}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.2.4}\else \textLR {4.2.5}\fi }Defense in Depth: The ``Security Onion'' Principle}{99}{subsection.4.2.5}%
+\contentsline {section}{Conclusion}{100}{subsection.4.2.5}%
+\select@language {english}
+\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{101}{chapter.5}%
+\contentsline {section}{Introduction}{102}{section*.68}%
+\contentsline {section}{Introduction}{102}{section*.68}%
+\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{102}{section.5.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{102}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{102}{subsection.5.1.2}%
+\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{105}{section.5.2}%
+\contentsline {paragraph}{Thread Mode and Handler Mode}{105}{paragraph*.73}%
+\contentsline {paragraph}{Privilege Levels}{106}{paragraph*.74}%
+\select@language {english}
+\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon footprint\endL \egroup }{107}{chapter.6}%
+\contentsline {section}{Introduction}{108}{section*.75}%
+\contentsline {section}{Introduction}{108}{section*.75}%
+\select@language {english}
+\contentsline {chapter}{Conclusion and Perspectives}{109}{chapter*.76}%
+\select@language {english}
+\contentsline {chapter}{Bibliography}{110}{chapter*.77}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 
