@@ -51,13 +51,27 @@
 \contentsline {figure}{\numberline {\if@rl \I {13.3}\else \textLR {3.13}\fi }{\ignorespaces Author’s profile on the ST Community}}{83}{figure.caption.65}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Developing a secure IoT application}{86}{chapter.4}%
+\contentsline {figure}{\numberline {\if@rl \I {1.4}\else \textLR {4.1}\fi }{\ignorespaces IoT application overview}}{87}{figure.caption.67}%
+\contentsline {figure}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces \relax }}{89}{figure.caption.68}%
+\contentsline {figure}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Application execution flow}}{90}{figure.caption.69}%
+\contentsline {figure}{\numberline {\if@rl \I {5.4}\else \textLR {4.5}\fi }{\ignorespaces MQTT state machine}}{91}{figure.caption.71}%
+\contentsline {figure}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces MQTT publish frame Wireshark capture}}{91}{figure.caption.70}%
+\contentsline {figure}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }{\ignorespaces TLSv1.2 handshake Wireshark capture}}{92}{figure.caption.72}%
+\contentsline {figure}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }{\ignorespaces Firmware download using HTTPS}}{94}{figure.caption.73}%
+\contentsline {figure}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }{\ignorespaces Firmware update overview}}{95}{figure.caption.74}%
+\contentsline {figure}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }{\ignorespaces FOTA update to firmware version 1.1.4}}{96}{figure.caption.75}%
+\contentsline {figure}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }{\ignorespaces STM32 IoT dashboard}}{96}{figure.caption.76}%
+\contentsline {figure}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }{\ignorespaces IoT dashboard sections}}{97}{figure.caption.77}%
+\contentsline {figure}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }{\ignorespaces Local server running}}{98}{figure.caption.78}%
+\contentsline {figure}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }{\ignorespaces Server handling MQTT and HTTP requests}}{98}{figure.caption.79}%
+\contentsline {figure}{\numberline {\if@rl \I {14.4}\else \textLR {4.14}\fi }{\ignorespaces TF-M security offering}}{111}{figure.caption.80}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Appendix}{102}{chapter.5}%
-\contentsline {figure}{\numberline {\if@rl \I {1.5}\else \textLR {5.1}\fi }{\ignorespaces ST System Bootloader versions across STM32 families.}}{103}{figure.caption.69}%
-\contentsline {figure}{\numberline {\if@rl \I {2.5}\else \textLR {5.2}\fi }{\ignorespaces Overview of the System Flash Security Package (SFSP).}}{104}{figure.caption.71}%
-\contentsline {figure}{\numberline {\if@rl \I {3.5}\else \textLR {5.3}\fi }{\ignorespaces Arm Cortex-M modes of operation.}}{105}{figure.caption.72}%
+\contentsline {xchapter}{Appendix}{116}{chapter.5}%
+\contentsline {figure}{\numberline {\if@rl \I {1.5}\else \textLR {5.1}\fi }{\ignorespaces ST System Bootloader versions across STM32 families.}}{117}{figure.caption.86}%
+\contentsline {figure}{\numberline {\if@rl \I {2.5}\else \textLR {5.2}\fi }{\ignorespaces Overview of the System Flash Security Package (SFSP).}}{118}{figure.caption.88}%
+\contentsline {figure}{\numberline {\if@rl \I {3.5}\else \textLR {5.3}\fi }{\ignorespaces Arm Cortex-M modes of operation.}}{119}{figure.caption.89}%
 \addvspace {10\p@ }
-\contentsline {xchapter}{Carbon footprint}{108}{chapter.6}%
+\contentsline {xchapter}{Carbon footprint}{122}{chapter.6}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 

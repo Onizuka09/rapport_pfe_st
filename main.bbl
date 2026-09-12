@@ -88,6 +88,12 @@ Khoros.com. Khoros. 2026. Available on: \url{https://khoros.ai/developer/}
   Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
 
+\bibitem{cra}
+\BIBentryALTinterwordspacing
+O.~J. of~the European~Union. Cra. 2026. Available on:
+  \url{https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402847}
+\BIBentrySTDinterwordspacing
+
 \bibitem{psa}
 \BIBentryALTinterwordspacing
 ARM. Psa platform security architecture. 2026. Available on:
@@ -115,6 +121,42 @@ STMicroelectronics. Introduction to arm® trustzone® features on stm32l5,
 STMicroelectronics{}. How to navigate stm32 secure storage and key management
   across stm32 series. 2026. Available on:
   \url{https://community.st.com/stm32-mcus-60/how-to-navigate-stm32-secure-storage-and-key-management-across-stm32-series-167818}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mosquitto}
+\BIBentryALTinterwordspacing
+Eclipse. Eclipse mosquitto. 2026. Available on: \url{https://mosquitto.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{wireshark}
+\BIBentryALTinterwordspacing
+W.~Foundation. Wireshark. 2026. Available on:
+  \url{https://www.wireshark.org/download.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{flask}
+\BIBentryALTinterwordspacing
+Flask. Flask framework. 2026. Available on:
+  \url{https://flask.palletsprojects.com/en/stable/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{craclassification}
+\BIBentryALTinterwordspacing
+craevidencen. Cra product classification. 2026. Available on:
+  \url{https://craevidence.com/cra-compliance/product-classification}
+\BIBentrySTDinterwordspacing
+
+\bibitem{armpsa}
+\BIBentryALTinterwordspacing
+A.~Limited, ``Platform security architecture,'' accessed 2026. Available on:
+  \url{https://www.psacertified.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{commoncriteria}
+\BIBentryALTinterwordspacing
+C.~C.~R. Arrangement, ``Common criteria for information technology security
+  evaluation,'' accessed 2026. Available on:
+  \url{https://www.commoncriteriaportal.org/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{nistan4230}

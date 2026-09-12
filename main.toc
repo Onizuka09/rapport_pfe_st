@@ -123,57 +123,58 @@
 \select@language {english}
 \contentsline {chapter}{\numberline {\textLR {4}}\bgroup \beginL \latintext Developing a secure IoT application\endL \egroup }{85}{chapter.4}%
 \contentsline {section}{Introduction}{86}{section*.66}%
-\contentsline {section}{\numberline {\filterminitoc {4.}1}Design of the Secure IoT Application}{86}{section.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Application Requirements}{87}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi }Sensors}{88}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi }Initial Security Measures}{88}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.1.4}\else \textLR {4.1.4}\fi }Justification of the Functional Requirements}{89}{subsection.4.1.4}%
-\contentsline {section}{\numberline {\filterminitoc {4.}2}Threat Modeling, Security Assessment, and Security Functional Requirements}{89}{section.4.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi }Asset Identification}{90}{subsection.4.2.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .1}Server Certificate}{91}{subsubsection.4.2.1.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .2}Wi-Fi Credentials}{91}{subsubsection.4.2.1.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .3}MQTT Credentials}{91}{subsubsection.4.2.1.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .4}Server IP Address}{91}{subsubsection.4.2.1.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .5}Firmware Version}{92}{subsubsection.4.2.1.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .6}Sensor Readings}{92}{subsubsection.4.2.1.6}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .7}Firmware and Proprietary Code}{92}{subsubsection.4.2.1.7}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .8}Debug Access Port}{93}{subsubsection.4.2.1.8}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.2.4}\else \textLR {4.2.1}\fi .9}Physical Device}{93}{subsubsection.4.2.1.9}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.4}\else \textLR {4.2.2}\fi }Asset-to-Attack-Vector Mapping}{93}{subsection.4.2.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.2.4}\else \textLR {4.2.3}\fi }Identification of Vulnerabilities}{93}{subsection.4.2.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi }Security Functional Requirements}{96}{subsection.4.2.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .1}SFR-01: Secure Boot and Root of Trust}{96}{subsubsection.4.2.4.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .2}SFR-02: Firmware Authentication and Integrity}{96}{subsubsection.4.2.4.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .3}SFR-03: Secure Firmware Update}{97}{subsubsection.4.2.4.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .4}SFR-04: Anti-Rollback Protection}{97}{subsubsection.4.2.4.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .5}SFR-05: Production Debug Protection}{97}{subsubsection.4.2.4.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .6}SFR-06: Controlled Debug Lifecycle}{97}{subsubsection.4.2.4.6}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .7}SFR-07: Secure Storage of Sensitive Data}{97}{subsubsection.4.2.4.7}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .8}SFR-08: Security Isolation}{98}{subsubsection.4.2.4.8}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .9}SFR-09: Mutual Authentication and Secure Communication}{98}{subsubsection.4.2.4.9}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .10}SFR-10: MQTT Message Integrity and Replay Protection}{98}{subsubsection.4.2.4.10}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .11}SFR-11: Physical Tamper Protection}{98}{subsubsection.4.2.4.11}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.2.4}\else \textLR {4.2.4}\fi .12}SFR-12: Device Identity and Security State}{99}{subsubsection.4.2.4.12}%
-\contentsline {subsection}{\numberline {\if@rl \I {5.2.4}\else \textLR {4.2.5}\fi }Defense in Depth: The ``Security Onion'' Principle}{99}{subsection.4.2.5}%
-\contentsline {section}{Conclusion}{100}{subsection.4.2.5}%
+\contentsline {section}{\numberline {\filterminitoc {4.}1}Development and implementation of the application}{86}{section.4.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {0.1.4}\else \textLR {4.1.0}\fi .1}Designing the application}{87}{subsubsection.4.1.0.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Resources used}{87}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi }Implementing the application}{89}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .1}MQTT stack implementation}{90}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .2}TLS handshake implementation}{91}{subsubsection.4.1.2.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .3}Firmware over the air update implementation}{93}{subsubsection.4.1.2.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .4}IoT dashboard implementation}{96}{subsubsection.4.1.2.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi }Justification of the Design and Implementation}{99}{subsection.4.1.3}%
+\contentsline {section}{\numberline {\filterminitoc {4.}2}Regulations}{99}{section.4.2}%
+\contentsline {section}{\numberline {\filterminitoc {4.}3}Security assessment}{100}{section.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.4}\else \textLR {4.3.1}\fi }Asset Identification}{101}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.4}\else \textLR {4.3.2}\fi }Threat Identification and Attack Vector Mapping}{104}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.3.4}\else \textLR {4.3.3}\fi }Identification of Vulnerabilities}{105}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi }Security Functional Requirements}{107}{subsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .1}SFR-01: Secure Boot and Root of Trust}{107}{subsubsection.4.3.4.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .2}SFR-02: Firmware Authentication and Integrity}{108}{subsubsection.4.3.4.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .3}SFR-03: Secure Firmware Update}{108}{subsubsection.4.3.4.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .4}SFR-04: Anti-Rollback Protection}{108}{subsubsection.4.3.4.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .5}SFR-05: Production Debug Protection}{108}{subsubsection.4.3.4.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .6}SFR-06: Controlled Debug Lifecycle}{109}{subsubsection.4.3.4.6}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .7}SFR-07: Secure Storage of Sensitive Data}{109}{subsubsection.4.3.4.7}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .8}SFR-08: Security Isolation}{109}{subsubsection.4.3.4.8}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .9}SFR-09: Mutual Authentication and Secure Communication}{109}{subsubsection.4.3.4.9}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .10}SFR-10: MQTT Message Integrity and Replay Protection}{110}{subsubsection.4.3.4.10}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .11}SFR-11: Physical Tamper Protection}{110}{subsubsection.4.3.4.11}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .12}SFR-12: Device Identity and Security State}{110}{subsubsection.4.3.4.12}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.3.4}\else \textLR {4.3.5}\fi }Security Assessment Conclusion}{110}{subsection.4.3.5}%
+\contentsline {section}{\numberline {\filterminitoc {4.}4}Designing smart thermostat secure application }{111}{section.4.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.4}\else \textLR {4.4.1}\fi }TF-M security offering}{111}{subsection.4.4.1}%
+\contentsline {paragraph}{Immutable PSA RoT.}{111}{paragraph*.81}%
+\contentsline {paragraph}{PSA Updatable RoT.}{111}{paragraph*.82}%
+\contentsline {paragraph}{Application Updatable RoT.}{112}{paragraph*.83}%
+\contentsline {section}{Conclusion}{114}{table.caption.84}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{101}{chapter.5}%
-\contentsline {section}{Introduction}{102}{section*.68}%
-\contentsline {section}{Introduction}{102}{section*.68}%
-\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{102}{section.5.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{102}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{102}{subsection.5.1.2}%
-\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{105}{section.5.2}%
-\contentsline {paragraph}{Thread Mode and Handler Mode}{105}{paragraph*.73}%
-\contentsline {paragraph}{Privilege Levels}{106}{paragraph*.74}%
+\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{115}{chapter.5}%
+\contentsline {section}{Introduction}{116}{section*.85}%
+\contentsline {section}{Introduction}{116}{section*.85}%
+\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{116}{section.5.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{116}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{116}{subsection.5.1.2}%
+\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{119}{section.5.2}%
+\contentsline {paragraph}{Thread Mode and Handler Mode}{119}{paragraph*.90}%
+\contentsline {paragraph}{Privilege Levels}{120}{paragraph*.91}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon footprint\endL \egroup }{107}{chapter.6}%
-\contentsline {section}{Introduction}{108}{section*.75}%
-\contentsline {section}{Introduction}{108}{section*.75}%
+\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon footprint\endL \egroup }{121}{chapter.6}%
+\contentsline {section}{Introduction}{122}{section*.92}%
+\contentsline {section}{Introduction}{122}{section*.92}%
 \select@language {english}
-\contentsline {chapter}{Conclusion and Perspectives}{109}{chapter*.76}%
+\contentsline {chapter}{Conclusion and Perspectives}{123}{chapter*.93}%
 \select@language {english}
-\contentsline {chapter}{Bibliography}{110}{chapter*.77}%
+\contentsline {chapter}{Bibliography}{124}{chapter*.94}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 
