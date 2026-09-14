@@ -1,5 +1,4 @@
 \chapter{Appendix}
-\addcontentsline{toc}{section}{Introduction}
 
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
@@ -40,7 +39,7 @@ ST provides several bootloader-related solutions:
 
 As illustrated in Figure~\ref{fig:systembootloaderversions}, different STM32 families implement different generations of the ST System Bootloader.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/system_bootloader_versions}
 	\caption{ST System Bootloader versions across STM32 families.}
@@ -67,9 +66,9 @@ Beginning with the BL\_V2 family, ST introduced the \textbf{System Flash Securit
 
 Figure~\ref{fig:systembootloaderv3} illustrates the main components of the System Flash Security Package.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/system_bootloader_v3}
+	\includegraphics[width=0.5\linewidth]{img/system_bootloader_v3}
 	\caption{Overview of the System Flash Security Package (SFSP).}
 	\label{fig:systembootloaderv3}
 \end{figure}
@@ -92,7 +91,7 @@ The System Flash Security Package includes the following components:
 \label{sec:annex-cortex-m-modes}
 The Arm Cortex\textsuperscript{\textregistered}-M processor supports different execution modes depending on the code being executed and the current execution context. Figure~\ref{fig:cortx-mmodesops} illustrates the different operating modes of the Cortex-M processor.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/cortx-m_modes_ops}
 	\caption{Arm Cortex-M modes of operation.}
@@ -126,4 +125,197 @@ The relationship between the execution modes and privilege levels is summarized 
 	\item Thread Mode can execute in either \textbf{Privileged} or \textbf{Unprivileged} mode.
 	\item An unprivileged Thread Mode typically uses the \textbf{Process Stack Pointer (PSP)}.
 	\item Handler Mode and privileged Thread Mode typically use the \textbf{Main Stack Pointer (MSP)}.
+\end{itemize}
+
+\section{HTTP request}
+\label{appendix:http}
+HTTP (Hypertext Transfer Protocol) communication follows a request-response model. A client sends an HTTP request to a server, and the server processes the request and returns an HTTP response. Both the request and the response are composed of a start line, headers, an optional empty line separating the headers from the body, and an optional body\cite{http}.
+Figure~\ref{fig:httpanatmy} presents an overview of HTTP request and response. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.8\linewidth]{img/http_anatmy}
+	\caption{HTTP request - response overview}
+	\label{fig:httpanatmy}
+\end{figure}
+
+An HTTP request is sent by the client to request a resource or perform an operation on the server. Its general structure is illustrated in Figure~\ref{fig:httpanatmy}.
+
+The request consists of the following components:
+\begin{itemize}
+	\item \textbf{Request method:} specifies the operation to be performed, such as \texttt{GET} or \texttt{POST}, followed by the endpoint and the HTTP version.
+	
+	\item \textbf{Headers:} provide additional information about the request. Common headers include:
+	\begin{itemize}
+		\item \textbf{\texttt{Host}:} specifies the server to which the request is sent.
+		\item \textbf{\texttt{User-Agent}:} identifies the client software generating the request.
+		\item \textbf{\texttt{Accept}:} specifies the content types that the client can accept.
+		\item \textbf{\texttt{Content-Type}:} specifies the format of the data in the request body, such as \texttt{application/json}, \texttt{text/plain}, or \texttt{text/html}.
+		\item \textbf{\texttt{Content-Length}:} specifies the size of the request body in bytes.
+	\end{itemize}
+	
+	\item \textbf{Body:} contains the data to be transferred to the server. The body is optional and is typically used when the client needs to send data as part of the request.
+\end{itemize}
+
+After processing the request, the server returns an HTTP response. The response informs the client whether the request was successfully processed and may contain additional data.
+The response consists of the following components:
+
+\begin{itemize}
+	\item \textbf{Status line:} specifies the HTTP version and the status of the request using a status code and its corresponding reason phrase.
+	
+	\item \textbf{Headers:} provide additional information about the response. Common headers include:
+	\begin{itemize}
+		\item \textbf{\texttt{Server}:} identifies the server software that generated the response.
+		\item \textbf{\texttt{Date}:} specifies the date and time at which the response was generated.
+		\item \textbf{\texttt{Content-Length}:} specifies the size of the response body in bytes.
+		\item \textbf{\texttt{Content-Type}:} specifies the format of the response body, such as \texttt{text/html} or \texttt{application/json}.
+	\end{itemize}
+	
+	\item \textbf{Body:} contains the actual data returned by the server. The body is optional and may contain text, HTML, JSON, binary data, or other content depending on the requested resource.
+\end{itemize}
+
+
+\section{MQTT} 
+\label{appendix:mqtt}
+MQTT (Message Queuing Telemetry Transport) is a lightweight messaging protocol designed for communication between devices with limited resources and bandwidth.
+It follows a \textbf{publish/subscribe} communication model in which clients do not communicate directly with each other. Instead, communication is managed by an MQTT broker\cite{mqtt}.
+
+An MQTT client can act as a \textbf{publisher}, a \textbf{subscriber}, or both.
+A publisher sends messages to a specific \textit{topic}, while a subscriber
+subscribes to one or more topics to receive messages associated with them. The
+MQTT broker is responsible for receiving published messages and forwarding them
+to all clients subscribed to the corresponding topic.
+
+Figure~\ref{fig:mqttarchitecture} illustrates the basic MQTT communication
+model. 
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\linewidth]{img/mqtt_architecture}
+	\caption{MQTT publish/subscribe communication model}
+	\label{fig:mqttarchitecture}
+\end{figure}
+
+
+
+MQTT message is simply a packet send over the TCP/IP layer. Each MQTT packet consists of a \textbf{fixed header}, followed, depending on the packet type, by a \textbf{variable header} and a \textbf{payload}\cite{mqttpacket}.
+
+Figure~\ref{fig:mqttpacket} illustrates the general structure of an MQTT packet.
+
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\linewidth]{img/mqtt_packet}
+	\caption{General MQTT packet structure}
+	\label{fig:mqttpacket}
+\end{figure}
+
+The different parts of an MQTT packet are described below:
+
+\begin{itemize}
+	\item \textbf{Fixed header:} The fixed header is present in every MQTT
+	control packet and consists of two fields:
+	\begin{itemize}
+		\item \textbf{Control packet type:} the first four bits identify the
+		type of MQTT control packet, such as \texttt{CONNECT},
+		\texttt{PUBLISH}, \texttt{SUBSCRIBE}, or \texttt{DISCONNECT}.
+		\item \textbf{Flags:} the remaining four bits contain flags whose
+		meaning depends on the packet type. For example, some flags are used
+		to specify the Quality of Service (QoS) level of a \texttt{PUBLISH}
+		packet.
+		\item \textbf{Remaining Length:} specifies the number of bytes following this field, including the variable header and payload. It is
+		encoded using one to four bytes.
+	\end{itemize}
+	
+	\item \textbf{Variable header:} The variable header is present only for
+	packet types that require additional information. Its contents depend on
+	the type of MQTT control packet. It may contain fields such as a Packet
+	Identifier, a Topic Name, or protocol-specific information.
+	
+	\item \textbf{Payload:} The payload contains the data associated with the
+	MQTT packet. Its content and format depend on the packet type. For example,
+	the payload of a \texttt{PUBLISH} packet contains the application message
+	being transmitted, while the payload of a \texttt{CONNECT} packet contains
+	information such as the Client Identifier and connection parameters.
+\end{itemize}
+
+The fixed header is therefore always present, whereas the variable header and payload are optional and depend on the type of MQTT control packet. The \texttt{Remaining Length} field is particularly important when parsing MQTT packets because it allows the receiver to determine the size of the remaining
+part of the packet.
+\section{TLS handeshake}
+ \label{appendix:tls}
+ 
+Transport Layer Security (TLS) is a cryptographic protocol designed to establish a secure communication channel between a client and a server. It provides \textbf{confidentiality}, \textbf{integrity}, and \textbf{authentication}, protecting exchanged data from unauthorized access
+ or modification\cite{tls}.
+ 
+ A TLS connection is established through a \textbf{handshake}, during which
+ the client and server negotiate the security parameters, authenticate the
+ server, and establish shared cryptographic keys. Once the handshake is
+ completed, these keys are used to protect the application data.
+ 
+ Figure~\ref{fig:tlshandshake2} illustrates the TLS handshake.
+ 
+ 
+ \begin{figure}[H]
+ 	\centering
+ 	\includegraphics[width=0.85\linewidth]{img/tls-ssl-handshake.png}
+ 	\caption{TLS Handshake\cite{tls2}}
+ 	\label{fig:tlshandshake2}
+ \end{figure}
+ 
+These are the TLS v2.1 handshake steps:
+\begin{itemize}
+	\item \textbf{STEP 1:} A client sends the server a \texttt{ClientHello}
+	message that contains the client configuration settings, including the
+	SSL/TLS version, the data compression technique it employs, and randomly
+	generated data referred to as the \textit{Client Random}.
+	
+	\item \textbf{STEP 2:} The SSL/TLS server sends back a
+	\texttt{ServerHello} message that contains the public key, digital
+	certificate, session identifier, agreed cryptographic algorithms, and
+	randomly generated data referred to as the \textit{Server Random}.
+	
+	\item \textbf{STEP 3:} The client performs authentication by contacting
+	the Certificate Authority (CA) to validate the server's digital
+	certificate.
+	
+	\item \textbf{STEP 4:} During the \texttt{ClientKeyExchange} step, the
+	client extracts the public key from the certificate and generates a new
+	random sequence called the \textit{premaster secret}. This data is then
+	encrypted using the extracted public key and sent to the server.
+	
+	\item \textbf{STEP 5:} The server decrypts the message using its private
+	key.
+	
+	\item \textbf{STEP 6:} Both the client and the server use the
+	\textit{premaster secret} to generate a shared session key.
+	
+	\item \textbf{STEP 7:} The client sends an encrypted message using the
+	shared key. This message indicates that the client's part of the
+	handshake is complete.
+	
+	\item \textbf{STEP 8:} The server sends back an encrypted message,
+	confirming that its part of the handshake is complete.
+	
+	\item \textbf{STEP 9:} The handshake is completed, and the server and
+	client begin secure communication using the established shared session
+	keys.
+\end{itemize}
+\section{TCP/IP Model}
+The TCP/IP model is a layered networking framework that describes how data is communicated between devices over a network using standardized protocols to ensure reliable and efficient transmission~\cite{tcp}.
+
+The TCP/IP model consists of four layers: the Network Access, Internet, Transport, and Application layers. It provides a practical framework based on protocols that are widely implemented in real-world network communications. Although the TCP/IP model differs from the seven-layer Open System Interconnection (OSI) reference model, the two models provide similar abstractions for understanding network communication~\cite{osi}.
+Figure~\ref{fig:tcpmodel} presents the TCP/IP model.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.4\linewidth]{img/tcp_model}
+	\caption{TCP/IP model diagram}
+	\label{fig:tcpmodel}
+\end{figure}
+
+In the developed IoT application, the communication stack primarily relies on the following protocols:
+\begin{itemize}
+ 	\item \textbf{Application Layer:} MQTT and HTTP are used for application-level communication.
+ 	\item \textbf{Transport Layer:} TCP provides reliable communication between the STM32 device and the server.
+ 	\item \textbf{Internet Layer:} IP handles addressing and routing, allowing the device to reach the server across the local network.
+ 	\item \textbf{Network Access Layer:} Wi-Fi provides the physical and link-layer connectivity between the device and the local network infrastructure.
 \end{itemize}

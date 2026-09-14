@@ -23,15 +23,21 @@
 
 \bibitem{stgalance}
 \BIBentryALTinterwordspacing
-STMicroelectronics. St at a glance -- 2025 sustainability report. 2026.
-  Available on:
+STMicroelectronics. St at a glance -- 2025 sustainability report. Available on:
   \url{https://www.st.com/content/dam/aboutus/sustainability/reports/pdf/at-a-glance/st-sustainability-at-a-glance-2025-en.pdf}
   Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
 
+\bibitem{tls2}
+\BIBentryALTinterwordspacing
+Cloudflare, ``What happens in a tls handshake,'' accessed September 1, 2026.
+  Available on:
+  \url{https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/}
+\BIBentrySTDinterwordspacing
+
 \bibitem{stppt}
 \BIBentryALTinterwordspacing
-STMicroelectronics{}. Company presentation. 2026. Available on:
+STMicroelectronics{}. Company presentation. Available on:
   \url{https://www.st.com/content/dam/aboutus/who-we-are/pdf/st-company-presentation-en.pdf}
   Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
@@ -42,8 +48,8 @@ STMicroelectronics{{}}. St tunis site presentation. 2026 Internal document.
 
 \bibitem{NumIoTDev}
 \BIBentryALTinterwordspacing
-Statista. Expected number iot connections worldwide from 2022 2034. 2026.
-  Available on:
+Statista. Expected number iot connections worldwide from 2022 2034. Available
+  on:
   \url{https://www.statista.com/statistics/1183457/iot-connected-devices-worldwide/}
   Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
@@ -57,115 +63,221 @@ Stingrai. Iot attack statistics. 2026. Available on:
 
 \bibitem{stm32sec}
 \BIBentryALTinterwordspacing
-STMicroelectronics. Introduction to stm32 security. 2026. Available on:
+STMicroelectronics. Introduction to stm32 security. Available on:
   \url{https://www.st.com/resource/en/application_note/an5156-introduction-to-security-for-stm32-mcus-stmicroelectronics.pdf}
-  Accessed March 12, 2026.
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{STM32Trust}
 \BIBentryALTinterwordspacing
-------. Stm32trust. 2026. Available on:
+------. Stm32trust. Available on:
   \url{https://www.st.com/content/st_com/en/ecosystems/stm32trust.html}
-  Accessed March 12, 2026.
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{kanban}
 \BIBentryALTinterwordspacing
-Atlassian. Kanban methodology. 2026. Available on:
+Atlassian. Kanban methodology. Available on:
   \url{https://www.atlassian.com/agile/kanban} Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{stcommunity}
 \BIBentryALTinterwordspacing
-STMicroelectronics. Stcommunity. 2026. Available on:
+STMicroelectronics. Stcommunity. Available on:
   \url{https://community.st.com/community-guidelines-160/st-community-welcome-guide-118619}
-  Accessed March 12, 2026.
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{khoros}
 \BIBentryALTinterwordspacing
-Khoros.com. Khoros. 2026. Available on: \url{https://khoros.ai/developer/}
-  Accessed March 12, 2026.
+Khoros.com. Khoros. Available on: \url{https://khoros.ai/developer/} Accessed
+  September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{cra}
 \BIBentryALTinterwordspacing
-O.~J. of~the European~Union. Cra. 2026. Available on:
+O.~J. of~the European~Union. Cra. Available on:
   \url{https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402847}
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{psa}
 \BIBentryALTinterwordspacing
-ARM. Psa platform security architecture. 2026. Available on:
+ARM. Psa platform security architecture. Available on:
   \url{https://developer.arm.com/documentation/101892/0100/Security---Platform-Security-Architecture}
-  Accessed March 12, 2026.
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{trutzone}
 \BIBentryALTinterwordspacing
 STMicroelectronics. Introduction to arm® trustzone® features on stm32l5,
-  stm32u5, and stm32u3 mcus. 2026. Available on:
+  stm32u5, and stm32u3 mcus. Available on:
   \url{https://www.st.com/resource/en/application_note/an5347-introduction-to-arm-trustzone-features-on-stm32l5-stm32u5-and-stm32u3-mcus-stmicroelectronics.pdf}
-  Accessed March 12, 2026.
+  Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
+
+\bibitem{sbsfufaqarticle}
+\BIBentryALTinterwordspacing
+STMicroelectronics{{}}. X-cube-sbsfu faq. Available on:
+  \url{https://community.st.com/stm32-mcus-60/x-cube-sbsfu-faq-168286} Accessed
+  September 12, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{sbsfuminicomarticle}
+\BIBentryALTinterwordspacing
+STMicroelectronics{{{}}}. How to configure sbsfu firmware update with minicom.
+  Available on:
+  \url{https://community.st.com/stm32-mcus-60/how-to-configure-sbsfu-firmware-update-with-minicom-168339}
+  Accessed September 12, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{stm32wikisec}
+\BIBentryALTinterwordspacing
+STMicroelectronics{}, ``Stm32 wiki security category,'' accessed September 1,
+  2026. Available on: \url{https://wiki.st.com/stm32mcu/wiki/Category:Security}
+\BIBentrySTDinterwordspacing
+
+\bibitem{nistan4230}
+STMicroelectronics{{{}}}. Application note an4230, stm32 microcontroller random
+  number generation validation using the nist statistical test suite. \url
+  {https://www.st.com/resource/en/application_note/dm00073853-stm32-microcontroller-random-number-generation-validation-using-the-nist-statistical-t.pdf}.
+  Accessed March 12, 2026.
 
 \bibitem{aesarticle}
 \BIBentryALTinterwordspacing
 ------. Stm32 aes byte ordering: Why your encryption/decryption output doesn't
-  match the test vector. 2026. Available on:
+  match the test vector. Available on:
   \url{https://community.st.com/stm32-mcus-60/stm32-aes-byte-ordering-why-your-encryption-decryption-output-doesn-t-match-the-test-vector-165241}
+  Accessed March 12, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{securestoragearticle}
 \BIBentryALTinterwordspacing
 STMicroelectronics{}. How to navigate stm32 secure storage and key management
-  across stm32 series. 2026. Available on:
+  across stm32 series. Available on:
   \url{https://community.st.com/stm32-mcus-60/how-to-navigate-stm32-secure-storage-and-key-management-across-stm32-series-167818}
+  Accessed September 1, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{mbedtlsartilce}
+\BIBentryALTinterwordspacing
+STMicroelectronics. How to port mbed tls to stm32h573-dk with hardware
+  acceleration. Available on:
+  \url{https://community.st.com/stm32-mcus-60/how-to-port-mbed-tls-to-stm32h573-dk-with-hardware-acceleration-168305}
+  Accessed September 1, 2026.
+\BIBentrySTDinterwordspacing
+
+\bibitem{stm32wiki}
+\BIBentryALTinterwordspacing
+STMicroelectronics{{}}, ``Stm32 wiki,'' accessed September 1, 2026. Available
+  on: \url{https://wiki.st.com/stm32mcu/wiki/Main_Page}
+\BIBentrySTDinterwordspacing
+
+\bibitem{stcommkb}
+\BIBentryALTinterwordspacing
+STMicroelectronics, ``Stcommunity knowledge base,'' accessed September 1, 2026.
+  Available on: \url{https://community.st.com/stm32-mcus-60}
 \BIBentrySTDinterwordspacing
 
 \bibitem{mosquitto}
 \BIBentryALTinterwordspacing
-Eclipse. Eclipse mosquitto. 2026. Available on: \url{https://mosquitto.org/}
+Eclipse. Eclipse mosquitto. Available on: \url{https://mosquitto.org/} Accessed
+  September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{wireshark}
 \BIBentryALTinterwordspacing
-W.~Foundation. Wireshark. 2026. Available on:
-  \url{https://www.wireshark.org/download.html}
+W.~Foundation. Wireshark. Available on:
+  \url{https://www.wireshark.org/download.html} Accessed September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{flask}
 \BIBentryALTinterwordspacing
-Flask. Flask framework. 2026. Available on:
-  \url{https://flask.palletsprojects.com/en/stable/}
+Flask. Flask framework. Available on:
+  \url{https://flask.palletsprojects.com/en/stable/} Accessed September 1,
+  2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{craclassification}
 \BIBentryALTinterwordspacing
-craevidencen. Cra product classification. 2026. Available on:
-  \url{https://craevidence.com/cra-compliance/product-classification}
+craevidencen. Cra product classification. Available on:
+  \url{https://craevidence.com/cra-compliance/product-classification} Accessed
+  September 1, 2026.
 \BIBentrySTDinterwordspacing
 
 \bibitem{armpsa}
 \BIBentryALTinterwordspacing
-A.~Limited, ``Platform security architecture,'' accessed 2026. Available on:
-  \url{https://www.psacertified.org/}
+A.~Limited, ``Platform security architecture,'' accessed September 1, 2026.
+  Available on: \url{https://www.psacertified.org/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{commoncriteria}
 \BIBentryALTinterwordspacing
 C.~C.~R. Arrangement, ``Common criteria for information technology security
-  evaluation,'' accessed 2026. Available on:
+  evaluation,'' accessed September 1, 2026. Available on:
   \url{https://www.commoncriteriaportal.org/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{nistan4230}
+\bibitem{tfmprofile}
 \BIBentryALTinterwordspacing
-STMicroelectronics{{{}}}. Application note an4230 -- stm32 microcontroller
-  random number generation validation using the nist statistical test suite.
+T.~firmware M{}, ``Trusted-firmware-m profiles,'' accessed September 1, 2026.
+  Available on:
+  \url{https://trustedfirmware-m.readthedocs.io/en/tf-mv2.2.2/configuration/profiles/index.html}
+\BIBentrySTDinterwordspacing
+
+\bibitem{http}
+\BIBentryALTinterwordspacing
+mozilla, ``Http messages,'' accessed September 1, 2026. Available on:
+  \url{https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mqtt}
+\BIBentryALTinterwordspacing
+manubes, ``What is mqtt,'' accessed September 1, 2026. Available on:
+  \url{https://www.manubes.com/what-is-mqtt/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mqttpacket}
+\BIBentryALTinterwordspacing
+HiveMQ, ``Mqtt packet comprehensive guide,'' accessed September 1, 2026.
+  Available on:
+  \url{https://www.hivemq.com/blog/mqtt-packets-comprehensive-guide/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{tls}
+\BIBentryALTinterwordspacing
+A.~Bellore, ``The tls handshake explained,'' accessed September 1, 2026.
+  Available on: \url{https://auth0.com/blog/the-tls-handshake-explained/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{tcp}
+\BIBentryALTinterwordspacing
+GeeksforGeeks, ``Tcp/ip model,'' accessed September 1, 2026. Available on:
+  \url{https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{osi}
+\BIBentryALTinterwordspacing
+Wkipedia, ``Osi model,'' accessed September 1, 2026. Available on:
+  \url{https://en.wikipedia.org/wiki/OSI_model}
+\BIBentrySTDinterwordspacing
+
+\bibitem{guidebiancarbone}
+K.~Marzouki et Z.~Channouf, ``Guide d'estimation du bilan carbone d'un projet
+  de fin d'études,'' Institut Supérieur d'Informatique, Université Tunis El
+  Manar, 2026, version 1.0.
+
+\bibitem{nist}
+\BIBentryALTinterwordspacing
+NIST. National institute of standards and technology. 2026. Available on:
+  \url{https://www.nist.gov/about-nist}
+\BIBentrySTDinterwordspacing
+
+\bibitem{tfmu5}
+\BIBentryALTinterwordspacing
+T.~firmware M, ``Trusted-firmware-m on b-u585i-iot02a,'' accessed September 1,
   2026. Available on:
-  \url{https://www.st.com/resource/en/application_note/dm00073853-stm32-microcontroller-random-number-generation-validation-using-the-nist-statistical-test-suite-stmicroelectronics.pdf}
-  Accessed March 12, 2026.
+  \url{https://github.com/TrustedFirmware-M/trusted-firmware-m/tree/main/platform/ext/target/stm/b_u585i_iot02a}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}

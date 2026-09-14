@@ -26,7 +26,7 @@ To keep the scope of the project manageable while maintaining a realistic use ca
 The figure~\ref{fig:smartthemostatoverview} presents a general  overview of smart thermostat application
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/smart_themostat_overview}
+	\includegraphics[width=1\linewidth]{img/smart_themostat_overview}
 	\caption{IoT application overview}
 	\label{fig:smartthemostatoverview}
 \end{figure}
@@ -71,11 +71,12 @@ On the \textbf{software side}, several open-source components were used to imple
 The choice of software libraries and tools was made with two main objectives: reducing the maintenance effort required for the application and ensuring its portability.
 
 \subsection{Implementing the application}
-The figure~\ref{fig:smartthemostatoverview} presents a general overview of the system. However in this section we zoom in and present the implemented soltution illustrated by figure~\ref{fig:smartthemostatarchitecture} 
+The figure~\ref{fig:smartthemostatoverview} presents a general overview of the system. However in this section we zoom in and present the implemented solution illustrated by figure~\ref{fig:smartthemostatarchitecture} 
+
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/smart_themostat_architecture}
-	\caption{}
+	\includegraphics[width=1\linewidth]{img/smart_themostat_architecture}
+	\caption{smart thermostat solution architecture}
 	\label{fig:smartthemostatarchitecture}
 \end{figure}
 The following functionalities were implemented as part of the IoT application:
@@ -97,7 +98,7 @@ The figure~\ref{fig:appexecutionflow} below demonstrates the overall execution f
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/app_execution_flow}
+	\includegraphics[width=1\linewidth]{img/app_execution_flow}
 	\caption{Application execution flow}
 	\label{fig:appexecutionflow}
 \end{figure}
@@ -109,7 +110,7 @@ We implemented an MQTT stack that supports the following features:
 	\item Packet formatting
 	\item Connection, subscribe, publish, and keep-alive mechanisms
 	\item Automatic reconnection (TCP reconnect, MQTT reconnect, and resubscribe)
-	\item QoS levels 1 and 2
+	\item Quality of Service (QoS) levels 1 and 2
 	\item Security (TLS)
 \end{itemize}
 
@@ -117,14 +118,14 @@ Figure~\ref{fig:mqttexamplewireshark} shows a Wireshark capture of an MQTT publi
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/MQTT_example_wireshark}
+	\includegraphics[width=1\linewidth]{img/MQTT_example_wireshark}
 	\caption{MQTT publish frame Wireshark capture}
 	\label{fig:mqttexamplewireshark}
 \end{figure}
 
 The figure~\ref{fig:mqttsattemachine} below represents the MQTT client state machine.
 
-\begin{figure}
+\begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/mqtt_satte_machine}
 	\caption{MQTT state machine}
@@ -136,8 +137,8 @@ At the MQTT init phase we configure and initialize:
 	\item initialize TLS session 
 	
 \end{itemize}
-Refer to the annex for more information about MQTT.
-\subsubsection{TLS handshake implementation}
+Refer to the appendix~\ref{appendix:mqtt} for more information about MQTT.
+\subsubsection{TLS handshake, MbedTLS integration}
 Using mbedTLS functions, we were successful in configuring the necessary parameters for mbedTLS, enabling:
 
 \begin{itemize}
@@ -168,7 +169,7 @@ The figure~\ref{fig:tlshandshake} below shows the Wireshark capture of the TLS h
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/TLS_Handshake}
+	\includegraphics[width=1\linewidth]{img/TLS_Handshake}
 	\caption{TLSv1.2 handshake Wireshark capture}
 	\label{fig:tlshandshake}
 \end{figure}
@@ -178,6 +179,8 @@ The certificate is stored both on the server side and on the STM32 device, in fl
 At runtime, the server presents its certificate, and the STM32 device authenticates it. Once authentication succeeds, the STM32 and the server perform a key exchange (ECDHE) to derive a shared session key, and secure communication begins (TLS session).
 
 Each communication channel MQTTS and HTTPS  has its own independent secure session. MQTT and HTTP do not run concurrently; each maintains its own TLS session. HTTP only runs when a FOTA (Firmware Over-The-Air) update is requested, which is why, in Figure~\ref{fig:appexecutionflow}, the device disconnects from MQTT when an OTA update is requested. HTTPS is only initialized during OTA runtime, for firmware download.
+
+Refer to the appendix~\ref{appendix:tls} for more information about TLS handshake.
 \subsubsection{Firmware over the air update implementation} 
 The firmware update mechanism is divided into two main stages:
 
@@ -206,9 +209,9 @@ After receiving the notification, the STM32 initiates the firmware download by s
 
 On the STM32 side, the received data is temporarily stored in a buffer before being written to the inactive flash bank. Since flash programming may take longer than receiving data from the network, the buffer may occasionally become full. In this situation, the TCP/IP flow-control mechanism allows the STM32 to advertise a \textbf{TCP zero window}, indicating to the server that it should temporarily stop transmitting data. Once sufficient buffer space becomes available, the server resumes the transfer and the firmware download continues until completion.
 
-A detailed description of the HTTP request and response process is provided in the Annex\ref{annex:HTTP}.
+A detailed description of the HTTP request and response process is provided in the appendix~\ref{appendix:http}.
 
-\textbf{Firmware update using the STM32 dual-bank feature}:
+\textbf{2- Firmware update using the STM32 dual-bank feature}:
 
 Once the firmware image has been completely downloaded to the inactive flash bank, the second stage of the update process consists of activating the new firmware. As illustrated in Figure~\ref{fig:firmwareupdate}, this implementation uses the STM32 Flash memory \textbf{bank-swap} feature.
 
@@ -240,7 +243,7 @@ The IoT dashboard is implemented as a simple web page that provides a user inter
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/IoT_dashboard}
+	\includegraphics[width=1\linewidth]{img/IoT_dashboard}
 	\caption{STM32 IoT dashboard}
 	\label{fig:iotdashboard}
 \end{figure}
@@ -249,7 +252,7 @@ To provide a clearer overview of the different functionalities, Figure~\ref{fig:
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/dashboard_sections}
+	\includegraphics[width=1\linewidth]{img/dashboard_sections}
 	\caption{IoT dashboard sections}
 	\label{fig:dashboardsections}
 \end{figure}
@@ -288,7 +291,7 @@ Figure~\ref{fig:serverrunning} illustrates the local server running and serving 
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/server_running}
+	\includegraphics[width=0.9\linewidth]{img/server_running}
 	\caption{Local server running}
 	\label{fig:serverrunning}
 \end{figure}
@@ -297,7 +300,7 @@ Figure~\ref{fig:serverlogs} illustrates the server logs while handling MQTT mess
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/server_logs}
+	\includegraphics[width=0.9\linewidth]{img/server_logs}
 	\caption{Server handling MQTT and HTTP requests}
 	\label{fig:serverlogs}
 \end{figure}
@@ -536,7 +539,7 @@ For each asset listed in Table~\ref{tab:asset_identification}, we consider how a
 	False measurements, incorrect dashboard information, and potentially incorrect system behavior. \\
 	\hline
 	
-	\textbf{Firmware / proprietary code} &
+	\textbf{Firmware (proprietary code)} &
 	Debug access, Firmware extraction, physical attacks &
 	Reverse engineering, intellectual-property theft, vulnerability discovery, and exposure of embedded secrets. \\
 	\hline
@@ -600,8 +603,6 @@ This step examines the current implementation of the smart thermostat device and
 	\item \textbf{Insufficient device identity and state verification:}
 	The server does not have a sufficiently strong mechanism to verify the identity of the device and determine whether it is running an authorized firmware version and security state.
 	
-	\item \textbf{Insufficient message-level protection:}
-	The MQTT message counter implemented in the initial application is currently informational. Since the server does not yet enforce sequence validation or anomaly detection, the mechanism does not by itself prevent forged or replayed messages.
 	
 \end{itemize}
 
@@ -688,77 +689,180 @@ Based on the assets identified in Section~\ref{subsec:asset_identification}, the
 
 \subsection{Security Assessment Conclusion}
 \label{subsec:security_assessment_conclusion}
-
 The ten requirements defined above form a \textbf{defense-in-depth security architecture}. They provide a security baseline addressing the assets, threats, and vulnerabilities identified during the assessment and map to the essential CRA requirements\cite{cra}.
+
 
 At this stage, we have established \emph{what must be protected}, \emph{which threats must be considered}, \emph{which weaknesses exist}, and \emph{what security functions are required}. The next step is to translate these requirements into concrete secure solution on the STM32 B-U585I-IOT02A.
 
 
 \section{Designing smart thermostat secure device}
-In this section we delve into the design of the secure thermostat application 
+In this section, we delve into the design and development of the secure thermostat application.
+
+Rather than implementing the security architecture from scratch, which would require significant development effort, resources, and time for implementation and security validation, we build upon an existing security solution provided by ST. Using an established security framework allows us to take advantage of the security features already available on the STM32U585 MCU, as well as the software components and APIs required to implement the security functions identified in the previous sections, such as secure boot and secure firmware update. In addition, these solutions are developed with established security frameworks and certification schemes such as \textbf{PSA Certified} and \textbf{SESIP}, providing an additional level of assurance regarding their security architecture and implementation.
+
+As discussed in Chapter~\ref{chap:documentation}, Section~\ref{sec:sececosystem}, the STM32Trust security ecosystem provides a portfolio of security solutions targeting different security requirements and use cases. For the STM32U5 series, two solutions are particularly relevant to this project:
+
+\begin{itemize}
+	\item \textbf{SBSFU based on MCUboot}: provides a lightweight solution for secure boot and secure firmware updates.
+	
+	\item \textbf{Trusted Firmware-M (TF-M)}: provides a Trusted Execution Environment (TEE) based on Arm TrustZone, together with a secure boot chain, secure services, hardware isolation, and additional security mechanisms. TF-M is discussed in greater detail in Chapter~\ref{chap:documentation}, Section~\ref{sec:tfm2}.
+
+	
+\end{itemize}
+
+For this project, \textbf{Trusted Firmware-M (TF-M)} is selected as the security foundation for the application. This choice is motivated by its configurability and extensibility, as well as the range of security services it provides. In particular, TF-M provides the isolation and secure services required to implement the security functions identified in the previous sections while allowing the security architecture to be adapted to the requirements of the thermostat application.
+
+This section therefore focuses on the design and development of the secure application using TF-M. We first examine the security services provided by TF-M and establish how they can be mapped to the security functions and requirements identified previously. We then present the proposed theoretical architecture of the secure thermostat application based on TF-M, Finally, the required TF-M configuration elements are presented to show how the proposed architecture can be implemented using the framework.
+
 
 \subsection{TF-M security offering} 
-Adopting TF-M does not add a security "layer" on top of the existing thermostat firmware --- it restructures the firmware itself into a set of isolated execution domains, each holding only the privileges it needs. Figure~\ref{fig:tf-msecurityoffering} shows this architecture as implemented in the STM32CubeU5 TF-M example, which this project's target design follows directly.
 
-the pricture mas the secure functions TF-M offers with STM32U585 security features. 
-\begin{figure}
+Adopting TF-M does not add a security "layer" on top of the existing thermostat firmware. It restructures the firmware itself into a set of isolated execution domains, each holding only the privileges it needs. 
+
+Figure~\ref{fig:tf-msecurityoffering} shows TF-M application security features on STM32U5. 
+\begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/tf-m_security_offering}
+	\includegraphics[width=1\linewidth]{img/tf-m_security_offering}
 	\caption{TF-M security offering}
 	\label{fig:tf-msecurityoffering}
 \end{figure}
 
-The architecture is organized into three domains, each mapped to a specific subset of the SFRs defined in Section~\ref{subsec:security_functional_requirements}:
+As we explained in Chapter~\ref{chap:documentation}, Section~\ref{sec:tfm2} TF-M is ogranized into a non-secure processing environment and secure processing environment.
 
-\paragraph{Immutable PSA RoT.} This is the first code to execute after reset, and the only code trusted unconditionally. It implements \textbf{Secure Boot} and \textbf{Secure Firmware Update}: it verifies the ECDSA signature of the installed firmware image, checks the anti-rollback counter, and only then hands control to the rest of the system. This domain, together with its associated secrets, is made immutable once security is activated and is hidden from execution once its job is done. It directly satisfies \textbf{SFR-01} (Secure Boot and Root of Trust), \textbf{SFR-02} (Firmware Authentication and Integrity), and \textbf{SFR-04} (Anti-Rollback Protection).
 
-\paragraph{PSA Updatable RoT.} Running secure and privileged, this domain hosts the services that our thermostat's secrets and cryptographic operations move into: key storage, internal trusted storage (ITS), protected storage (PS), and the crypto service that wraps mbedTLS together with the PKA/SAES/HASH hardware accelerators. This is where the Wi-Fi credentials, MQTT credentials, and TLS key material identified as critical assets in Section~\ref{subsec:asset_identification} are relocated, out of reach of the application code that previously stored them in plaintext flash. This domain satisfies \textbf{SFR-07} (Secure Storage of Sensitive Data) and \textbf{SFR-09} (Mutual Authentication and Secure Communication), and, through the attestation service, \textbf{SFR-12} (Device Identity and Security State).
+Figure~\ref{fig:tf-msecurityoffering} illustrates how the TF-M secure processing environment components are mapped onto the security features provided by the STM32U5.
 
-\paragraph{Application Updatable RoT.} This is where our own code lives: the sensor drivers, the custom MQTT stack, the custom HTTP client, and the dashboard logic. Under TF-M, this code runs \textbf{nonsecure}, isolated from the two domains above by TrustZone, the MPU, the SAU, and the GTZC. It can no longer touch a credential or a key directly --- every sensitive operation is requested through a secure call into the PSA Updatable RoT, which performs the operation and returns only the result. This isolation is what satisfies \textbf{SFR-08} (Security Isolation): a vulnerability in the hand-rolled MQTT or HTTP stack no longer has a direct path to the credentials or keys.
 
-Two further mechanisms cut across all three domains rather than belonging to one:
+The \textbf{Immutable PSA Root of Trust (RoT)} contains BL2, the bootloader based on MCUboot. It implements the secure boot and secure firmware update mechanisms. During the boot process, the firmware image is authenticated, its integrity is verified, and the anti-rollback mechanism is checked before execution is allowed. Once security is activated, this part of the system is intended to remain immutable and provides the initial trust anchor for the rest of the system.
+
+The \textbf{PSA Updatable RoT} contains the platform secure services that execute in the privileged secure domain. In this project, these services include cryptographic services, Internal Trusted Storage (ITS), Protected Storage (PS), and Initial Attestation. These services isolate sensitive operations and data from the application code and provide controlled interfaces through which the application can access security functionality.
+
+The \textbf{Application Updatable RoT} provides the security boundary for the secure application components (customized user secure services).
+
+In addition to the execution domains defined by TF-M, several STM32U5 hardware security mechanisms apply across these domains:
 
 \begin{itemize}
-	\item \textbf{RDP Level 2 with DAP disable} closes the debug port by default in production and satisfies \textbf{SFR-05} (Production Debug Protection), while the OEM2-password regression path from RDP Level 2 back to Level 1 provides the authenticated re-opening required by \textbf{SFR-06} (Controlled Debug Lifecycle).
-	\item \textbf{The antitamper peripheral} runs independently of the execution domain currently active and satisfies \textbf{SFR-11} (Physical Tamper Protection): on detecting an intrusion, it forces immediate erasure of SRAM2 and cryptographic peripherals and triggers a reset, regardless of what the application was doing at the time.
+	\item \textbf{TrustZone, MPU, SAU, and GTZC} provide hardware-assisted isolation between secure and non-secure resources and enforce the security boundaries defined by the system architecture.
+	
+	\item \textbf{RDP Level 2 with DAP disable} protects the device against unauthorized access through the debug interface during production. The OEM2-password regression mechanism provides a controlled mechanism for authorized regression when required.
+	
+	\item \textbf{The anti-tamper peripheral} provides hardware-level protection against physical tampering attempts. When a configured tamper event is detected, the corresponding protection mechanisms can be triggered independently of the software execution domain.
+	
 \end{itemize}
 
-Table~\ref{tab:sfr_tfm_mapping} summarizes this mapping, showing that every SFR defined in this chapter is satisfied by a feature already present in the STM32CubeU5 TF-M reference example --- the implementation gap for this project is therefore a porting effort, not a design gap.
+The combination of TF-M software services and STM32U5 hardware security mechanisms therefore provides the security foundation on which the thermostat application can be constructed.
 
-\begin{table}
-	\centering
+\subsection{Mapping TF-M and STM32U5 features to the SFRs}
+The previous section demonstrated the capabilities of the TF-M along with STM32U5 security features. This Justifies our choice of TF-M as it proves it is rich of features. 
+In this subsection we map the features that TF-M provides with the SFR we set in \ref{subsec:security_functional_requirements} as shown in The table~\ref{tab:sfr_tfm_mapping}.
+
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable}{|p{2.5cm}|p{11.7cm}|}
 	\caption{Mapping of Security Functional Requirements to TF-M / STM32U5 features}
-	\label{tab:sfr_tfm_mapping}
-	\begin{tabularx}{\textwidth}{|p{2.2cm}|X|p{3.3cm}|}
-		\hline
-		\textbf{SFR} & \textbf{TF-M / STM32U5 Feature} & \textbf{Execution Domain} \\
-		\hline
-		SFR-01, SFR-02 & Secure Boot (\texttt{TFM\_SBSFU\_Boot}), ECDSA-signed image verification & Immutable PSA RoT \\
-		\hline
-		SFR-03 & Firmware update via SWAP bank, gated by secure boot verification & Immutable PSA RoT \\
-		\hline
-		SFR-04 & Anti-rollback counters & Immutable PSA RoT \\
-		\hline
-		SFR-05 & RDP Level 2 + DAP disable & Cross-domain \\
-		\hline
-		SFR-06 & RDP Level 2 with OEM2 password regression & Cross-domain \\
-		\hline
-		SFR-07 & Protected SRAM2, secure/internal trusted storage (ITS/PS) & PSA Updatable RoT \\
-		\hline
-		SFR-08 & TrustZone, MPU, SAU, GTZC isolation & Application Updatable RoT boundary \\
-		\hline
-		SFR-09 & Crypto services: mbedTLS + PKA/SAES/HASH accelerators & PSA Updatable RoT \\
-		\hline
-		SFR-10 & Crypto services (message authentication primitives); enforcement remains server-side & PSA Updatable RoT (device side only) \\
-		\hline
-		SFR-11 & Antitamper peripheral & Cross-domain \\
-		\hline
-		SFR-12 & Initial attestation service & PSA Updatable RoT \\
-		\hline
-	\end{tabularx}
-\end{table}
+	\label{tab:sfr_tfm_mapping} \\
+	\hline
+	\textbf{SFR} & \textbf{TF-M / STM32U5 Feature} \\
+	\hline
+	\endfirsthead
+	
+	\hline
+	\textbf{SFR} & \textbf{TF-M / STM32U5 Feature} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{2}{r}{\textit{Continued on next page}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	SFR-01, SFR-02
+	& Secure Boot (\texttt{TFM\_SBSFU\_Boot}) and ECDSA-signed image verification. \\
+	\hline
+	
+	SFR-03
+	& Firmware update using the STM32 dual-bank flash and bank-swap functionality, with the update process gated by secure boot verification. \\
+	\hline
+	
+	SFR-04
+	& Anti-rollback protection using monotonic version or rollback counters to prevent the installation of older firmware versions. \\
+	\hline
+	
+	SFR-05
+	& Readout protection (RDP) Level 2 combined with Debug Access Port (DAP) disable to prevent unauthorized access to device memory and debug interfaces. \\
+	\hline
+	
+	SFR-06
+	& RDP Level 2 with OEM2 password-based regression mechanism for controlled regression from the protected configuration. \\
+	\hline
+	
+	SFR-07
+	& Protected SRAM2 together with TF-M Internal Trusted Storage (ITS) and Protected Storage (PS) services for protecting sensitive data. \\
+	\hline
+	
+	SFR-08
+	& Hardware-assisted isolation using Arm TrustZone, the Memory Protection Unit (MPU), Security Attribution Unit (SAU), and Global TrustZone Controller (GTZC). \\
+	\hline
+	
+	SFR-9
+	& STM32U5 anti-tamper peripheral and associated hardware mechanisms for detecting physical tampering attempts. \\
+	\hline
+	
+	SFR-10
+	& TF-M Initial Attestation service for providing evidence of the device's security state to an authorized verifier. \\
+	\hline
+\end{longtable}
 
-Concretely, for the thermostat, this changes the boot and runtime flow as follows: on reset, only the immutable Secure Boot code executes, verifying the installed image before anything else runs; once verified, the secure privileged services (crypto, storage, attestation) initialize and lock their own configuration until the next reset; only then does the nonsecure application --- our sensor drivers, MQTT stack, HTTP client, and dashboard --- start executing, with every credential access and every cryptographic operation now passing through a secure boundary instead of living in the same address space as the rest of the code.
+\subsection{Designing the Secure Application}
+
+This section presents the redesigned architecture of the smart thermostat, taking into account the security requirements defined in the previous sections. Figure~\ref{fig:tfmsmartthermostat} illustrates the proposed architecture based on TF-M.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/tfm_smartthermostat}
+	\caption{TF-M-based smart thermostat architecture}
+	\label{fig:tfmsmartthermostat}
+\end{figure}
+
+The architecture enforces isolation between the different components of the system and is divided into three main execution domains: the secure bootloader (BL2), the Secure Processing Environment (SPE), and the Non-Secure Processing Environment (NSPE).
+
+\begin{itemize}
+	\item \textbf{Secure Bootloader (BL2):} BL2 is responsible for establishing the initial root of trust and verifying the authenticity and integrity of the firmware before it is executed.
+	
+	\item \textbf{Secure Processing Environment (SPE):} The SPE hosts TF-M and provides the security services required by the application. These services include:
+	\begin{itemize}
+		\item \textbf{Cryptographic services:} provide cryptographic operations through the Mbed TLS API. Cryptographic operations are isolated from the non-secure application and are accessed through the PSA API. This isolation ensures that sensitive cryptographic operations and associated key material are not directly accessible to the non-secure application.
+		
+		\item \textbf{Internal Trusted Storage (ITS):} provides secure storage for sensitive data such as TLS certificates and Wi-Fi and MQTT credentials.
+		
+		\item \textbf{Firmware update service:} provides a secure mechanism for installing new firmware without relying directly on the \texttt{SWAP\_BANK} flash functionality from the non-secure application. The service can also provide additional functionality, such as querying information about the stored firmware images.
+		
+		\item \textbf{Initial Attestation:} provides evidence of the device's security state, allowing a remote server to authenticate the device and verify that it is a genuine and trusted device.
+	\end{itemize}
+	
+	\item \textbf{Non-Secure Processing Environment (NSPE):} The NSPE runs the main smart thermostat application, including the thermostat logic, sensor data collection, and network communication stacks such as HTTP and MQTT.
+	
+\end{itemize}
+
+The architecture presented above is currently a theoretical design and is being implemented as part of the project. Consequently, some aspects of the architecture may evolve during implementation as practical constraints and integration requirements are identified.
+
+To enable this architecture in TF-M, several configuration options must be defined. As shown in Figure~\ref{fig:tfmsmartthermostat}, the proposed architecture does not use an Application Root of Trust (ARoT) and relies on a single isolation level. The following TF-M configuration is therefore used:
+
+\begin{itemize}
+
+	\item \textbf{TF-M profile:} The \texttt{medium\_arotless} profile is selected. TF-M provides several predefined profiles, each representing a different set of configuration options and enabled components~\cite{tfmprofile}. The \texttt{medium\_arotless} profile is appropriate for an architecture without an Application Root of Trust.
+	
+	\item \textbf{TFM isolation level:} Isolation level~1 is selected because the architecture does not require multiple isolated application partitions.
+	
+	\item \textbf{TF-M execution model:} The Secure Function (SFN) model is selected to reduce the memory footprint and implementation complexity. Since the architecture uses a single isolation level, the additional isolation mechanisms and overhead associated with the IPC model are not required for the current design.
+
+	
+\end{itemize}
+
 \section*{Conclusion}
 \addcontentsline{toc}{section}{Conclusion}
-\tab The testing phase confirms that the custom Seabot distribution operates correctly on the target hardware. All essential components: system services, NVIDIA GPU support, ZED 2i camera integration, and ROS 2 communication, function as expected. While there is more work to be done, the current implementation provides a solid foundation for an embedded Linux distribution. The system meets the core requirements and demonstrates the viability of our custom Yocto-based approach.
+
+In this chapter, we developed a functional IoT application with TLS support, providing a practical foundation for the subsequent security analysis and implementation. We also established a roadmap for developing a secure-by-design application, explaining the motivation for integrating security from the early stages of development and presenting the methodology followed to identify and address the application's security requirements that aligns with security regulations.
+

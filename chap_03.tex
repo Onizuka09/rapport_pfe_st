@@ -9,81 +9,17 @@
 \section*{Introduction}
 \addcontentsline{toc}{section}{Introduction}
 
-The analysis of the STM32 security community presented in Chapter~\ref{ref:AnalysisSection} highlighted several recurring difficulties faced by developers. Based on this analysis (see Section~\ref{ref:AnalysisConc}), a set of technical articles and FAQs was selected and developed.
+The analysis of the STM32 security community presented in section~\ref{ref:AnalysisSection} chapter~\ref{chap:chap1} highlighted several recurring difficulties faced by developers. Based on this analysis (see Section~\ref{ref:AnalysisConc}), a set of technical articles and FAQs was selected and developed.
 
 The goal of this chapter is to present the tools used during the documentation work and to describe the articles contributed to the ST Community knowledge base. In addition, active participation in the ST Community allowed direct support of developers facing security-related issues. This chapter presents the main deliverables resulting from this work.
 
 %------------------------------------------------------------------------------
-\section{Tools}
+\section{Hardware and software environment}
 \label{sec:tools}
 
 During the development of the articles, both software and hardware materials were used. They are introduced in this section.
 
-\subsection{Software Materials}
-
-This subsection presents the main software tools used during the development of the articles.
-
-\subsubsection{STM32CubeIDE}
-STM32CubeIDE is an integrated development environment (IDE) provided by STMicroelectronics. It is based on Eclipse and includes a complete set of tools for developing, compiling, debugging, and programming applications on STM32 microcontrollers. In this work, STM32CubeIDE was used to build and debug SBSFU, Mbed TLS, and TF-M projects.
-Figure~\ref{fig:stm32cubeide} represents the logo of STM32CubeIDE software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/STM32CubeIDE}
-	\caption{STM32CUbeIDE}
-	\label{fig:stm32cubeide}
-\end{figure}
-
-\subsubsection{STM32CubeMX}
-STM32CubeMX is a graphical configuration tool that allows the generation of initialization code for STM32 microcontrollers. It enables the configuration of peripherals, clock trees, middleware, and pin assignments. In this project, it was used to create and configure Mbed TLS projects and to reproduce user issues reported on the community in order to provide accurate solutions.
-Figure~\ref{fig:stm32cubeide} represents the logo of STM32CubeMX software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/STM32CubMX}
-	\caption{STM32CubeMX logo}
-	\label{fig:stm32cubmx}
-\end{figure}
-
-\subsubsection{STM32CubeProgrammer}
-STM32CubeProgrammer is a multi-platform tool used to program and configure STM32 microcontrollers. It supports flash programming, option-byte configuration, and device provisioning. In this work, it was used to flash secure bootloaders, configure RDP levels, and manage product states during the development and validation of secure applications.
-Figure~\ref{fig:stm32cubeprogrammer} represents the logo of VSCode software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/STM32CubeProgrammer}
-	\caption{STM32CubeProgrammer}
-	\label{fig:stm32cubeprogrammer}
-\end{figure}
-
-
-\subsubsection{Visual Studio Code}
-Visual Studio Code (VS Code) is a lightweight and extensible source-code editor. It was used as a complementary development environment for editing source files, reviewing configuration scripts, and working with Markdown documentation and CMake-based TF-M projects.
-Figure~\ref{fig:vscode} represents the logo of VSCode software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/vscode_logo.png}
-	\caption{VSCode logo}
-	\label{fig:vscode}
-\end{figure}
-\subsubsection{Minicom}
-Minicom is a text-based serial communication program commonly used on Linux systems. It was employed to perform YMODEM firmware updates on SBSFU projects and to visualize serial logs.
-Figure~\ref{fig:minicom} represents the logo of Minicom software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/minicom}
-	\caption{Minicom logo}
-	\label{fig:minicom}
-\end{figure}
-
-\subsubsection{Tera Term}
-Tera Term is a free terminal emulator for Windows. It was used as an alternative to Minicom for serial communication and YMODEM firmware transfer when working in a Windows environment with SBSFU examples, as well as for visualizing serial logs.
-Figure~\ref{fig:teraterm} represents the logo of Tera Term software.
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/TeraTerm}
-	\caption{Tera Term logo}
-	\label{fig:teraterm}
-\end{figure}
-
-\subsection{Hardware Materials}
+\subsection{Hardware platform}
 
 Several STM32 development boards were used during the internship (including STM32G431, STM32H755, and STM32C071). The main boards used for the articles presented in this chapter are described below.
 
@@ -117,12 +53,40 @@ Figure~\ref{fig:nucleol4} represents the STM32H573I-DK device.
 	\label{fig:stm32h573dk}
 \end{figure}
 
+\subsection{Software tools}
+
+This subsection presents the main software tools used during the development of the articles.
+
+\subsubsection{STM32CubeIDE}
+STM32CubeIDE is an integrated development environment (IDE) provided by STMicroelectronics. It is based on Eclipse and includes a complete set of tools for developing, compiling, debugging, and programming applications on STM32 microcontrollers. In this work, STM32CubeIDE was used to build and debug SBSFU, Mbed TLS, and TF-M projects.
+
+
+
+\subsubsection{STM32CubeMX}
+STM32CubeMX is a graphical configuration tool that allows the generation of initialization code for STM32 microcontrollers. It enables the configuration of peripherals, clock trees, middleware, and pin assignments. In this project, it was used to create and configure Mbed TLS projects and to reproduce user issues reported on the community in order to provide accurate solutions.
+
+
+\subsubsection{STM32CubeProgrammer}
+STM32CubeProgrammer is a multi-platform tool used to program and configure STM32 microcontrollers. It supports flash programming, option-byte configuration, and device provisioning. In this work, it was used to flash secure bootloaders, configure RDP levels, and manage product states during the development and validation of secure applications.
+
+
+
+\subsubsection{Visual Studio Code}
+Visual Studio Code (VS Code) is a lightweight and extensible source-code editor. It was used as a complementary development environment for editing source files, reviewing configuration scripts, and working with Markdown documentation and CMake-based TF-M projects.
+
+\subsubsection{Minicom}
+Minicom is a text-based serial communication program commonly used on Linux systems. It was employed to perform YMODEM firmware updates on SBSFU projects and to visualize serial logs.
+
+\subsubsection{Tera Term}
+Tera Term is a free terminal emulator for Windows. It was used as an alternative to Minicom for serial communication and YMODEM firmware transfer when working in a Windows environment with SBSFU examples, as well as for visualizing serial logs.
+
+
 \section{Articles Related to SBSFU}
 \label{sec:sbsfu}
 
 This section presents the documentation produced around the Legacy SBSFU solution. A theoretical overview of SBSFU was already provided in Chapter~2 (Section~\ref{ref:sbsfu_overview}).
 
-\subsection{Legacy SBSFU FAQ}
+\subsection{X-CUBE-SBSFU FAQ}
 
 This article is structured as a set of questions and answers addressing the most frequent issues reported by the community regarding SBSFU.
 
@@ -151,7 +115,15 @@ The following questions are covered in the article:
 	\item How to adapt SBSFU to another STM32 platform?
 \end{itemize}
 
-\textbf{Status:} Not published yet.
+\textbf{Status:} Published on ST Community\cite{sbsfufaqarticle}.
+Figure~\ref{fig:sbsfuarticlestcomm} shows the published article.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/sbsfuarticle_stcomm}
+	\caption{X-CUBE-SBSFU FAQ published on ST Community}
+	\label{fig:sbsfuarticlestcomm}
+\end{figure}
+
 
 \subsection{Porting a CubeMX-generated Application to an SBSFU Project}
 
@@ -191,7 +163,7 @@ The article is structured as follows:
 
 \textbf{Status:} Not published yet.
 
-\subsection{Activating Firmware Updates in SBSFU Using Minicom}
+\subsection{How to configure SBSFU firmware update with Minicom}
 \label{subsec:minicom}
 
 Many developers encountered practical difficulties when testing the firmware update feature on Linux machines using Minicom.
@@ -224,112 +196,14 @@ The article is structured as follows:
 	\item Related Links
 \end{enumerate}
 
-\textbf{Status:} Not published yet.
-
-%------------------------------------------------------------------------------
-\section{Other Articles}
-\label{sec:other-articles}
-
-This section presents additional articles that could not be grouped under a single theme.
-
-\subsection{STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}
-
-Several community posts reported unexpected AES results that did not match NIST standard test vectors. The root cause was often related to byte ordering rather than to the cryptographic algorithm itself.
-
-This hands-on article clarifies the difference between logical data representation and memory representation, and provides a practical method to identify and correct byte-ordering issues when comparing STM32 cryptographic results with reference test vectors.
-
-The article is structured as follows:
-
-\begin{enumerate}[label=\arabic*.]
-	\item Introduction
-	\item AES on STM32: What Matters Here?
-	\item The Byte-Order Problem
-	\item Endianness Reminder
-	\item Case Study
-	\begin{itemize}
-		\item Case study: Array of bytes (\texttt{uint8\_t[]})
-		\item Case study: Array of words (\texttt{uint32\_t[]})
-	\end{itemize}
-	\item Fixing the Issue with the Swap Mechanism
-	\item Does This Only Affect ECB Mode?
-	\item Complete Working Example
-	\item Expected Result
-	\item Recommendations When Working with AES
-	\item Annex
-	\begin{itemize}
-		\item OpenSSL Example
-		\item Python Cryptodome Library
-	\end{itemize}
-	\item Related Links
-\end{enumerate}
-
-\textbf{Status:} Published on the ST Community~\cite{aesarticle}.
-
+\textbf{Status:} Published on ST Community\cite{sbsfuminicomarticle}.
+Figure~\ref{fig:sbsfuminicomstcomm} shows the published article.
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.75\linewidth]{img/st_article_aes}
-	\caption{STM32 AES byte ordering article published on the ST Community}
-	\label{fig:starticleaes}
+	\includegraphics[width=0.7\linewidth]{img/sbsfuminicom_stcomm}
+	\caption{How to configure SBSFU firmware update with Minicom}
+	\label{fig:sbsfuminicomstcomm}
 \end{figure}
-
-\subsection{How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}
-
-Protecting cryptographic keys and sensitive data is a recurring concern among STM32 developers. During the learning and documentation process, a lack of unified documentation covering all available solutions was identified, resulting in a steep learning curve.
-
-The purpose of this article is to provide a getting-started guide that presents the main secure storage mechanisms available on STM32 microcontrollers and explains recommended practices for key management in the context of the STM32Trust ecosystem.
-
-The article is structured as follows:
-
-\begin{enumerate}[label=\arabic*.]
-	\item Introduction
-	\item Secure Storage
-	\begin{itemize}
-		\item OBKeys
-		\item Hardware Keys
-		\item Secure Storage for H7S/R
-		\item Secure Storage for H5
-		\item Comparison between H7R/S and H5
-		\item Customer Secure Storage (CKS)
-		\item Software-based Secure Storage
-	\end{itemize}
-	\item Key Management
-	\begin{itemize}
-		\item Secure AES (SAES)
-		\item Coupling and Chaining Bridge (CCB)
-		\item Private Key Protection, Wrapping and Unwrapping
-		\item Key Management Across STM32 Products Matrix
-	\end{itemize}
-	\item Annex: System Configuration, Boot and Security
-	\item Conclusion
-	\item Related Links
-\end{enumerate}
-
-\textbf{Status:} Published on the ST Community~\cite{securestoragearticle}.
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.75\linewidth]{img/st_article_secure_storage}
-	\caption{STM32 Secure Storage and Key Management article published on the ST Community}
-	\label{fig:starticlesecurestorage}
-\end{figure}
-
-\subsection{Porting Mbed TLS to the STM32H573-DK with Hardware Acceleration}
-\label{subsec:mbedtls}
-
-This article is an updated version of a previous community article on porting Mbed TLS to the STM32H5 platform with hardware crypto acceleration.
-
-It provides a practical guide to integrating \textbf{mbedTLS v3.6.6} with STM32CubeIDE and enabling hardware-accelerated cryptographic operations on the STM32H5 series, using the STM32H573I-DK as the reference platform.
-
-The article covers:
-\begin{itemize}
-	\item Integrating mbedTLS into an STM32CubeIDE project;
-	\item Adding the STM32H5-specific \texttt{mbedtls\_alt} implementations;
-	\item Configuring mbedTLS to use the available hardware cryptographic accelerators;
-	\item Running the self-tests provided by the mbedTLS library to verify the configuration.
-\end{itemize}
-
-\textbf{Status:} Not published yet.
-
 
 %------------------------------------------------------------------------------
 \section{Articles related to Trusted Firmware-M}
@@ -395,9 +269,123 @@ This document provides an up-to-date alternative to the official ST documentatio
 
 ST has moved its TF-M porting from the previous SBSFU-style approach to full alignment with the official Trusted Firmware-M project. Consequently, the project structure, build system, and configuration method have significantly changed.
 
-This document provides a complete overview of TF-M internals, the ST porting, supported features, a getting-started guide, and the recommended development model. It is intended to be published on the STM32 Wiki.
+This document provides a complete overview of TF-M internals, the ST porting, supported features, a getting-started guide, and the recommended development model. It is intended to be published on the STM32 Wiki security category\cite{stm32wikisec}. More information about the STM32 Wiki is provided in section~\ref{subsubsec:diffstm32wiki}.
 
-\textbf{Status:} To be published on the STM32 Wiki. 
+\textbf{Status:} To be published on the STM32 Wiki security category. 
+
+%------------------------------------------------------------------------------
+\section{Other Articles}
+\label{sec:other-articles}
+
+This section presents additional articles that could not be grouped under a single theme.
+
+\subsection{STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}
+
+Several community posts reported unexpected AES results that did not match NIST(National Institute of Standards and Technology) \footnote{NIST is a U.S. government agency that develops and publishes technical standards, guidelines, and test vectors widely used for evaluating cryptographic algorithms and implementations\cite{nistan4230}.}standard test vectors. The root cause was often related to byte ordering rather than to the cryptographic algorithm itself.
+
+This hands-on article clarifies the difference between logical data representation and memory representation, and provides a practical method to identify and correct byte-ordering issues when comparing STM32 cryptographic results with reference test vectors.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item AES on STM32: What Matters Here?
+	\item The Byte-Order Problem
+	\item Endianness Reminder
+	\item Case Study
+	\begin{itemize}
+		\item Case study: Array of bytes (\texttt{uint8\_t[]})
+		\item Case study: Array of words (\texttt{uint32\_t[]})
+	\end{itemize}
+	\item Fixing the Issue with the Swap Mechanism
+	\item Does This Only Affect ECB Mode?
+	\item Complete Working Example
+	\item Expected Result
+	\item Recommendations When Working with AES
+	\item Annex
+	\begin{itemize}
+		\item OpenSSL Example
+		\item Python Cryptodome Library
+	\end{itemize}
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Published on the ST Community~\cite{aesarticle}.
+Figure~\ref{fig:starticleaes} shows the published article.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\linewidth]{img/st_article_aes}
+	\caption{STM32 AES byte ordering article published on the ST Community}
+	\label{fig:starticleaes}
+\end{figure}
+
+\subsection{How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}
+
+Protecting cryptographic keys and sensitive data is a recurring concern among STM32 developers. During the learning and documentation process, a lack of unified documentation covering all available solutions was identified, resulting in a steep learning curve.
+
+The purpose of this article is to provide a getting-started guide that presents the main secure storage mechanisms available on STM32 microcontrollers and explains recommended practices for key management in the context of the STM32Trust ecosystem.
+
+The article is structured as follows:
+
+\begin{enumerate}[label=\arabic*.]
+	\item Introduction
+	\item Secure Storage
+	\begin{itemize}
+		\item OBKeys
+		\item Hardware Keys
+		\item Secure Storage for H7S/R
+		\item Secure Storage for H5
+		\item Comparison between H7R/S and H5
+		\item Customer Secure Storage (CKS)
+		\item Software-based Secure Storage
+	\end{itemize}
+	\item Key Management
+	\begin{itemize}
+		\item Secure AES (SAES)
+		\item Coupling and Chaining Bridge (CCB)
+		\item Private Key Protection, Wrapping and Unwrapping
+		\item Key Management Across STM32 Products Matrix
+	\end{itemize}
+	\item Annex: System Configuration, Boot and Security
+	\item Conclusion
+	\item Related Links
+\end{enumerate}
+
+\textbf{Status:} Published on the ST Community~\cite{securestoragearticle}.
+Figure~\ref{fig:starticlesecurestorage} shows the published article.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\linewidth]{img/st_article_secure_storage}
+	\caption{STM32 Secure Storage and Key Management article published on the ST Community}
+	\label{fig:starticlesecurestorage}
+\end{figure}
+
+\subsection{How to port Mbed TLS to STM32H573-DK with hardware acceleration}
+\label{subsec:mbedtls}
+
+This article is an updated version of a previous community article on porting Mbed TLS to the STM32H5 platform with hardware crypto acceleration.
+
+It provides a practical guide to integrating \textbf{mbedTLS v3.6.6} with STM32CubeIDE and enabling hardware-accelerated cryptographic operations on the STM32H5 series, using the STM32H573I-DK as the reference platform.
+
+The article covers:
+\begin{itemize}
+	\item Integrating mbedTLS into an STM32CubeIDE project;
+	\item Adding the STM32H5-specific \texttt{mbedtls\_alt} implementations;
+	\item Configuring mbedTLS to use the available hardware cryptographic accelerators;
+	\item Running the self-tests provided by the mbedTLS library to verify the configuration.
+\end{itemize}
+
+\textbf{Status:} Published on the ST Community~\cite{mbedtlsartilce}.
+Figure~\ref{fig:mbedtlsarticlestcomm} shows the published article.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/mbedtlsarticle_stcomm}
+	\caption{How to port Mbed TLS to STM32H573-DK with hardware acceleration}
+	\label{fig:mbedtlsarticlestcomm}
+\end{figure}
+
+
+
 \subsection{Introduction to MCUboot}
 \label{subsec:mcuboot-intro}
 
@@ -446,10 +434,13 @@ The article is structured as follows:
 
 \textbf{Status:} Not published yet.
 
-The STM32 Wiki provides a structured documentation environment covering STM32 products, development tools, software, and step-by-step guides. It is particularly suited to broader documentation and guides that organize information around a topic or development workflow. In contrast, the ST Community Knowledge Base provides focused technical articles and FAQ-style content, with ST describing it as a collection of technical information, real-world use cases, and “how-to” resources provided by ST experts.
+
 %------------------------------------------------------------------------------
-\section{Articles Summary}
-In this section we provide a summery of the articles we presented during this internship.
+\section{Articles summary and Review process}
+his section provides a summary of the articles developed during the internship and gives an overview of the process followed to prepare, review, and publish them. 
+\subsection{Articles summary }
+In this section we provide a summery of the articles we presented during this internship. Table~\ref{tab:articles-summary} presents an overview of the articles, including their type (FAQ or article), main topic, problem statement addressed,
+and publication status.
 \begin{table}[htbp]
 	\centering
 	\caption{Summary of the articles and documentation produced}
@@ -459,15 +450,16 @@ In this section we provide a summery of the articles we presented during this in
 			\hline
 			\textbf{Document} & \textbf{Type} & \textbf{Main Topic} & \textbf{Initial Problem} & \textbf{Status} \\
 			\hline
-			STM32 AES Byte Ordering & Article & Cryptography & Mismatch with NIST test vectors & Published \\
-			Legacy SBSFU FAQ & FAQ & Secure boot \& update & Recurring introductory questions & Not published \\
-			Porting CubeMX to SBSFU & Article & Project integration & Difficulty adapting projects & Not published \\
-			Firmware Update with Minicom & Article & Firmware update & Issues with firmware update using minicom & Not published \\
-			Secure Storage \& Key Management & Article & Key management & Lack of architectural understanding & Published \\
-			Introduction to MCUboot & Article & Secure boot & Lack of architectural understanding & Not published \\
-			TF-M: What’s New? & Article & TF-M & Outdated understanding of TF-M & Not published \\
-			Porting CubeMX to TF-M & Article & TF-M integration & Difficulty creating TF-M projects & Not published \\
-			Getting Started with TF-M & Wiki & TF-M procedure & Lack of updated practical guidance & Wiki (planned) \\
+			1- STM32 AES Byte Ordering & Article & Cryptography & Mismatch with NIST test vectors & Published \\
+			2- Legacy SBSFU FAQ & FAQ & Secure boot \& update & Recurring introductory questions & Published \\
+			3- Porting CubeMX to SBSFU & Article & Project integration & Difficulty adapting projects & Not published \\
+			4- SBSFU Firmware Update with Minicom & Article & Firmware update & Issues with firmware update using minicom & Published \\
+			5- TF-M: What’s New? & Article & TF-M & Outdated understanding of TF-M & Not published \\
+			6- Porting CubeMX project to TF-M & Article & TF-M integration & Difficulty creating TF-M projects & Not published \\
+			7- Getting Started with TF-M & Wiki & TF-M procedure & Lack of updated practical guidance & Not published \\
+			8- Secure Storage \& Key Management & Article & Key management & Lack of architectural understanding & Published \\
+			9- Integrating Mbed TLS with hardware acceleration & Article & Cryptography & Difficulty in adaptation & Published \\
+			10- Introduction to MCUboot & Article & Secure boot & Lack of architectural understanding & Not published \\
 			\hline
 		\end{tabular}%
 	}
@@ -481,7 +473,30 @@ Figure~\ref{fig:allarticles} showcases the articles that are published in the ST
 	\caption{Other's published articles}
 	\label{fig:allarticles}
 \end{figure}
+\subsection{Articles review process}
+Before an article is published, it goes through a review process to verify the technical content, improve its clarity, and ensure that the proposed procedures can be reproduced by readers. We then present the two main ST documentation platforms
+considered during this work, namely the STM32 Wiki and the ST Community knowledge base article, and explains the differences between them and their respective purposes.
+\subsubsection{Review process}
+The article development process begins by identifying a recurring customer issue, a documentation gap, or a frequently asked question. Based on the identified topic, the relevant technical information is collected and the article is structured around the problem, its explanation, and the proposed
+solution. The proposed topic and approach are then presented to the supervisor for validation. 
 
+At this stage, the main objectives are to ensure that the proposed article addresses a genuine need, provides a clear solution, and does not duplicate existing documentation. Once the idea is validated by the supervisor, the article development can begin.
+
+Once the initial version is completed, the technical content is reviewed to ensure that the described procedures, configurations, commands, and expected results are correct. The article is then revised based on the review feedback.
+
+For articles containing hands-on procedures, an additional practical validation is performed by other ST employees or peers. The objective of this validation is to verify that the provided steps are sufficiently clear and that the described procedure can be successfully reproduced in practice.
+Any issues identified during this validation are addressed before proceeding to the next stage.
+
+A second review stage focuses on the editorial aspects of the article. The content is reviewed to ensure that it follows the appropriate ST template and structure, as well as the expected terminology and wording. This stage includes correcting editorial issues, improving the structure, and clarifying explanations where necessary.
+
+Once the technical and editorial reviews have been completed and the article has been validated, it is ready for publication.
+
+
+\subsubsection{Difference between STM32 Wiki and STCommunity}
+\label{subsubsec:diffstm32wiki}
+The STM32 WiKi is a source that provides a structured documentation environment covering STM32 products, development tools, software, and step-by-step guides\cite{stm32wiki}.
+
+In contrast, the ST Community Knowledge Base as presented in chpater~\ref{chap:chap1} section~\ref{subsec:stcomm}  provides focused technical articles and FAQ-style content, with ST describing it as a collection of technical information, real-world use cases, and “how-to” resources provided by ST experts\cite{stcommkb}.
 %------------------------------------------------------------------------------
 \section{Internal Documentation}
 \label{sec:internal}
