@@ -123,10 +123,14 @@ STMicroelectronics{{}}. X-cube-sbsfu faq. Available on:
   September 12, 2026.
 \BIBentrySTDinterwordspacing
 
+\bibitem{sbsfucubemxarticle}
+STMicroelectronics{{{}}}. How to port a stm32cubemx application to sbsfu. \url
+  {https://community.st.com/stm32-mcus-60/how-to-port-a-stm32cubemx-application-to-sbsfu-168363}.
+  Accessed September 14, 2026.
+
 \bibitem{sbsfuminicomarticle}
 \BIBentryALTinterwordspacing
-STMicroelectronics{{{}}}. How to configure sbsfu firmware update with minicom.
-  Available on:
+------. How to configure sbsfu firmware update with minicom. Available on:
   \url{https://community.st.com/stm32-mcus-60/how-to-configure-sbsfu-firmware-update-with-minicom-168339}
   Accessed September 12, 2026.
 \BIBentrySTDinterwordspacing
@@ -216,6 +220,12 @@ A.~Limited, ``Platform security architecture,'' accessed September 1, 2026.
 C.~C.~R. Arrangement, ``Common criteria for information technology security
   evaluation,'' accessed September 1, 2026. Available on:
   \url{https://www.commoncriteriaportal.org/}
+\BIBentrySTDinterwordspacing
+
+\bibitem{psacertifiedu585}
+\BIBentryALTinterwordspacing
+P.~Certified, ``Psa stm32u585 tfm,'' accessed September 1, 2026. Available on:
+  \url{https://products.psacertified.org/products/stm32u585-tfm}
 \BIBentrySTDinterwordspacing
 
 \bibitem{tfmprofile}

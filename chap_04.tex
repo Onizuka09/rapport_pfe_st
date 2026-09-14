@@ -698,6 +698,14 @@ At this stage, we have established \emph{what must be protected}, \emph{which th
 \section{Designing smart thermostat secure device}
 In this section, we delve into the design and development of the secure thermostat application.
 
+In this section, we present the methodology followed to design and develop the
+secure thermostat application. The objective is to translate the security
+requirements identified in the previous sections into a concrete security
+architecture and, subsequently, into an implementation based on the STM32
+security ecosystem.
+\subsection{Selection of the Security Solution}
+
+
 Rather than implementing the security architecture from scratch, which would require significant development effort, resources, and time for implementation and security validation, we build upon an existing security solution provided by ST. Using an established security framework allows us to take advantage of the security features already available on the STM32U585 MCU, as well as the software components and APIs required to implement the security functions identified in the previous sections, such as secure boot and secure firmware update. In addition, these solutions are developed with established security frameworks and certification schemes such as \textbf{PSA Certified} and \textbf{SESIP}, providing an additional level of assurance regarding their security architecture and implementation.
 
 As discussed in Chapter~\ref{chap:documentation}, Section~\ref{sec:sececosystem}, the STM32Trust security ecosystem provides a portfolio of security solutions targeting different security requirements and use cases. For the STM32U5 series, two solutions are particularly relevant to this project:
@@ -710,9 +718,33 @@ As discussed in Chapter~\ref{chap:documentation}, Section~\ref{sec:sececosystem}
 	
 \end{itemize}
 
-For this project, \textbf{Trusted Firmware-M (TF-M)} is selected as the security foundation for the application. This choice is motivated by its configurability and extensibility, as well as the range of security services it provides. In particular, TF-M provides the isolation and secure services required to implement the security functions identified in the previous sections while allowing the security architecture to be adapted to the requirements of the thermostat application.
 
-This section therefore focuses on the design and development of the secure application using TF-M. We first examine the security services provided by TF-M and establish how they can be mapped to the security functions and requirements identified previously. We then present the proposed theoretical architecture of the secure thermostat application based on TF-M, Finally, the required TF-M configuration elements are presented to show how the proposed architecture can be implemented using the framework.
+
+
+The selection of \textbf{Trusted Firmware-M (TF-M)} as the security foundation
+for the application is motivated by both its technical capabilities and the
+security assurance associated with the STM32U585 platform. TF-M provides the
+isolation and security services required to implement the security functions
+identified in the previous sections, while its configurability and
+extensibility allow the security architecture to be adapted to the
+requirements of the thermostat application.
+
+Furthermore, the \textit{STM32U585 TFM} configuration has been evaluated at
+\textbf{PSA Certified Level 3} and \textbf{SESIP Level 3}
+\cite{psacertifiedu585}. These evaluations provide additional assurance that
+the security properties of the evaluated hardware and software configuration
+have been independently assessed against recognized security requirements.
+Therefore, using TF-M on the STM32U585 provides both the security mechanisms
+required by the application and an established security foundation that has
+undergone independent evaluation.
+
+The following sections describe the methodology used to design and implement
+the secure application with TF-M. First, the security services provided by
+TF-M are examined and mapped to the security requirements identified
+previously. The proposed theoretical architecture is then presented,
+including the separation between the secure and non-secure environments.
+Finally, the TF-M configuration required to implement the proposed
+architecture is described.
 
 
 \subsection{TF-M security offering} 

@@ -105,19 +105,19 @@
 \contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .6}Tera Term}{69}{subsubsection.3.1.2.6}%
 \contentsline {section}{\numberline {\filterminitoc {3.}2}Articles Related to SBSFU}{69}{section.3.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.2.3}\else \textLR {3.2.1}\fi }X-CUBE-SBSFU FAQ}{69}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.3}\else \textLR {3.2.2}\fi }Porting a CubeMX-generated Application to an SBSFU Project}{71}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.3}\else \textLR {3.2.2}\fi }How to port a STM32CubeMX application to SBSFU}{71}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {3.2.3}\else \textLR {3.2.3}\fi }How to configure SBSFU firmware update with Minicom}{72}{subsection.3.2.3}%
 \contentsline {section}{\numberline {\filterminitoc {3.}3}Articles related to Trusted Firmware-M}{73}{section.3.3}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.3.3}\else \textLR {3.3.1}\fi }TF-M: What’s New?}{73}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.3.3}\else \textLR {3.3.2}\fi }Porting a CubeMX-generated Application to TF-M}{74}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.3.3}\else \textLR {3.3.3}\fi }Getting Started with TF-M}{74}{subsection.3.3.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.3.3}\else \textLR {3.3.3}\fi }Getting Started with TF-M}{75}{subsection.3.3.3}%
 \contentsline {section}{\numberline {\filterminitoc {3.}4}Other Articles}{75}{section.3.4}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.4.3}\else \textLR {3.4.1}\fi }STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}{75}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.4.3}\else \textLR {3.4.2}\fi }How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}{76}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.3}\else \textLR {3.4.2}\fi }How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}{77}{subsection.3.4.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {3.4.3}\else \textLR {3.4.3}\fi }How to port Mbed TLS to STM32H573-DK with hardware acceleration}{78}{subsection.3.4.3}%
 \contentsline {subsection}{\numberline {\if@rl \I {4.4.3}\else \textLR {3.4.4}\fi }Introduction to MCUboot}{79}{subsection.3.4.4}%
 \contentsline {section}{\numberline {\filterminitoc {3.}5}Articles summary and Review process}{80}{section.3.5}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.5.3}\else \textLR {3.5.1}\fi }Articles summary }{80}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.5.3}\else \textLR {3.5.1}\fi }Articles summary }{81}{subsection.3.5.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi }Articles review process}{81}{subsection.3.5.2}%
 \contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .1}Review process}{82}{subsubsection.3.5.2.1}%
 \contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .2}Difference between STM32 Wiki and STCommunity}{82}{subsubsection.3.5.2.2}%
@@ -126,7 +126,7 @@
 \contentsline {section}{Conclusion}{84}{Item.107}%
 \select@language {english}
 \contentsline {chapter}{\numberline {\textLR {4}}\bgroup \beginL \latintext Developing a secure IoT application\endL \egroup }{85}{chapter.4}%
-\contentsline {section}{Introduction}{86}{section*.66}%
+\contentsline {section}{Introduction}{86}{section*.67}%
 \contentsline {section}{\numberline {\filterminitoc {4.}1}Development and implementation of the application}{86}{section.4.1}%
 \contentsline {subsubsection}{\numberline {\if@rl \I {0.1.4}\else \textLR {4.1.0}\fi .1}Designing the application}{87}{subsubsection.4.1.0.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Resources used}{87}{subsection.4.1.1}%
@@ -154,43 +154,44 @@
 \contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .10}SFR-10: Device Identity and Security State}{109}{subsubsection.4.3.4.10}%
 \contentsline {subsection}{\numberline {\if@rl \I {5.3.4}\else \textLR {4.3.5}\fi }Security Assessment Conclusion}{110}{subsection.4.3.5}%
 \contentsline {section}{\numberline {\filterminitoc {4.}4}Designing smart thermostat secure device}{110}{section.4.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.4.4}\else \textLR {4.4.1}\fi }TF-M security offering}{111}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.4.4}\else \textLR {4.4.2}\fi }Mapping TF-M and STM32U5 features to the SFRs}{112}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.4.4}\else \textLR {4.4.3}\fi }Designing the Secure Application}{113}{subsection.4.4.3}%
-\contentsline {section}{Conclusion}{115}{figure.caption.81}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.4}\else \textLR {4.4.1}\fi }Selection of the Security Solution}{110}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.4}\else \textLR {4.4.2}\fi }TF-M security offering}{111}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.4.4}\else \textLR {4.4.3}\fi }Mapping TF-M and STM32U5 features to the SFRs}{113}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.4.4}\else \textLR {4.4.4}\fi }Designing the Secure Application}{114}{subsection.4.4.4}%
+\contentsline {section}{Conclusion}{116}{figure.caption.82}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{116}{chapter.5}%
-\contentsline {section}{Introduction}{117}{section*.82}%
-\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{117}{section.5.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{117}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{117}{subsection.5.1.2}%
-\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{120}{section.5.2}%
-\contentsline {paragraph}{Thread Mode and Handler Mode}{120}{paragraph*.87}%
-\contentsline {paragraph}{Privilege Levels}{120}{paragraph*.88}%
-\contentsline {section}{\numberline {\filterminitoc {5.}3}HTTP request}{121}{section.5.3}%
-\contentsline {section}{\numberline {\filterminitoc {5.}4}MQTT}{122}{section.5.4}%
-\contentsline {section}{\numberline {\filterminitoc {5.}5}TLS handeshake}{124}{section.5.5}%
-\contentsline {section}{\numberline {\filterminitoc {5.}6}TCP/IP Model}{126}{section.5.6}%
+\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{117}{chapter.5}%
+\contentsline {section}{Introduction}{118}{section*.83}%
+\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{118}{section.5.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{118}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{118}{subsection.5.1.2}%
+\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{121}{section.5.2}%
+\contentsline {paragraph}{Thread Mode and Handler Mode}{121}{paragraph*.88}%
+\contentsline {paragraph}{Privilege Levels}{121}{paragraph*.89}%
+\contentsline {section}{\numberline {\filterminitoc {5.}3}HTTP request}{122}{section.5.3}%
+\contentsline {section}{\numberline {\filterminitoc {5.}4}MQTT}{123}{section.5.4}%
+\contentsline {section}{\numberline {\filterminitoc {5.}5}TLS handeshake}{125}{section.5.5}%
+\contentsline {section}{\numberline {\filterminitoc {5.}6}TCP/IP Model}{127}{section.5.6}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon Footprint\endL \egroup }{128}{chapter.6}%
-\contentsline {section}{Introduction}{129}{section*.94}%
-\contentsline {section}{\numberline {\filterminitoc {6.}1}Scope of the Analysis}{129}{section.6.1}%
-\contentsline {section}{\numberline {\filterminitoc {6.}2}Emission Sources}{129}{section.6.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.2.6}\else \textLR {6.2.1}\fi }Transportation}{130}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.6}\else \textLR {6.2.2}\fi }Information Technology Equipment}{130}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.2.6}\else \textLR {6.2.3}\fi }Infrastructure and Software Development}{131}{subsection.6.2.3}%
-\contentsline {paragraph}{A. Local electricity consumption.}{131}{paragraph*.96}%
-\contentsline {paragraph}{B. Cloud computing.}{131}{paragraph*.97}%
-\contentsline {paragraph}{C. Network traffic.}{131}{paragraph*.98}%
-\contentsline {paragraph}{D. AI-assisted development.}{132}{paragraph*.100}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.2.6}\else \textLR {6.2.4}\fi }Office Supplies}{132}{subsection.6.2.4}%
-\contentsline {section}{\numberline {\filterminitoc {6.}3}Summary}{133}{section.6.3}%
-\contentsline {section}{\numberline {\filterminitoc {6.}4}Potential Improvements}{133}{section.6.4}%
-\contentsline {section}{\numberline {\filterminitoc {6.}5}Discussion}{134}{section.6.5}%
+\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon Footprint\endL \egroup }{129}{chapter.6}%
+\contentsline {section}{Introduction}{130}{section*.95}%
+\contentsline {section}{\numberline {\filterminitoc {6.}1}Scope of the Analysis}{130}{section.6.1}%
+\contentsline {section}{\numberline {\filterminitoc {6.}2}Emission Sources}{130}{section.6.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.2.6}\else \textLR {6.2.1}\fi }Transportation}{131}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.6}\else \textLR {6.2.2}\fi }Information Technology Equipment}{131}{subsection.6.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.6}\else \textLR {6.2.3}\fi }Infrastructure and Software Development}{132}{subsection.6.2.3}%
+\contentsline {paragraph}{A. Local electricity consumption.}{132}{paragraph*.97}%
+\contentsline {paragraph}{B. Cloud computing.}{132}{paragraph*.98}%
+\contentsline {paragraph}{C. Network traffic.}{132}{paragraph*.99}%
+\contentsline {paragraph}{D. AI-assisted development.}{133}{paragraph*.101}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.2.6}\else \textLR {6.2.4}\fi }Office Supplies}{133}{subsection.6.2.4}%
+\contentsline {section}{\numberline {\filterminitoc {6.}3}Summary}{134}{section.6.3}%
+\contentsline {section}{\numberline {\filterminitoc {6.}4}Potential Improvements}{134}{section.6.4}%
+\contentsline {section}{\numberline {\filterminitoc {6.}5}Discussion}{135}{section.6.5}%
 \select@language {english}
-\contentsline {chapter}{Conclusion and Perspectives}{135}{chapter*.102}%
+\contentsline {chapter}{Conclusion and Perspectives}{136}{chapter*.103}%
 \select@language {english}
-\contentsline {chapter}{Bibliography}{137}{chapter*.103}%
+\contentsline {chapter}{Bibliography}{138}{chapter*.104}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 
