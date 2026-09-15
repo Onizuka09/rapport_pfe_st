@@ -1,14 +1,11 @@
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode Introduction}{\reset@font\mtcSfont 130}{section*.95}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {6.}1}Scope of the Analysis}{\reset@font\mtcSfont 130}{section.6.1}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {6.}2}Emission Sources}{\reset@font\mtcSfont 130}{section.6.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {1.2.6}\else \textLR {6.2.1}\fi }Transportation}{\reset@font\mtcSSfont 131}{subsection.6.2.1}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.2.6}\else \textLR {6.2.2}\fi }Information Technology Equipment}{\reset@font\mtcSSfont 131}{subsection.6.2.2}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {3.2.6}\else \textLR {6.2.3}\fi }Infrastructure and Software Development}{\reset@font\mtcSSfont 132}{subsection.6.2.3}}
-{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode A. Local electricity consumption.}{\reset@font\mtcPfont 132}{paragraph*.97}}
-{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode B. Cloud computing.}{\reset@font\mtcPfont 132}{paragraph*.98}}
-{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode C. Network traffic.}{\reset@font\mtcPfont 132}{paragraph*.99}}
-{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode D. AI-assisted development.}{\reset@font\mtcPfont 133}{paragraph*.101}}
-{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {4.2.6}\else \textLR {6.2.4}\fi }Office Supplies}{\reset@font\mtcSSfont 133}{subsection.6.2.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {6.}3}Summary}{\reset@font\mtcSfont 134}{section.6.3}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {6.}4}Potential Improvements}{\reset@font\mtcSfont 134}{section.6.4}}
-{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {6.}5}Discussion}{\reset@font\mtcSfont 135}{section.6.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode Introduction}{\reset@font\mtcSfont 114}{section*.78}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}1}Bootloader Overview}{\reset@font\mtcSfont 114}{section.A.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {1.1.1}\else \textLR {1.1.1}\fi }STM32 Flash Memory Organization}{\reset@font\mtcSSfont 114}{subsection.A.1.1}}
+{\reset@font\mtcSSfont\mtc@string\contentsline{subsection}{\noexpand \leavevmode \numberline {\if@rl \I {2.1.1}\else \textLR {1.1.2}\fi }ST System Bootloader Overview}{\reset@font\mtcSSfont 114}{subsection.A.1.2}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}2}ARM Cortex-M modes of operation}{\reset@font\mtcSfont 117}{section.A.2}}
+{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode Thread Mode and Handler Mode}{\reset@font\mtcPfont 117}{paragraph*.83}}
+{\reset@font\mtcPfont\mtc@string\contentsline{paragraph}{\noexpand \leavevmode Privilege Levels}{\reset@font\mtcPfont 117}{paragraph*.84}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}3}HTTP request}{\reset@font\mtcSfont 118}{section.A.3}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}4}MQTT}{\reset@font\mtcSfont 119}{section.A.4}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}5}TLS handeshake}{\reset@font\mtcSfont 121}{section.A.5}}
+{\reset@font\mtcSfont\mtc@string\contentsline{section}{\noexpand \leavevmode \numberline {\filterminitoc {1.}6}TCP/IP Model}{\reset@font\mtcSfont 123}{section.A.6}}

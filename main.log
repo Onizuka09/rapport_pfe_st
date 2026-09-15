@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.28)  14 SEP 2026 12:00
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.7.28)  15 SEP 2026 10:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1465,7 +1465,7 @@ Package hyperref Info: Link coloring ON on input line 38.
 \openout6 = `main.out'.
 
  (./global_config.tex) (./tpl/cover_page.tex
-<img/LogoISI.png, id=496, 120.45pt x 75.28125pt>
+<img/LogoISI.png, id=484, 120.45pt x 75.28125pt>
 File: img/LogoISI.png Graphic file (type png)
 <use img/LogoISI.png>
 Package pdftex.def Info: img/LogoISI.png  used on input line 5.
@@ -1480,7 +1480,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 5--6
 
  []
 
-<img/Logo_UTM.png, id=498, 426.59375pt x 401.5pt>
+<img/Logo_UTM.png, id=486, 426.59375pt x 401.5pt>
 File: img/Logo_UTM.png Graphic file (type png)
 <use img/Logo_UTM.png>
 Package pdftex.def Info: img/Logo_UTM.png  used on input line 26.
@@ -1525,17 +1525,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 87--88
 
  []
 
-<img/log_st.png, id=499, 325.215pt x 249.93375pt>
+<img/log_st.png, id=487, 325.215pt x 249.93375pt>
 File: img/log_st.png Graphic file (type png)
 <use img/log_st.png>
 Package pdftex.def Info: img/log_st.png  used on input line 97.
 (pdftex.def)             Requested size: 145.11052pt x 111.52335pt.
-<img/isieu.png, id=500, 146.79843pt x 57.96657pt>
+<img/isieu.png, id=488, 146.79843pt x 57.96657pt>
 File: img/isieu.png Graphic file (type png)
 <use img/isieu.png>
 Package pdftex.def Info: img/isieu.png  used on input line 105.
 (pdftex.def)             Requested size: 96.73788pt x 38.19878pt.
-<img/isicarbone.png, id=501, 95.6072pt x 96.36pt>
+<img/isicarbone.png, id=489, 95.6072pt x 96.36pt>
 File: img/isicarbone.png Graphic file (type png)
 <use img/isicarbone.png>
 Package pdftex.def Info: img/isicarbone.png  used on input line 110.
@@ -1566,7 +1566,7 @@ Logo_UTM.png> <./img/log_st.png> <./img/isieu.png (PNG copy)> <./img/isicarbone
 \openout2 = `tpl/cover_page_black.aux'.
 
  (./tpl/cover_page_black.tex
-<img/Logo_ISI_Black.png, id=518, 120.45pt x 75.28125pt>
+<img/Logo_ISI_Black.png, id=506, 120.45pt x 75.28125pt>
 File: img/Logo_ISI_Black.png Graphic file (type png)
 <use img/Logo_ISI_Black.png>
 Package pdftex.def Info: img/Logo_ISI_Black.png  used on input line 20.
@@ -1581,7 +1581,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 20--21
 
  []
 
-<img/Logo_UTM_Black.png, id=519, 426.59375pt x 401.5pt>
+<img/Logo_UTM_Black.png, id=507, 426.59375pt x 401.5pt>
 File: img/Logo_UTM_Black.png Graphic file (type png)
 <use img/Logo_UTM_Black.png>
 Package pdftex.def Info: img/Logo_UTM_Black.png  used on input line 41.
@@ -1626,17 +1626,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 105--106
 
  []
 
-<img/stlogo_black.png, id=520, 199.84868pt x 121.67908pt>
+<img/stlogo_black.png, id=508, 199.84868pt x 121.67908pt>
 File: img/stlogo_black.png Graphic file (type png)
 <use img/stlogo_black.png>
 Package pdftex.def Info: img/stlogo_black.png  used on input line 114.
 (pdftex.def)             Requested size: 145.11052pt x 88.35153pt.
-<img/isieu-bw.png, id=521, 195.73125pt x 77.28876pt>
+<img/isieu-bw.png, id=509, 195.73125pt x 77.28876pt>
 File: img/isieu-bw.png Graphic file (type png)
 <use img/isieu-bw.png>
 Package pdftex.def Info: img/isieu-bw.png  used on input line 122.
 (pdftex.def)             Requested size: 96.73788pt x 38.19966pt.
-<img/isicarbone-bw.png, id=522, 127.47626pt x 128.48pt>
+<img/isicarbone-bw.png, id=510, 127.47626pt x 128.48pt>
 File: img/isicarbone-bw.png Graphic file (type png)
 <use img/isicarbone-bw.png>
 Package pdftex.def Info: img/isicarbone-bw.png  used on input line 127.
@@ -1730,7 +1730,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.iii}) ha
 s been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.108 ...plication to SBSFU}{71}{subsection.3.2.2}
+l.105 ...pplication to TF-M}{68}{subsection.3.3.2}
                                                   % [3] [4])
 \tf@toc=\write7
 \openout7 = `main.toc'.
@@ -1891,81 +1891,81 @@ LaTeX Font Warning: Font shape `T1/cmr/bx/scit' undefined
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 4.
 
-<img/stglobal.png, id=894, 534.65051pt x 323.7401pt>
+<img/stglobal.png, id=873, 534.65051pt x 323.7401pt>
 File: img/stglobal.png Graphic file (type png)
 <use img/stglobal.png>
 Package pdftex.def Info: img/stglobal.png  used on input line 29.
 (pdftex.def)             Requested size: 483.69685pt x 292.89967pt.
 [3]
-<img/stproduct.png, id=903, 876.876pt x 345.08925pt>
+<img/stproduct.png, id=882, 876.876pt x 345.08925pt>
 File: img/stproduct.png Graphic file (type png)
 <use img/stproduct.png>
 Package pdftex.def Info: img/stproduct.png  used on input line 50.
 (pdftex.def)             Requested size: 483.69685pt x 190.35783pt.
  [4 <./img/stglobal.png (PNG copy)>]
-<img/stTunis.png, id=912, 1365.1pt x 807.015pt>
+<img/stTunis.png, id=891, 1365.1pt x 807.015pt>
 File: img/stTunis.png Graphic file (type png)
 <use img/stTunis.png>
 Package pdftex.def Info: img/stTunis.png  used on input line 66.
 (pdftex.def)             Requested size: 338.58632pt x 200.15242pt.
  [5 <./img/stproduct.png> <./img/stTunis.png>]
-<img/GPAM.png, id=921, 444.91219pt x 209.28188pt>
+<img/GPAM.png, id=900, 444.91219pt x 209.28188pt>
 File: img/GPAM.png Graphic file (type png)
 <use img/GPAM.png>
 Package pdftex.def Info: img/GPAM.png  used on input line 87.
 (pdftex.def)             Requested size: 386.95895pt x 182.02264pt.
  [6 <./img/GPAM.png (PNG copy)>]
-<img/number_iot_dev.png, id=928, 530.22581pt x 345.12613pt>
+<img/number_iot_dev.png, id=907, 530.22581pt x 345.12613pt>
 File: img/number_iot_dev.png Graphic file (type png)
 <use img/number_iot_dev.png>
 Package pdftex.def Info: img/number_iot_dev.png  used on input line 106.
 (pdftex.def)             Requested size: 386.95895pt x 251.87152pt.
-<img/ddos_attack_2.png, id=930, 620.3175pt x 601.24625pt>
+<img/ddos_attack_2.png, id=909, 620.3175pt x 601.24625pt>
 File: img/ddos_attack_2.png Graphic file (type png)
 <use img/ddos_attack_2.png>
 Package pdftex.def Info: img/ddos_attack_2.png  used on input line 117.
 (pdftex.def)             Requested size: 386.95895pt x 375.06238pt.
  [7 <./img/number_iot_dev.png (PNG copy)>]
-<img/iot_attack_stats.png, id=939, 719.01276pt x 313.41582pt>
+<img/iot_attack_stats.png, id=918, 719.01276pt x 313.41582pt>
 File: img/iot_attack_stats.png Graphic file (type png)
 <use img/iot_attack_stats.png>
 Package pdftex.def Info: img/iot_attack_stats.png  used on input line 126.
 (pdftex.def)             Requested size: 386.95895pt x 168.67291pt.
  [8 <./img/ddos_attack_2.png>] [9 <./img/iot_attack_stats.png (PNG copy)>]
 [10] [11] [12]
-<img/st_security_ecosystem.png, id=970, 2055.68pt x 1502.61375pt>
+<img/st_security_ecosystem.png, id=949, 2055.68pt x 1502.61375pt>
 File: img/st_security_ecosystem.png Graphic file (type png)
 <use img/st_security_ecosystem.png>
 Package pdftex.def Info: img/st_security_ecosystem.png  used on input line 251.
 
 (pdftex.def)             Requested size: 386.95895pt x 282.83994pt.
  [13] [14 <./img/st_security_ecosystem.png>] [15]
-<img/kanban.png, id=989, 610.07925pt x 346.29375pt>
+<img/kanban.png, id=967, 610.07925pt x 346.29375pt>
 File: img/kanban.png Graphic file (type png)
 <use img/kanban.png>
 Package pdftex.def Info: img/kanban.png  used on input line 322.
 (pdftex.def)             Requested size: 386.95895pt x 219.65102pt.
  [16] [17 <./img/kanban.png>]
-<img/pfe_tasks_kanban.png, id=1002, 853.22847pt x 582.58469pt>
+<img/pfe_tasks_kanban.png, id=981, 853.22847pt x 582.58469pt>
 File: img/pfe_tasks_kanban.png Graphic file (type png)
 <use img/pfe_tasks_kanban.png>
 Package pdftex.def Info: img/pfe_tasks_kanban.png  used on input line 348.
 (pdftex.def)             Requested size: 386.95895pt x 264.21416pt.
  [18 <./img/pfe_tasks_kanban.png (PNG copy)>]
-<img/stcommunity.png, id=1009, 1927.2pt x 1009.7725pt>
+<img/stcommunity.png, id=988, 1927.2pt x 1009.7725pt>
 File: img/stcommunity.png Graphic file (type png)
 <use img/stcommunity.png>
 Package pdftex.def Info: img/stcommunity.png  used on input line 368.
 (pdftex.def)             Requested size: 386.95895pt x 202.73672pt.
  [19 <./img/stcommunity.png (PNG copy)>]
-<img/stcommunity_security_forum.png, id=1016, 1927.2pt x 967.615pt>
+<img/stcommunity_security_forum.png, id=995, 1927.2pt x 967.615pt>
 File: img/stcommunity_security_forum.png Graphic file (type png)
 <use img/stcommunity_security_forum.png>
 Package pdftex.def Info: img/stcommunity_security_forum.png  used on input line
  388.
 (pdftex.def)             Requested size: 386.95895pt x 194.27257pt.
  [20 <./img/stcommunity_security_forum.png (PNG copy)>]
-<img/khoros_example_queries.png, id=1024, 825.0825pt x 124.96687pt>
+<img/khoros_example_queries.png, id=1003, 825.0825pt x 124.96687pt>
 File: img/khoros_example_queries.png Graphic file (type png)
 <use img/khoros_example_queries.png>
 Package pdftex.def Info: img/khoros_example_queries.png  used on input line 411
@@ -1977,19 +1977,19 @@ LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 4
 (/usr/share/texlive/texmf-dist/tex/latex/base/t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 ) [21 <./img/khoros_example_queries.png (PNG copy)>]
-<img/scraping_result.png, id=1031, 913.16156pt x 389.95688pt>
+<img/scraping_result.png, id=1010, 913.16156pt x 389.95688pt>
 File: img/scraping_result.png Graphic file (type png)
 <use img/scraping_result.png>
 Package pdftex.def Info: img/scraping_result.png  used on input line 432.
 (pdftex.def)             Requested size: 483.69685pt x 206.55714pt.
-<img/scraping_result_2.png, id=1032, 527.72156pt x 373.395pt>
+<img/scraping_result_2.png, id=1011, 527.72156pt x 373.395pt>
 File: img/scraping_result_2.png Graphic file (type png)
 <use img/scraping_result_2.png>
 Package pdftex.def Info: img/scraping_result_2.png  used on input line 439.
 (pdftex.def)             Requested size: 338.58632pt x 239.57022pt.
  [22 <./img/scraping_result.png (PNG copy)> <./img/scraping_result_2.png (PNG c
 opy)>]
-<img/custom_pipeline.png, id=1040, 907.89188pt x 377.91188pt>
+<img/custom_pipeline.png, id=1019, 907.89188pt x 377.91188pt>
 File: img/custom_pipeline.png Graphic file (type png)
 <use img/custom_pipeline.png>
 Package pdftex.def Info: img/custom_pipeline.png  used on input line 467.
@@ -2030,113 +2030,94 @@ Package hyperref Warning: The anchor of a bookmark and its parent's must not
 (hyperref)                be the same. Added a new anchor on input line 5.
 
 [27] [28]
-<img/secure_bootloader_firwmare_auth_overview.png, id=1080, 3137.7225pt x 2357.
+<img/secure_bootloader_firwmare_auth_overview.png, id=1062, 3137.7225pt x 2357.
 80875pt>
 File: img/secure_bootloader_firwmare_auth_overview.png Graphic file (type png)
 <use img/secure_bootloader_firwmare_auth_overview.png>
 Package pdftex.def Info: img/secure_bootloader_firwmare_auth_overview.png  used
- on input line 76.
+ on input line 69.
 (pdftex.def)             Requested size: 386.95895pt x 290.76787pt.
- [29] [30 <./img/secure_bootloader_firwmare_auth_overview.png>]
-<img/secure_bootloader_jumping.png, id=1098, 362.85562pt x 446.41782pt>
+ [29 <./img/secure_bootloader_firwmare_auth_overview.png>]
+<img/secure_bootloader_jumping.png, id=1072, 362.85562pt x 446.41782pt>
 File: img/secure_bootloader_jumping.png Graphic file (type png)
 <use img/secure_bootloader_jumping.png>
 Package pdftex.def Info: img/secure_bootloader_jumping.png  used on input line 
-116.
+109.
 (pdftex.def)             Requested size: 241.84842pt x 297.55211pt.
-
-[31 <./img/secure_bootloader_jumping.png>] [32]
-<img/secure_fw_update.png, id=1120, 3288.285pt x 2677.00125pt>
+ [30]
+[31 <./img/secure_bootloader_jumping.png>]
+<img/secure_fw_update.png, id=1096, 3288.285pt x 2677.00125pt>
 File: img/secure_fw_update.png Graphic file (type png)
 <use img/secure_fw_update.png>
-Package pdftex.def Info: img/secure_fw_update.png  used on input line 156.
+Package pdftex.def Info: img/secure_fw_update.png  used on input line 137.
 (pdftex.def)             Requested size: 386.95895pt x 315.01744pt.
- [33 <./img/secure_fw_update.png>]
-<img/secure_bootloader_flashLayout.png, id=1128, 313.17pt x 464.4853pt>
+ [32 <./img/secure_fw_update.png>]
+<img/secure_bootloader_flashLayout.png, id=1105, 313.17pt x 464.4853pt>
 File: img/secure_bootloader_flashLayout.png Graphic file (type png)
 <use img/secure_bootloader_flashLayout.png>
 Package pdftex.def Info: img/secure_bootloader_flashLayout.png  used on input l
-ine 178.
-(pdftex.def)             Requested size: 241.84842pt x 358.71791pt.
- [34 <./img/secure_bootloader_flashLayout.png>]
-<img/cra_intro.png, id=1136, 940.26282pt x 379.4175pt>
+ine 154.
+(pdftex.def)             Requested size: 193.47578pt x 286.9644pt.
+
+[33 <./img/secure_bootloader_flashLayout.png>] [34]
+<img/cra_intro.png, id=1118, 940.26282pt x 379.4175pt>
 File: img/cra_intro.png Graphic file (type png)
 <use img/cra_intro.png>
-Package pdftex.def Info: img/cra_intro.png  used on input line 218.
+Package pdftex.def Info: img/cra_intro.png  used on input line 205.
 (pdftex.def)             Requested size: 338.58632pt x 136.62492pt.
- [35] [36 <./img/cra_intro.png (PNG copy)>] [37] [38] [39]
-<img/rdp_lifecycle.png, id=1166, 2171.11125pt x 1087.06125pt>
+ [35 <./img/cra_intro.png (PNG copy)>] [36] [37] [38]
+<img/rdp_lifecycle.png, id=1144, 610.53094pt x 466.74374pt>
 File: img/rdp_lifecycle.png Graphic file (type png)
 <use img/rdp_lifecycle.png>
-Package pdftex.def Info: img/rdp_lifecycle.png  used on input line 328.
-(pdftex.def)             Requested size: 338.58632pt x 169.52115pt.
- [40 <./img/rdp_lifecycle.png>] [41]
-<img/securemem.png, id=1181, 2107.875pt x 1749.53625pt>
+Package pdftex.def Info: img/rdp_lifecycle.png  used on input line 337.
+(pdftex.def)             Requested size: 338.58632pt x 258.85355pt.
+ [39 <./img/rdp_lifecycle.png (PNG copy)>] [40]
+<img/securemem.png, id=1156, 2107.875pt x 1749.53625pt>
 File: img/securemem.png Graphic file (type png)
 <use img/securemem.png>
-Package pdftex.def Info: img/securemem.png  used on input line 396.
+Package pdftex.def Info: img/securemem.png  used on input line 399.
 (pdftex.def)             Requested size: 338.58632pt x 281.02605pt.
- [42 <./img/securemem.png>] [43]
-<img/product_state_overview.png, id=1193, 672.26157pt x 330.48468pt>
+
+[41 <./img/securemem.png>] [42]
+<img/product_state_overview.png, id=1170, 672.26157pt x 330.48468pt>
 File: img/product_state_overview.png Graphic file (type png)
 <use img/product_state_overview.png>
-Package pdftex.def Info: img/product_state_overview.png  used on input line 431
+Package pdftex.def Info: img/product_state_overview.png  used on input line 429
 .
 (pdftex.def)             Requested size: 338.58632pt x 166.44716pt.
- [44 <./img/product_state_overview.png (PNG copy)>]
-<img/firewall_overview.png, id=1201, 646.66594pt x 453.94594pt>
+ [43 <./img/product_state_overview.png (PNG copy)>]
+<img/firewall_overview.png, id=1178, 646.66594pt x 453.94594pt>
 File: img/firewall_overview.png Graphic file (type png)
 <use img/firewall_overview.png>
-Package pdftex.def Info: img/firewall_overview.png  used on input line 480.
+Package pdftex.def Info: img/firewall_overview.png  used on input line 478.
 (pdftex.def)             Requested size: 338.58632pt x 237.681pt.
- [45]
-[46 <./img/firewall_overview.png (PNG copy)>] [47] [48] [49] [50] [51] [52]
-<img/sbsfu_overview.png, id=1247, 3420.78pt x 2836.5975pt>
+ [44] [45 <./img/firewall_overview.png (PNG copy)>] [46] [47] [48] [49]
+[50] [51]
+<img/sbsfu_overview.png, id=1229, 3420.78pt x 2836.5975pt>
 File: img/sbsfu_overview.png Graphic file (type png)
 <use img/sbsfu_overview.png>
 Package pdftex.def Info: img/sbsfu_overview.png  used on input line 691.
 (pdftex.def)             Requested size: 338.58632pt x 280.73312pt.
-<img/susbfu_legacy_overview.png, id=1250, 1930.21124pt x 1614.03pt>
+ [52 <./img/sbsfu_overview.png>]
+<img/susbfu_legacy_overview.png, id=1237, 1930.21124pt x 1614.03pt>
 File: img/susbfu_legacy_overview.png Graphic file (type png)
 <use img/susbfu_legacy_overview.png>
-Package pdftex.def Info: img/susbfu_legacy_overview.png  used on input line 709
+Package pdftex.def Info: img/susbfu_legacy_overview.png  used on input line 718
 .
 (pdftex.def)             Requested size: 338.58632pt x 283.12444pt.
-
-[53 <./img/sbsfu_overview.png>] [54 <./img/susbfu_legacy_overview.png>]
-[55]
-<img/mcuboot_overview.png, id=1267, 707.64375pt x 435.87843pt>
+ [53 <./img/susbfu_legacy_overview.png>] [54]
+<img/mcuboot_overview.png, id=1249, 707.64375pt x 435.87843pt>
 File: img/mcuboot_overview.png Graphic file (type png)
 <use img/mcuboot_overview.png>
-Package pdftex.def Info: img/mcuboot_overview.png  used on input line 775.
+Package pdftex.def Info: img/mcuboot_overview.png  used on input line 770.
 (pdftex.def)             Requested size: 338.58632pt x 208.55417pt.
- [56 <./img/mcuboot_overview.png>]
-<img/oemirot_overview.png, id=1274, 707.64375pt x 441.90094pt>
-File: img/oemirot_overview.png Graphic file (type png)
-<use img/oemirot_overview.png>
-Package pdftex.def Info: img/oemirot_overview.png  used on input line 819.
-(pdftex.def)             Requested size: 338.58632pt x 211.43575pt.
- [57] [58 <./img/oemirot_overview.png>]
-<img/oemurot_overview.png, id=1285, 707.64375pt x 532.23843pt>
-File: img/oemurot_overview.png Graphic file (type png)
-<use img/oemurot_overview.png>
-Package pdftex.def Info: img/oemurot_overview.png  used on input line 877.
-(pdftex.def)             Requested size: 338.58632pt x 254.65941pt.
-
-[59] [60 <./img/oemurot_overview.png>]
-<img/oemisb_overview.png, id=1312, 707.64375pt x 394.47375pt>
-File: img/oemisb_overview.png Graphic file (type png)
-<use img/oemisb_overview.png>
-Package pdftex.def Info: img/oemisb_overview.png  used on input line 919.
-(pdftex.def)             Requested size: 338.58632pt x 188.74332pt.
- [61 <./img/oemisb_overview.png>]
-<img/tfm-overview.png, id=1319, 2740.2375pt x 1836.8625pt>
+<img/tfm-overview.png, id=1251, 2740.2375pt x 1836.8625pt>
 File: img/tfm-overview.png Graphic file (type png)
 <use img/tfm-overview.png>
-Package pdftex.def Info: img/tfm-overview.png  used on input line 967.
+Package pdftex.def Info: img/tfm-overview.png  used on input line 782.
 (pdftex.def)             Requested size: 338.58632pt x 226.94456pt.
-
-[62] [63 <./img/tfm-overview.png>]) [64] (./chap_03.tex
+ [55 <./img/mcuboot_overview.png>] [56 <./img/tfm-overview.png>]
+[57]) [58] (./chap_03.tex
 Chapter \textLR{3}.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2162,7 +2143,7 @@ LaTeX Font Warning: Font shape `T1/cmr/bx/scit' undefined
 
 \openout4 = `main.mtc'.
 
-(./main.mtc5) [65
+(./main.mtc5) [59
 
 
 ]
@@ -2173,85 +2154,85 @@ Package hyperref Warning: The anchor of a bookmark and its parent's must not
 
 Package hyperref Warning: Suppressing empty link on input line 12.
 
-<img/u585.png, id=1360, 752.8125pt x 596.2275pt>
+<img/u585.png, id=1289, 752.8125pt x 596.2275pt>
 File: img/u585.png Graphic file (type png)
 <use img/u585.png>
 Package pdftex.def Info: img/u585.png  used on input line 31.
 (pdftex.def)             Requested size: 338.58632pt x 268.16342pt.
-[66]
-<img/nucleol4.png, id=1367, 462.22687pt x 356.83313pt>
+[60]
+<img/nucleol4.png, id=1296, 462.22687pt x 356.83313pt>
 File: img/nucleol4.png Graphic file (type png)
 <use img/nucleol4.png>
 Package pdftex.def Info: img/nucleol4.png  used on input line 41.
 (pdftex.def)             Requested size: 338.58632pt x 261.3844pt.
-<img/stm32h573dk.png, id=1369, 320.69812pt x 219.82124pt>
+<img/stm32h573dk.png, id=1298, 320.69812pt x 219.82124pt>
 File: img/stm32h573dk.png Graphic file (type png)
 <use img/stm32h573dk.png>
 Package pdftex.def Info: img/stm32h573dk.png  used on input line 51.
 (pdftex.def)             Requested size: 338.58632pt x 232.08699pt.
- [67 <./img/u585.png (PNG copy)> <./img/nucleol4.png (PNG copy)>] [68 <./img/st
-m32h573dk.png (PNG copy)>] [69]
-<img/sbsfuarticle_stcomm.png, id=1393, 722.7pt x 465.99094pt>
+ [61 <./img/u585.png (PNG copy)> <./img/nucleol4.png (PNG copy)>] [62 <./img/st
+m32h573dk.png (PNG copy)>] [63]
+<img/sbsfuarticle_stcomm.png, id=1323, 758.835pt x 451.6875pt>
 File: img/sbsfuarticle_stcomm.png Graphic file (type png)
 <use img/sbsfuarticle_stcomm.png>
 Package pdftex.def Info: img/sbsfuarticle_stcomm.png  used on input line 122.
-(pdftex.def)             Requested size: 338.58632pt x 218.31894pt.
- [70 <./img/sbsfuarticle_stcomm.png (PNG copy)>] [71]
-<img/sbsfucubemxarticle.png, id=1415, 725.71124pt x 325.215pt>
+(pdftex.def)             Requested size: 338.58632pt x 201.54134pt.
+ [64 <./img/sbsfuarticle_stcomm.png (PNG copy)>] [65]
+<img/sbsfucubemxarticle.png, id=1345, 725.71124pt x 325.215pt>
 File: img/sbsfucubemxarticle.png Graphic file (type png)
 <use img/sbsfucubemxarticle.png>
 Package pdftex.def Info: img/sbsfucubemxarticle.png  used on input line 168.
 (pdftex.def)             Requested size: 338.58632pt x 151.73453pt.
- [72 <./img/sbsfucubemxarticle.png (PNG copy)>]
-<img/sbsfuminicom_stcomm.png, id=1430, 729.47531pt x 330.48468pt>
+ [66 <./img/sbsfucubemxarticle.png (PNG copy)>]
+<img/sbsfuminicom_stcomm.png, id=1360, 729.47531pt x 330.48468pt>
 File: img/sbsfuminicom_stcomm.png Graphic file (type png)
 <use img/sbsfuminicom_stcomm.png>
 Package pdftex.def Info: img/sbsfuminicom_stcomm.png  used on input line 210.
 (pdftex.def)             Requested size: 338.58632pt x 153.39139pt.
- [73 <./img/sbsfuminicom_stcomm.png (PNG copy)>] [74]
+ [67 <./img/sbsfuminicom_stcomm.png (PNG copy)>] [68]
 Overfull \hbox (15.63925pt too wide) in paragraph at lines 289--289
  |[]\T1/cmr/bx/n/14.4 STM32 AES Byte Or-der-ing: Why Your En-cryp-tion/Decrypti
 on
  []
 
-[75]
-<img/st_article_aes.png, id=1469, 745.28438pt x 447.92343pt>
+[69]
+<img/st_article_aes.png, id=1397, 745.28438pt x 447.92343pt>
 File: img/st_article_aes.png Graphic file (type png)
 <use img/st_article_aes.png>
 Package pdftex.def Info: img/st_article_aes.png  used on input line 324.
 (pdftex.def)             Requested size: 362.77263pt x 218.0286pt.
- [76] [77 <./img/st_article_aes.png (PNG copy)>]
-<img/st_article_secure_storage.png, id=1496, 731.73375pt x 268.00125pt>
+ [70] [71 <./img/st_article_aes.png (PNG copy)>]
+<img/st_article_secure_storage.png, id=1425, 731.73375pt x 268.00125pt>
 File: img/st_article_secure_storage.png Graphic file (type png)
 <use img/st_article_secure_storage.png>
 Package pdftex.def Info: img/st_article_secure_storage.png  used on input line 
 365.
 (pdftex.def)             Requested size: 362.77263pt x 132.86752pt.
- [78 <./img/st_article_secure_storage.png>]
-<img/mbedtlsarticle_stcomm.png, id=1509, 736.25063pt x 629.35126pt>
+ [72 <./img/st_article_secure_storage.png>]
+<img/mbedtlsarticle_stcomm.png, id=1438, 736.25063pt x 629.35126pt>
 File: img/mbedtlsarticle_stcomm.png Graphic file (type png)
 <use img/mbedtlsarticle_stcomm.png>
 Package pdftex.def Info: img/mbedtlsarticle_stcomm.png  used on input line 389.
 
 (pdftex.def)             Requested size: 338.58632pt x 289.42827pt.
- [79 <./img/mbedtlsarticle_stcomm.png (PNG copy)>] [80]
-<img/All_articles.png, id=1531, 1254.93843pt x 773.89125pt>
+ [73 <./img/mbedtlsarticle_stcomm.png (PNG copy)>] [74]
+<img/All_articles.png, id=1460, 1254.93843pt x 773.89125pt>
 File: img/All_articles.png Graphic file (type png)
 <use img/All_articles.png>
 Package pdftex.def Info: img/All_articles.png  used on input line 479.
 (pdftex.def)             Requested size: 338.58632pt x 208.79991pt.
 
-[81 <./img/All_articles.png (PNG copy)>]
+[75 <./img/All_articles.png (PNG copy)>]
 
 Package hyperref Warning: Suppressing empty link on input line 506.
 
-[82]
-<img/st_community_profile.png, id=1549, 731.73375pt x 258.9675pt>
+[76]
+<img/st_community_profile.png, id=1477, 731.73375pt x 258.9675pt>
 File: img/st_community_profile.png Graphic file (type png)
 <use img/st_community_profile.png>
 Package pdftex.def Info: img/st_community_profile.png  used on input line 532.
 (pdftex.def)             Requested size: 362.77263pt x 128.38884pt.
- [83 <./img/st_community_profile.png (PNG copy)>]) [84] (./chap_04.tex
+ [77 <./img/st_community_profile.png (PNG copy)>]) [78] (./chap_04.tex
 Chapter \textLR{4}.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -2277,7 +2258,7 @@ LaTeX Font Warning: Font shape `T1/cmr/bx/scit' undefined
 
 \openout4 = `main.mtc'.
 
-(./main.mtc6) [85
+(./main.mtc6) [79
 
 
 ]
@@ -2288,461 +2269,463 @@ Package hyperref Warning: The anchor of a bookmark and its parent's must not
 
 Package hyperref Warning: Suppressing empty link on input line 4.
 
-<img/smart_themostat_overview.png, id=1587, 3429.81375pt x 2023.56pt>
+<img/smart_themostat_overview.png, id=1515, 3429.81375pt x 2023.56pt>
 File: img/smart_themostat_overview.png Graphic file (type png)
 <use img/smart_themostat_overview.png>
 Package pdftex.def Info: img/smart_themostat_overview.png  used on input line 2
 9.
 (pdftex.def)             Requested size: 483.69685pt x 285.36522pt.
-[86] [87 <./img/smart_themostat_overview.png>] [88]
-<img/smart_themostat_architecture.png, id=1613, 4092.28876pt x 2746.26pt>
+[80] [81 <./img/smart_themostat_overview.png>] [82]
+<img/smart_themostat_architecture.png, id=1541, 4092.28876pt x 2746.26pt>
 File: img/smart_themostat_architecture.png Graphic file (type png)
 <use img/smart_themostat_architecture.png>
 Package pdftex.def Info: img/smart_themostat_architecture.png  used on input li
 ne 78.
 (pdftex.def)             Requested size: 483.69685pt x 324.59225pt.
- [89 <./img/smart_themostat_architecture.png>]
-<img/app_execution_flow.png, id=1622, 3860.4225pt x 2972.10374pt>
+ [83 <./img/smart_themostat_architecture.png>]
+<img/app_execution_flow.png, id=1550, 3860.4225pt x 2972.10374pt>
 File: img/app_execution_flow.png Graphic file (type png)
 <use img/app_execution_flow.png>
 Package pdftex.def Info: img/app_execution_flow.png  used on input line 101.
 (pdftex.def)             Requested size: 483.69685pt x 372.37372pt.
- [90 <./img/app_execution_flow.png>]
-<img/MQTT_example_wireshark.png, id=1629, 1509.38907pt x 461.47406pt>
+ [84 <./img/app_execution_flow.png>]
+<img/MQTT_example_wireshark.png, id=1557, 1509.38907pt x 461.47406pt>
 File: img/MQTT_example_wireshark.png Graphic file (type png)
 <use img/MQTT_example_wireshark.png>
 Package pdftex.def Info: img/MQTT_example_wireshark.png  used on input line 121
 .
 (pdftex.def)             Requested size: 483.69685pt x 147.8789pt.
-<img/mqtt_satte_machine.png, id=1631, 2752.2825pt x 1842.885pt>
-File: img/mqtt_satte_machine.png Graphic file (type png)
-<use img/mqtt_satte_machine.png>
-Package pdftex.def Info: img/mqtt_satte_machine.png  used on input line 130.
-(pdftex.def)             Requested size: 338.58632pt x 226.70444pt.
- [91 <./img/MQTT_example_wireshark.png (PNG copy)> <./img/mqtt_satte_machine.pn
-g>]
-<img/TLS_Handshake.png, id=1640, 977.15062pt x 255.20343pt>
+<img/mqtt_execflow.png, id=1559, 2764.3275pt x 1842.885pt>
+File: img/mqtt_execflow.png Graphic file (type png)
+<use img/mqtt_execflow.png>
+Package pdftex.def Info: img/mqtt_execflow.png  used on input line 129.
+(pdftex.def)             Requested size: 338.58632pt x 225.72023pt.
+ [85 <./img/MQTT_example_wireshark.png (PNG copy)> <./img/mqtt_execflow.png>]
+<img/TLS_Handshake.png, id=1568, 977.15062pt x 255.20343pt>
 File: img/TLS_Handshake.png Graphic file (type png)
 <use img/TLS_Handshake.png>
-Package pdftex.def Info: img/TLS_Handshake.png  used on input line 172.
+Package pdftex.def Info: img/TLS_Handshake.png  used on input line 171.
 (pdftex.def)             Requested size: 483.69685pt x 126.32803pt.
- [92]
-<img/firmwaredownloadHTTPS.png, id=1649, 2725.18124pt x 2595.6975pt>
+ [86] [87 <./img/TLS_Handshake.png (PNG copy)>]
+<img/firmwaredownloadHTTPS.png, id=1584, 2725.18124pt x 2595.6975pt>
 File: img/firmwaredownloadHTTPS.png Graphic file (type png)
 <use img/firmwaredownloadHTTPS.png>
-Package pdftex.def Info: img/firmwaredownloadHTTPS.png  used on input line 201.
+Package pdftex.def Info: img/firmwaredownloadHTTPS.png  used on input line 200.
 
 (pdftex.def)             Requested size: 338.58632pt x 322.48103pt.
- [93 <./img/TLS_Handshake.png (PNG copy)>] [94 <./img/firmwaredownloadHTTPS.png
->]
-<img/firmware_update.png, id=1665, 3228.06pt x 2595.6975pt>
+ [88 <./img/firmwaredownloadHTTPS.png>]
+<img/firmware_update.png, id=1592, 3228.06pt x 2595.6975pt>
 File: img/firmware_update.png Graphic file (type png)
 <use img/firmware_update.png>
-Package pdftex.def Info: img/firmware_update.png  used on input line 224.
+Package pdftex.def Info: img/firmware_update.png  used on input line 223.
 (pdftex.def)             Requested size: 338.58632pt x 272.25923pt.
-<img/OTA_implementation.png, id=1667, 758.08218pt x 422.32782pt>
+<img/OTA_implementation.png, id=1594, 758.08218pt x 422.32782pt>
 File: img/OTA_implementation.png Graphic file (type png)
 <use img/OTA_implementation.png>
-Package pdftex.def Info: img/OTA_implementation.png  used on input line 235.
+Package pdftex.def Info: img/OTA_implementation.png  used on input line 234.
 (pdftex.def)             Requested size: 338.58632pt x 188.62804pt.
- [95 <./img/firmware_update.png>]
-<img/IoT_dashboard.png, id=1675, 1083.29718pt x 636.12656pt>
+ [89 <./img/firmware_update.png>]
+<img/IoT_dashboard.png, id=1602, 1083.29718pt x 636.12656pt>
 File: img/IoT_dashboard.png Graphic file (type png)
 <use img/IoT_dashboard.png>
-Package pdftex.def Info: img/IoT_dashboard.png  used on input line 246.
+Package pdftex.def Info: img/IoT_dashboard.png  used on input line 245.
 (pdftex.def)             Requested size: 483.69685pt x 284.03151pt.
-<img/dashboard_sections.png, id=1677, 1010.27437pt x 593.21625pt>
+<img/dashboard_sections.png, id=1604, 1010.27437pt x 593.21625pt>
 File: img/dashboard_sections.png Graphic file (type png)
 <use img/dashboard_sections.png>
-Package pdftex.def Info: img/dashboard_sections.png  used on input line 255.
+Package pdftex.def Info: img/dashboard_sections.png  used on input line 254.
 (pdftex.def)             Requested size: 483.69685pt x 284.01642pt.
- [96 <./img/OTA_implementation.png (PNG copy)> <./img/IoT_dashboard.png (PNG co
-py)>] [97 <./img/dashboard_sections.png (PNG copy)>]
-<img/server_running.png, id=1693, 906.38625pt x 335.00156pt>
+ [90 <./img/OTA_implementation.png (PNG copy)> <./img/IoT_dashboard.png (PNG co
+py)>] [91 <./img/dashboard_sections.png (PNG copy)>]
+<img/server_running.png, id=1620, 906.38625pt x 335.00156pt>
 File: img/server_running.png Graphic file (type png)
 <use img/server_running.png>
-Package pdftex.def Info: img/server_running.png  used on input line 294.
+Package pdftex.def Info: img/server_running.png  used on input line 293.
 (pdftex.def)             Requested size: 435.3242pt x 160.89604pt.
-<img/server_logs.png, id=1695, 1446.90562pt x 322.20375pt>
+<img/server_logs.png, id=1622, 1446.90562pt x 322.20375pt>
 File: img/server_logs.png Graphic file (type png)
 <use img/server_logs.png>
-Package pdftex.def Info: img/server_logs.png  used on input line 303.
+Package pdftex.def Info: img/server_logs.png  used on input line 302.
 (pdftex.def)             Requested size: 435.3242pt x 96.93718pt.
- [98 <./img/server_running.png (PNG copy)> <./img/server_logs.png (PNG copy)>] 
-[99]
-[100] [101]
-Overfull \hbox (3.34366pt too wide) in paragraph at lines 409--409
+ [92 <./img/server_running.png (PNG copy)> <./img/server_logs.png (PNG copy)>] 
+[93] [94]
+[95]
+Overfull \hbox (3.34366pt too wide) in paragraph at lines 408--408
 []|\T1/cmr/bx/n/12 Criticality| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 410--410
+Underfull \hbox (badness 10000) in paragraph at lines 409--409
 []|\T1/cmr/bx/n/12 Security
  []
 
 
-Overfull \hbox (3.34366pt too wide) in paragraph at lines 417--417
+Overfull \hbox (3.34366pt too wide) in paragraph at lines 416--416
 []|\T1/cmr/bx/n/12 Criticality| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 418--418
+Underfull \hbox (badness 10000) in paragraph at lines 417--417
 []|\T1/cmr/bx/n/12 Security
  []
 
 
-Underfull \hbox (badness 1472) in paragraph at lines 423--423
+Underfull \hbox (badness 1472) in paragraph at lines 422--422
 []|\T1/cmr/m/n/12 Server cer-tifi-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 425--425
+Underfull \hbox (badness 10000) in paragraph at lines 424--424
 []|\T1/cmr/m/n/12 Integrity,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 425--425
+Underfull \hbox (badness 10000) in paragraph at lines 424--424
 \T1/cmr/m/n/12 Con-fi-den-tial-
  []
 
 
-Underfull \hbox (badness 3826) in paragraph at lines 429--429
+Underfull \hbox (badness 3826) in paragraph at lines 428--428
 []|\T1/cmr/m/n/12 WiFi cre-den-
  []
 
 
-Overfull \hbox (2.05267pt too wide) in paragraph at lines 431--431
+Overfull \hbox (2.05267pt too wide) in paragraph at lines 430--430
 []|\T1/cmr/m/n/12 Confidentiality| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 435--435
+Underfull \hbox (badness 10000) in paragraph at lines 434--434
 []|\T1/cmr/m/n/12 MQTT cre-
  []
 
 
-Overfull \hbox (4.33682pt too wide) in paragraph at lines 437--437
+Overfull \hbox (4.33682pt too wide) in paragraph at lines 436--436
 []|\T1/cmr/m/n/12 Confidentiality,
  []
 
 
-Underfull \hbox (badness 3078) in paragraph at lines 453--453
+Underfull \hbox (badness 3078) in paragraph at lines 452--452
 []|\T1/cmr/m/n/12 Debug ac-cess
  []
 
 
-Overfull \hbox (4.33682pt too wide) in paragraph at lines 455--455
+Overfull \hbox (4.33682pt too wide) in paragraph at lines 454--454
 []|\T1/cmr/m/n/12 Confidentiality,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 459--459
+Underfull \hbox (badness 10000) in paragraph at lines 458--458
 []|\T1/cmr/m/n/12 Physical
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 461--461
+Underfull \hbox (badness 10000) in paragraph at lines 460--460
 []|\T1/cmr/m/n/12 Integrity,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 465--465
+Underfull \hbox (badness 10000) in paragraph at lines 464--464
 []|\T1/cmr/m/n/12 Firmware
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 465--465
+Underfull \hbox (badness 10000) in paragraph at lines 464--464
 \T1/cmr/m/n/12 ver-sion
  []
 
 
-Underfull \hbox (badness 1635) in paragraph at lines 468--469
+Underfull \hbox (badness 1635) in paragraph at lines 467--468
 \T1/cmr/m/n/12 firmware ver-sion con-tain-ing known
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 471--471
+Underfull \hbox (badness 10000) in paragraph at lines 470--470
 []|\T1/cmr/m/n/12 Sensor read-
  []
 
-[102] [103]
+[96] [97]
 
-Package hyperref Warning: Suppressing empty link on input line 492.
+Package hyperref Warning: Suppressing empty link on input line 491.
 
 
-Underfull \hbox (badness 2591) in paragraph at lines 514--515
+Underfull \hbox (badness 2591) in paragraph at lines 513--514
 []|\T1/cmr/m/n/12 Server im-per-son-ation, com-pro-
  []
 
 
-Underfull \hbox (badness 1237) in paragraph at lines 514--515
+Underfull \hbox (badness 1237) in paragraph at lines 513--514
 \T1/cmr/m/n/12 mise of the trust re-la-tion-ship,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 517--517
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
 []|\T1/cmr/bx/n/12 Wi-Fi cre-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 522--522
+Underfull \hbox (badness 10000) in paragraph at lines 521--521
 []|\T1/cmr/bx/n/12 MQTT cre-
  []
 
 
-Underfull \hbox (badness 1286) in paragraph at lines 523--523
+Underfull \hbox (badness 1286) in paragraph at lines 522--522
 []|\T1/cmr/m/n/12 Firmware ex-trac-tion, mem-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 524--525
+Underfull \hbox (badness 10000) in paragraph at lines 523--524
 []|\T1/cmr/m/n/12 Unauthorized MQTT con-nec-
  []
 
 
-Underfull \hbox (badness 1708) in paragraph at lines 524--525
+Underfull \hbox (badness 1708) in paragraph at lines 523--524
 \T1/cmr/m/n/12 unau-tho-rized sub-scrip-tion, and
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 528--528
+Underfull \hbox (badness 10000) in paragraph at lines 527--527
 []|\T1/cmr/m/n/12 Network re-con-nais-sance,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 528--528
+Underfull \hbox (badness 10000) in paragraph at lines 527--527
 \T1/cmr/m/n/12 pas-sive traf-fic ob-ser-va-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 528--528
+Underfull \hbox (badness 10000) in paragraph at lines 527--527
 \T1/cmr/m/n/12 tion, or ex-trac-tion from
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 532--532
+Underfull \hbox (badness 10000) in paragraph at lines 531--531
 []|\T1/cmr/bx/n/12 Firmware
  []
 
 
-Underfull \hbox (badness 2088) in paragraph at lines 537--537
+Underfull \hbox (badness 2088) in paragraph at lines 536--536
 []|\T1/cmr/bx/n/12 Sensor read-
  []
 
 
-Underfull \hbox (badness 2253) in paragraph at lines 538--538
+Underfull \hbox (badness 2253) in paragraph at lines 537--537
 []|\T1/cmr/m/n/12 MQTT in-jec-tion, unau-tho-
  []
 
 
-Underfull \hbox (badness 5403) in paragraph at lines 539--540
+Underfull \hbox (badness 5403) in paragraph at lines 538--539
 []|\T1/cmr/m/n/12 False mea-sure-ments, in-cor-rect
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 541--541
 []|\T1/cmr/bx/n/12 Firmware
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 542--542
+Underfull \hbox (badness 10000) in paragraph at lines 541--541
 \T1/cmr/bx/n/12 (pro-pri-etary
  []
 
 
-Underfull \hbox (badness 2717) in paragraph at lines 549--550
+Underfull \hbox (badness 2717) in paragraph at lines 548--549
 \T1/cmr/m/n/12 and ex-e-cu-tion or in-jec-tion of
  []
 
 
-Underfull \hbox (badness 4779) in paragraph at lines 552--552
+Underfull \hbox (badness 4779) in paragraph at lines 551--551
 []|\T1/cmr/bx/n/12 Physical de-
  []
 
-[104] [105] [106] [107] [108] [109] [110]
-<img/tf-m_security_offering.png, id=1799, 673.01437pt x 389.20406pt>
+[98] [99] [100] [101] [102] [103] [104]
+<img/tf-m_security_offering.png, id=1726, 673.01437pt x 389.20406pt>
 File: img/tf-m_security_offering.png Graphic file (type png)
 <use img/tf-m_security_offering.png>
-Package pdftex.def Info: img/tf-m_security_offering.png  used on input line 757
+Package pdftex.def Info: img/tf-m_security_offering.png  used on input line 756
 .
 (pdftex.def)             Requested size: 483.69685pt x 279.72191pt.
- [111] [112 <./img/tf-m_security_offering.png (PNG copy)>]
-Underfull \hbox (badness 10000) in paragraph at lines 813--814
+ [105] [106 <./img/tf-m_security_offering.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 812--813
 []|\T1/cmr/m/n/12 SFR-01,
  []
 
-[113]
-<img/tfm_smartthermostat.png, id=1821, 2740.2375pt x 1918.16624pt>
+[107]
+<img/tfm_smartthermostat.png, id=1748, 2740.2375pt x 1918.16624pt>
 File: img/tfm_smartthermostat.png Graphic file (type png)
 <use img/tfm_smartthermostat.png>
-Package pdftex.def Info: img/tfm_smartthermostat.png  used on input line 856.
+Package pdftex.def Info: img/tfm_smartthermostat.png  used on input line 855.
 (pdftex.def)             Requested size: 338.58632pt x 236.98965pt.
- [114]
-Overfull \hbox (3.1609pt too wide) in paragraph at lines 872--873
+ [108]
+Overfull \hbox (3.1609pt too wide) in paragraph at lines 871--872
 []\T1/cmr/bx/n/12 Firmware up-date ser-vice: \T1/cmr/m/n/12 pro-vides a se-cure
  mech-a-nism for in-stalling new firmware
  []
 
-[115 <./img/tfm_smartthermostat.png>]) [116] (./annexes.tex
-Chapter \textLR{5}.
+[109 <./img/tfm_smartthermostat.png>]) [110] (./conclusion.tex [111
+
+
+]) [112]
+(./annexes.tex
+Appendix A.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 1.
+(hyperref)                removing `\beginL' on input line 2.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 1.
+(hyperref)                removing `\<def>-command' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\encodingdefault' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 2.
 
 
 LaTeX Font Warning: Font shape `T1/cmr/bx/scit' undefined
-(Font)              using `T1/cmr/bx/scsl' instead on input line 1.
+(Font)              using `T1/cmr/bx/scsl' instead on input line 2.
 
-\openout4 = `main.mtc'.
-
-\openout4 = `main.mtc'.
-
-(./main.mtc7) [117
+Package minitoc Info: I0006
+(minitoc)             main.mtc7 is empty on input line 2.
+[113
 
 
 ]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 4.
+(hyperref)                be the same. Added a new anchor on input line 5.
 
 
-Overfull \hbox (8.50793pt too wide) in paragraph at lines 6--7
+Overfull \hbox (8.50793pt too wide) in paragraph at lines 7--8
 \T1/cmr/m/n/12 This ap-pendix pro-vides sup-ple-men-tary in-for-ma-tion that su
 p-ports the con-cepts pre-sented through-
  []
 
-[118]
-<img/system_bootloader_versions.png, id=1854, 444.15938pt x 173.89969pt>
+[114]
+<img/system_bootloader_versions.png, id=1784, 444.15938pt x 173.89969pt>
 File: img/system_bootloader_versions.png Graphic file (type png)
 <use img/system_bootloader_versions.png>
 Package pdftex.def Info: img/system_bootloader_versions.png  used on input line
- 44.
+ 45.
 (pdftex.def)             Requested size: 338.58632pt x 132.56314pt.
-<img/system_bootloader_v3.png, id=1856, 246.1697pt x 336.50719pt>
+<img/system_bootloader_v3.png, id=1786, 246.1697pt x 336.50719pt>
 File: img/system_bootloader_v3.png Graphic file (type png)
 <use img/system_bootloader_v3.png>
-Package pdftex.def Info: img/system_bootloader_v3.png  used on input line 71.
+Package pdftex.def Info: img/system_bootloader_v3.png  used on input line 72.
 (pdftex.def)             Requested size: 241.84842pt x 330.61687pt.
- [119 <./img/system_bootloader_versions.png (PNG copy)>] [120 <./img/system_boo
+ [115 <./img/system_bootloader_versions.png (PNG copy)>] [116 <./img/system_boo
 tloader_v3.png>]
-<img/cortx-m_modes_ops.png, id=1869, 263.48438pt x 222.8325pt>
+<img/cortx-m_modes_ops.png, id=1798, 263.48438pt x 222.8325pt>
 File: img/cortx-m_modes_ops.png Graphic file (type png)
 <use img/cortx-m_modes_ops.png>
-Package pdftex.def Info: img/cortx-m_modes_ops.png  used on input line 96.
+Package pdftex.def Info: img/cortx-m_modes_ops.png  used on input line 97.
 (pdftex.def)             Requested size: 338.58632pt x 286.36028pt.
- [121 <./img/cortx-m_modes_ops.png (PNG copy)>]
-<img/http_anatmy.png, id=1878, 569.87906pt x 212.29312pt>
+ [117 <./img/cortx-m_modes_ops.png (PNG copy)>]
+<img/http_anatmy.png, id=1807, 569.87906pt x 212.29312pt>
 File: img/http_anatmy.png Graphic file (type png)
 <use img/http_anatmy.png>
-Package pdftex.def Info: img/http_anatmy.png  used on input line 136.
+Package pdftex.def Info: img/http_anatmy.png  used on input line 137.
 (pdftex.def)             Requested size: 386.95895pt x 144.15009pt.
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 149.
- [122 <./img/http_anatmy.png (PNG copy)>]
-Overfull \hbox (52.51567pt too wide) in paragraph at lines 152--153
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 150.
+ [118 <./img/http_anatmy.png (PNG copy)>]
+Overfull \hbox (52.51567pt too wide) in paragraph at lines 153--154
 []\T1/cmtt/m/n/12 Content-Type\T1/cmr/bx/n/12 : \T1/cmr/m/n/12 spec-i-fies the 
 for-mat of the data in the re-quest body, such as \T1/cmtt/m/n/12 application/j
 son\T1/cmr/m/n/12 ,
  []
 
-[123]
-<img/mqtt_architecture.png, id=1893, 1204.5pt x 582.67688pt>
+[119]
+<img/mqtt_architecture.png, id=1822, 1204.5pt x 582.67688pt>
 File: img/mqtt_architecture.png Graphic file (type png)
 <use img/mqtt_architecture.png>
-Package pdftex.def Info: img/mqtt_architecture.png  used on input line 193.
+Package pdftex.def Info: img/mqtt_architecture.png  used on input line 192.
 (pdftex.def)             Requested size: 411.14526pt x 198.88992pt.
-<img/mqtt_packet.png, id=1896, 1445.4pt x 813.0375pt>
+<img/mqtt_packet.png, id=1825, 1445.4pt x 813.0375pt>
 File: img/mqtt_packet.png Graphic file (type png)
 <use img/mqtt_packet.png>
-Package pdftex.def Info: img/mqtt_packet.png  used on input line 207.
+Package pdftex.def Info: img/mqtt_packet.png  used on input line 206.
 (pdftex.def)             Requested size: 411.14526pt x 231.27148pt.
- [124 <./img/mqtt_architecture.png (PNG copy)> <./img/mqtt_packet.png>]
-<img/tls-ssl-handshake.png, id=1905, 2928.9425pt x 1673.25125pt>
+ [120 <./img/mqtt_architecture.png (PNG copy)> <./img/mqtt_packet.png>]
+<img/tls-ssl-handshake.png, id=1834, 2928.9425pt x 1673.25125pt>
 File: img/tls-ssl-handshake.png Graphic file (type png)
 <use img/tls-ssl-handshake.png>
-Package pdftex.def Info: img/tls-ssl-handshake.png  used on input line 259.
+Package pdftex.def Info: img/tls-ssl-handshake.png  used on input line 258.
 (pdftex.def)             Requested size: 411.14526pt x 234.86633pt.
 
-[125] [126 <./img/tls-ssl-handshake.png (PNG copy)>]
-<img/tcp_model.png, id=1920, 303.38344pt x 477.28313pt>
+[121] [122 <./img/tls-ssl-handshake.png (PNG copy)>]
+<img/tcp_model.png, id=1848, 303.38344pt x 477.28313pt>
 File: img/tcp_model.png Graphic file (type png)
 <use img/tcp_model.png>
-Package pdftex.def Info: img/tcp_model.png  used on input line 310.
+Package pdftex.def Info: img/tcp_model.png  used on input line 309.
 (pdftex.def)             Requested size: 193.47578pt x 304.38231pt.
- [127 <./img/tcp_model.png (PNG copy)>]) [128] (./bilancarbone.tex
-Chapter \textLR{6}.
+ [123 <./img/tcp_model.png (PNG copy)>]) [124] (./bilancarbone.tex
+Appendix B.
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\beginL' on input line 1.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\<def>-command' on input line 1.
+(hyperref)                removing `\beginL' on input line 2.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\encodingdefault' on input line 1.
+(hyperref)                removing `\<def>-command' on input line 2.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\endL' on input line 1.
+(hyperref)                removing `\encodingdefault' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\endL' on input line 2.
 
 
 LaTeX Font Warning: Font shape `T1/cmr/bx/scit' undefined
-(Font)              using `T1/cmr/bx/scsl' instead on input line 1.
+(Font)              using `T1/cmr/bx/scsl' instead on input line 2.
 
 \openout4 = `main.mtc'.
 
 \openout4 = `main.mtc'.
 
-(./main.mtc8) [129
+(./main.mtc8) [125
 
 
 ]
 
 Package hyperref Warning: The anchor of a bookmark and its parent's must not
-(hyperref)                be the same. Added a new anchor on input line 4.
+(hyperref)                be the same. Added a new anchor on input line 5.
 
-[130]
+[126]
 LaTeX Font Info:    Trying to load font information for T1+artimes on input lin
-e 38.
-LaTeX Font Info:    No file T1artimes.fd. on input line 38.
+e 39.
+LaTeX Font Info:    No file T1artimes.fd. on input line 39.
 
 
 LaTeX Font Warning: Font shape `T1/artimes/m/n' undefined
-(Font)              using `T1/cmr/m/n' instead on input line 38.
+(Font)              using `T1/cmr/m/n' instead on input line 39.
 
 
-Overfull \hbox (36.48807pt too wide) in paragraph at lines 49--50
+Overfull \hbox (36.48807pt too wide) in paragraph at lines 50--51
 \T1/artimes/m/n/12 sev-eral STM32 de-vel-op-ment boards. Fol-low-ing the guide'
 s amor-ti-za-tion for-mula for pre-existing/shared
  []
 
 
-Overfull \hbox (73.97209pt too wide) in paragraph at lines 59--76
- [][] 
+Underfull \hbox (badness 10000) in paragraph at lines 94--94
+[]|\T1/cmr/m/n/10.95 STM32U5 board (B-
  []
 
-[131] [132] [133] [134]) [135] (./conclusion.tex [136
+
+Underfull \hbox (badness 10000) in paragraph at lines 100--100
+[]|\T1/cmr/m/n/10.95 STM32U3/C5/L4/G4
+ []
+
+[127] [128] [129] [130]) [131] (./main.bbl [132
 
 
-]) [137] (./main.bbl
-[138
-
-
-] [139] [140]) [141] (./tpl/resume.tex
+] [133] [134]) [135]
+(./tpl/resume.tex
 LaTeX Font Info:    Font shape `LAE/cmr/m/n' will be
 (Font)              scaled to size 25.925pt on input line 7.
 LaTeX Font Info:    Font shape `LAE/cmr/bx/n' in size <20.74> not available
@@ -2820,7 +2803,7 @@ Package minitoc(hints) Warning: W0024
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 
-Package xcolor Warning: Incompatible color definition on input line 109.
+Package xcolor Warning: Incompatible color definition on input line 111.
 
 
 Overfull \hbox (7.09338pt too wide) has occurred while \output is active
@@ -2828,7 +2811,7 @@ Overfull \hbox (7.09338pt too wide) has occurred while \output is active
  []
 
 LaTeX Font Info:    Font shape `LAE/cmr/m/n' will be
-(Font)              scaled to size 12.5pt on input line 109.
+(Font)              scaled to size 12.5pt on input line 111.
 
 Overfull \hbox (45.52443pt too wide) has occurred while \output is active
  [][]$[]$ 
@@ -2849,11 +2832,11 @@ Package fancyhdr Warning: \footskip is too small (0.0pt):
 (fancyhdr)                Make it at least 7.85004pt, for example:
 (fancyhdr)                \setlength{\footskip}{7.85004pt}.
 
-[142
+[136
 
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/arabi/ararabeyes.enc}]
-[143] (./main.aux (./blank.aux) (./tpl/cover_page_black.aux)
+[137] (./main.aux (./blank.aux) (./tpl/cover_page_black.aux)
 (./tpl/signatures.aux))
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -2864,16 +2847,16 @@ L3 programming layer <2024-01-22>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7C4FE479854BB5C34AFB704D0BABD07B;23053.
+(rerunfilecheck)             Checksum: E5762FD86F6FB15A422D9417087BF096;22801.
  ) 
 Here is how much of TeX's memory you used:
- 34716 strings out of 476144
- 621266 string characters out of 5794026
+ 34640 strings out of 476144
+ 619741 string characters out of 5794026
  1959975 words of memory out of 5000000
- 55408 multiletter control sequences out of 15000+600000
+ 55369 multiletter control sequences out of 15000+600000
  612002 words of font info for 93 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 109i,14n,131p,908b,976s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 109i,15n,131p,908b,976s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/acelab/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecrm1440.60
 0pk> </home/acelab/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx2074.
 600pk> </home/acelab/.texlive2023/texmf-var/fonts/pk/ljfour/jknappen/ec/ecbx080
@@ -2906,10 +2889,10 @@ fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texlive/texmf-dist/fonts/
 type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
 sfonts/cm/cmsy10.pfb>
-Output written on main.pdf (157 pages, 13884895 bytes).
+Output written on main.pdf (151 pages, 13665195 bytes).
 PDF statistics:
- 3182 PDF objects out of 3580 (max. 8388607)
- 2030 compressed objects within 21 object streams
- 601 named destinations out of 1000 (max. 500000)
- 1369 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 3121 PDF objects out of 3580 (max. 8388607)
+ 1958 compressed objects within 20 object streams
+ 566 named destinations out of 1000 (max. 500000)
+ 1330 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -44,154 +44,147 @@
 \contentsline {section}{\numberline {\filterminitoc {2.}1}Basic security concepts}{27}{section.2.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.1.2}\else \textLR {2.1.1}\fi }Cryptography Fundamentals}{27}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {\if@rl \I {2.1.2}\else \textLR {2.1.2}\fi }Secure bootloader overview}{29}{subsection.2.1.2}%
-\contentsline {paragraph}{Secure boot sequence}{31}{paragraph*.31}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.1.2}\else \textLR {2.1.3}\fi }Secure firmware update overview}{32}{subsection.2.1.3}%
+\contentsline {paragraph}{Secure boot sequence}{30}{paragraph*.31}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.1.2}\else \textLR {2.1.3}\fi }Secure firmware update overview}{31}{subsection.2.1.3}%
 \contentsline {paragraph}{Secure Bootloader flash layout}{33}{paragraph*.34}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.1.2}\else \textLR {2.1.4}\fi }Provisioning}{35}{subsection.2.1.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {5.1.2}\else \textLR {2.1.5}\fi }Root of Trust (RoT)}{35}{subsection.2.1.5}%
-\contentsline {section}{\numberline {\filterminitoc {2.}2}Certifications, Laws and Standards}{35}{section.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.1.2}\else \textLR {2.1.4}\fi }Provisioning}{34}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.1.2}\else \textLR {2.1.5}\fi }Root of Trust (RoT)}{34}{subsection.2.1.5}%
+\contentsline {section}{\numberline {\filterminitoc {2.}2}Regulations, Certifications and Standards}{34}{section.2.2}%
 \contentsline {subsection}{\numberline {\if@rl \I {1.2.2}\else \textLR {2.2.1}\fi } Cyber Resilience Act (CRA)}{35}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.2}\else \textLR {2.2.2}\fi }ARM security platform architecture*}{36}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.2.2}\else \textLR {2.2.3}\fi }PSA certification scheme}{37}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.2.2}\else \textLR {2.2.4}\fi }SESIP certificate}{37}{subsection.2.2.4}%
-\contentsline {section}{\numberline {\filterminitoc {2.}3}Overview of STM32 security mechanisms}{37}{section.2.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi }Static protections}{38}{subsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .1}Write Protection (WRP)}{38}{subsubsection.2.3.1.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .2}Proprietary Code Read-Out Protection (PCROP)}{39}{subsubsection.2.3.1.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .3}Read-Out Protection (RDP)}{39}{subsubsection.2.3.1.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .4}Unique Boot Entry (UBE)}{41}{subsubsection.2.3.1.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.2}\else \textLR {2.2.2}\fi }ARM security platform architecture*}{35}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.2}\else \textLR {2.2.3}\fi }PSA certification scheme}{36}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.2.2}\else \textLR {2.2.4}\fi }SESIP certificate}{36}{subsection.2.2.4}%
+\contentsline {section}{\numberline {\filterminitoc {2.}3}Overview of STM32 security mechanisms}{36}{section.2.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi }Static protections}{37}{subsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .1}Write Protection (WRP)}{37}{subsubsection.2.3.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .2}Proprietary Code Read-Out Protection (PCROP)}{38}{subsubsection.2.3.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .3}Read-Out Protection (RDP)}{38}{subsubsection.2.3.1.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .4}Unique Boot Entry (UBE)}{40}{subsubsection.2.3.1.4}%
 \contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .5}User secure memory:}{41}{subsubsection.2.3.1.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .6}Product State:}{43}{subsubsection.2.3.1.6}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi }Dynamic protections}{44}{subsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .1}Memory Protection Unit (MPU)}{44}{subsubsection.2.3.2.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .2}Firewall}{45}{subsubsection.2.3.2.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .3}TrustZone}{47}{subsubsection.2.3.2.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .4}Tamper detection}{47}{subsubsection.2.3.2.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .5}STM32 External Flash Protection Mechanisms}{48}{subsubsection.2.3.2.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .6}STM32 cryptographic hardware resources}{49}{subsubsection.2.3.2.6}%
-\contentsline {section}{\numberline {\filterminitoc {2.}4}Overview Of ST security solutions}{50}{section.2.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.4.2}\else \textLR {2.4.1}\fi }Secure Boot Solutions}{50}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.4.2}\else \textLR {2.4.2}\fi }Trusted Execution Environment (TEE)}{51}{subsection.2.4.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.4.2}\else \textLR {2.4.3}\fi }Secure manufacturing solutions}{51}{subsection.2.4.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.4.2}\else \textLR {2.4.4}\fi }Secure Storage}{52}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {5.4.2}\else \textLR {2.4.5}\fi }Debug Authentication}{52}{subsection.2.4.5}%
-\contentsline {section}{\numberline {\filterminitoc {2.}5}SBSFU}{53}{section.2.5}%
-\contentsline {section}{\numberline {\filterminitoc {2.}6}Immutable Root Of Trust solutions}{55}{section.2.6}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.6.2}\else \textLR {2.6.1}\fi }MCUboot}{55}{subsection.2.6.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.6.2}\else \textLR {2.6.2}\fi }OEMiRoT}{57}{subsection.2.6.2}%
-\contentsline {paragraph}{OEMiROT Boot sequence:}{59}{paragraph*.46}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.6.2}\else \textLR {2.6.3}\fi }OEMuRoT}{59}{subsection.2.6.3}%
-\contentsline {paragraph}{Boot Flow}{60}{paragraph*.48}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.6.2}\else \textLR {2.6.4}\fi }OEMiSB}{61}{subsection.2.6.4}%
-\contentsline {paragraph}{Boot Flow}{62}{paragraph*.50}%
-\contentsline {section}{\numberline {\filterminitoc {2.}7}Trusted Firmware-M}{62}{section.2.7}%
-\contentsline {paragraph}{Isolation Levels}{64}{paragraph*.52}%
-\contentsline {paragraph}{Boot Flow}{64}{paragraph*.53}%
-\contentsline {section}{Conclusion}{64}{paragraph*.53}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.3.2}\else \textLR {2.3.1}\fi .6}Product State:}{42}{subsubsection.2.3.1.6}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi }Dynamic protections}{43}{subsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .1}Memory Protection Unit (MPU)}{43}{subsubsection.2.3.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .2}Firewall}{44}{subsubsection.2.3.2.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .3}TrustZone}{46}{subsubsection.2.3.2.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .4}Tamper detection}{46}{subsubsection.2.3.2.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .5}STM32 External Flash Protection Mechanisms}{47}{subsubsection.2.3.2.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.3.2}\else \textLR {2.3.2}\fi .6}STM32 cryptographic hardware resources}{48}{subsubsection.2.3.2.6}%
+\contentsline {section}{\numberline {\filterminitoc {2.}4}Overview Of ST security solutions}{49}{section.2.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.2}\else \textLR {2.4.1}\fi }Secure Boot Solutions}{49}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.2}\else \textLR {2.4.2}\fi }Trusted Execution Environment (TEE)}{50}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.4.2}\else \textLR {2.4.3}\fi }Secure manufacturing solutions}{50}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.4.2}\else \textLR {2.4.4}\fi }Secure Storage}{51}{subsection.2.4.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.4.2}\else \textLR {2.4.5}\fi }Debug Authentication}{51}{subsection.2.4.5}%
+\contentsline {section}{\numberline {\filterminitoc {2.}5}X-CUBE-SBSFU}{52}{section.2.5}%
+\contentsline {section}{\numberline {\filterminitoc {2.}6}MCUboot}{54}{section.2.6}%
+\contentsline {section}{\numberline {\filterminitoc {2.}7}Trusted Firmware-M}{55}{section.2.7}%
+\contentsline {paragraph}{Isolation Levels}{57}{paragraph*.46}%
+\contentsline {paragraph}{Boot Flow}{57}{paragraph*.47}%
+\contentsline {section}{Conclusion}{58}{paragraph*.47}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {3}}\bgroup \beginL \latintext Technical Documentation and Community Contributions\endL \egroup }{65}{chapter.3}%
-\contentsline {section}{Introduction}{66}{section*.54}%
-\contentsline {section}{\numberline {\filterminitoc {3.}1}Hardware and software environment}{66}{section.3.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi }Hardware platform}{66}{subsection.3.1.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .1}STM32U585 IoT Discovery Kit B-U585I-IOT02A}{66}{subsubsection.3.1.1.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .2}NUCLEO-L476RG}{67}{subsubsection.3.1.1.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .3}STM32H573I-DK}{68}{subsubsection.3.1.1.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi }Software tools}{68}{subsection.3.1.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .1}STM32CubeIDE}{68}{subsubsection.3.1.2.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .2}STM32CubeMX}{68}{subsubsection.3.1.2.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .3}STM32CubeProgrammer}{69}{subsubsection.3.1.2.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .4}Visual Studio Code}{69}{subsubsection.3.1.2.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .5}Minicom}{69}{subsubsection.3.1.2.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .6}Tera Term}{69}{subsubsection.3.1.2.6}%
-\contentsline {section}{\numberline {\filterminitoc {3.}2}Articles Related to SBSFU}{69}{section.3.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.2.3}\else \textLR {3.2.1}\fi }X-CUBE-SBSFU FAQ}{69}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.3}\else \textLR {3.2.2}\fi }How to port a STM32CubeMX application to SBSFU}{71}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.2.3}\else \textLR {3.2.3}\fi }How to configure SBSFU firmware update with Minicom}{72}{subsection.3.2.3}%
-\contentsline {section}{\numberline {\filterminitoc {3.}3}Articles related to Trusted Firmware-M}{73}{section.3.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.3.3}\else \textLR {3.3.1}\fi }TF-M: What’s New?}{73}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.3.3}\else \textLR {3.3.2}\fi }Porting a CubeMX-generated Application to TF-M}{74}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.3.3}\else \textLR {3.3.3}\fi }Getting Started with TF-M}{75}{subsection.3.3.3}%
-\contentsline {section}{\numberline {\filterminitoc {3.}4}Other Articles}{75}{section.3.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.4.3}\else \textLR {3.4.1}\fi }STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}{75}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.4.3}\else \textLR {3.4.2}\fi }How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}{77}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.4.3}\else \textLR {3.4.3}\fi }How to port Mbed TLS to STM32H573-DK with hardware acceleration}{78}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.4.3}\else \textLR {3.4.4}\fi }Introduction to MCUboot}{79}{subsection.3.4.4}%
-\contentsline {section}{\numberline {\filterminitoc {3.}5}Articles summary and Review process}{80}{section.3.5}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.5.3}\else \textLR {3.5.1}\fi }Articles summary }{81}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi }Articles review process}{81}{subsection.3.5.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .1}Review process}{82}{subsubsection.3.5.2.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .2}Difference between STM32 Wiki and STCommunity}{82}{subsubsection.3.5.2.2}%
-\contentsline {section}{\numberline {\filterminitoc {3.}6}Internal Documentation}{83}{section.3.6}%
-\contentsline {section}{\numberline {\filterminitoc {3.}7}Contributions to the ST Community}{83}{section.3.7}%
-\contentsline {section}{Conclusion}{84}{Item.107}%
+\contentsline {chapter}{\numberline {\textLR {3}}\bgroup \beginL \latintext Technical Documentation and Community Contributions\endL \egroup }{59}{chapter.3}%
+\contentsline {section}{Introduction}{60}{section*.48}%
+\contentsline {section}{\numberline {\filterminitoc {3.}1}Hardware and software environment}{60}{section.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi }Hardware platform}{60}{subsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .1}STM32U585 IoT Discovery Kit B-U585I-IOT02A}{60}{subsubsection.3.1.1.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .2}NUCLEO-L476RG}{61}{subsubsection.3.1.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {1.1.3}\else \textLR {3.1.1}\fi .3}STM32H573I-DK}{62}{subsubsection.3.1.1.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi }Software tools}{62}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .1}STM32CubeIDE}{62}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .2}STM32CubeMX}{62}{subsubsection.3.1.2.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .3}STM32CubeProgrammer}{63}{subsubsection.3.1.2.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .4}Visual Studio Code}{63}{subsubsection.3.1.2.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .5}Minicom}{63}{subsubsection.3.1.2.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.3}\else \textLR {3.1.2}\fi .6}Tera Term}{63}{subsubsection.3.1.2.6}%
+\contentsline {section}{\numberline {\filterminitoc {3.}2}Articles Related to SBSFU}{63}{section.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.2.3}\else \textLR {3.2.1}\fi }X-CUBE-SBSFU FAQ}{63}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.3}\else \textLR {3.2.2}\fi }How to port a STM32CubeMX application to SBSFU}{65}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.3}\else \textLR {3.2.3}\fi }How to configure SBSFU firmware update with Minicom}{66}{subsection.3.2.3}%
+\contentsline {section}{\numberline {\filterminitoc {3.}3}Articles related to Trusted Firmware-M}{67}{section.3.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.3}\else \textLR {3.3.1}\fi }TF-M: What’s New?}{67}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.3}\else \textLR {3.3.2}\fi }Porting a CubeMX-generated Application to TF-M}{68}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.3.3}\else \textLR {3.3.3}\fi }Getting Started with TF-M}{69}{subsection.3.3.3}%
+\contentsline {section}{\numberline {\filterminitoc {3.}4}Other Articles}{69}{section.3.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.3}\else \textLR {3.4.1}\fi }STM32 AES Byte Ordering: Why Your Encryption/Decryption Output Does Not Match the Test Vector}{69}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.3}\else \textLR {3.4.2}\fi }How to Navigate STM32 Secure Storage and Key Management Across STM32 Series}{71}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.4.3}\else \textLR {3.4.3}\fi }How to port Mbed TLS to STM32H573-DK with hardware acceleration}{72}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.4.3}\else \textLR {3.4.4}\fi }Introduction to MCUboot}{73}{subsection.3.4.4}%
+\contentsline {section}{\numberline {\filterminitoc {3.}5}Articles summary and Review process}{74}{section.3.5}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.5.3}\else \textLR {3.5.1}\fi }Articles summary }{75}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi }Articles review process}{75}{subsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .1}Review process}{76}{subsubsection.3.5.2.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {2.5.3}\else \textLR {3.5.2}\fi .2}Difference between STM32 Wiki and STCommunity}{76}{subsubsection.3.5.2.2}%
+\contentsline {section}{\numberline {\filterminitoc {3.}6}Internal Documentation}{77}{section.3.6}%
+\contentsline {section}{\numberline {\filterminitoc {3.}7}Contributions to the ST Community}{77}{section.3.7}%
+\contentsline {section}{Conclusion}{78}{Item.88}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {4}}\bgroup \beginL \latintext Developing a secure IoT application\endL \egroup }{85}{chapter.4}%
-\contentsline {section}{Introduction}{86}{section*.67}%
-\contentsline {section}{\numberline {\filterminitoc {4.}1}Development and implementation of the application}{86}{section.4.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {0.1.4}\else \textLR {4.1.0}\fi .1}Designing the application}{87}{subsubsection.4.1.0.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Resources used}{87}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi }Implementing the application}{89}{subsection.4.1.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .1}MQTT stack implementation}{91}{subsubsection.4.1.2.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .2}TLS handshake, MbedTLS integration}{92}{subsubsection.4.1.2.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .3}Firmware over the air update implementation}{93}{subsubsection.4.1.2.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi .4}IoT dashboard implementation}{96}{subsubsection.4.1.2.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi }Justification of the Design and Implementation}{99}{subsection.4.1.3}%
-\contentsline {section}{\numberline {\filterminitoc {4.}2}Regulations}{99}{section.4.2}%
-\contentsline {section}{\numberline {\filterminitoc {4.}3}Security assessment}{100}{section.4.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.3.4}\else \textLR {4.3.1}\fi }Asset Identification}{101}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.3.4}\else \textLR {4.3.2}\fi }Threat Identification and Attack Vector Mapping}{104}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.3.4}\else \textLR {4.3.3}\fi }Identification of Vulnerabilities}{105}{subsection.4.3.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi }Security Functional Requirements}{107}{subsection.4.3.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .1}SFR-01: Secure Boot and Root of Trust}{107}{subsubsection.4.3.4.1}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .2}SFR-02: Firmware Authentication and Integrity}{108}{subsubsection.4.3.4.2}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .3}SFR-03: Secure Firmware Update}{108}{subsubsection.4.3.4.3}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .4}SFR-04: Anti-Rollback Protection}{108}{subsubsection.4.3.4.4}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .5}SFR-05: Production Debug Protection}{108}{subsubsection.4.3.4.5}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .6}SFR-06: Controlled Debug Lifecycle}{108}{subsubsection.4.3.4.6}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .7}SFR-07: Secure Storage of Sensitive Data}{109}{subsubsection.4.3.4.7}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .8}SFR-08: Security Isolation}{109}{subsubsection.4.3.4.8}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .9}SFR-9: Physical Tamper Protection}{109}{subsubsection.4.3.4.9}%
-\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .10}SFR-10: Device Identity and Security State}{109}{subsubsection.4.3.4.10}%
-\contentsline {subsection}{\numberline {\if@rl \I {5.3.4}\else \textLR {4.3.5}\fi }Security Assessment Conclusion}{110}{subsection.4.3.5}%
-\contentsline {section}{\numberline {\filterminitoc {4.}4}Designing smart thermostat secure device}{110}{section.4.4}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.4.4}\else \textLR {4.4.1}\fi }Selection of the Security Solution}{110}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.4.4}\else \textLR {4.4.2}\fi }TF-M security offering}{111}{subsection.4.4.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.4.4}\else \textLR {4.4.3}\fi }Mapping TF-M and STM32U5 features to the SFRs}{113}{subsection.4.4.3}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.4.4}\else \textLR {4.4.4}\fi }Designing the Secure Application}{114}{subsection.4.4.4}%
-\contentsline {section}{Conclusion}{116}{figure.caption.82}%
+\contentsline {chapter}{\numberline {\textLR {4}}\bgroup \beginL \latintext Developing a secure IoT application\endL \egroup }{79}{chapter.4}%
+\contentsline {section}{Introduction}{80}{section*.61}%
+\contentsline {section}{\numberline {\filterminitoc {4.}1}Development and implementation of the application}{80}{section.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.4}\else \textLR {4.1.1}\fi }Designing the application}{81}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.4}\else \textLR {4.1.2}\fi }Resources used}{81}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi }Implementing the application}{83}{subsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi .1}MQTT stack implementation}{85}{subsubsection.4.1.3.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi .2}TLS handshake, MbedTLS integration}{86}{subsubsection.4.1.3.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi .3}Firmware over the air update implementation}{87}{subsubsection.4.1.3.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {3.1.4}\else \textLR {4.1.3}\fi .4}IoT dashboard implementation}{90}{subsubsection.4.1.3.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.1.4}\else \textLR {4.1.4}\fi }Justification of the Design and Implementation}{93}{subsection.4.1.4}%
+\contentsline {section}{\numberline {\filterminitoc {4.}2}Regulations}{93}{section.4.2}%
+\contentsline {section}{\numberline {\filterminitoc {4.}3}Security assessment}{94}{section.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.3.4}\else \textLR {4.3.1}\fi }Asset Identification}{95}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.3.4}\else \textLR {4.3.2}\fi }Threat Identification and Attack Vector Mapping}{98}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.3.4}\else \textLR {4.3.3}\fi }Identification of Vulnerabilities}{99}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi }Security Functional Requirements}{101}{subsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .1}SFR-01: Secure Boot and Root of Trust}{101}{subsubsection.4.3.4.1}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .2}SFR-02: Firmware Authentication and Integrity}{102}{subsubsection.4.3.4.2}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .3}SFR-03: Secure Firmware Update}{102}{subsubsection.4.3.4.3}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .4}SFR-04: Anti-Rollback Protection}{102}{subsubsection.4.3.4.4}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .5}SFR-05: Production Debug Protection}{102}{subsubsection.4.3.4.5}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .6}SFR-06: Controlled Debug Lifecycle}{102}{subsubsection.4.3.4.6}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .7}SFR-07: Secure Storage of Sensitive Data}{103}{subsubsection.4.3.4.7}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .8}SFR-08: Security Isolation}{103}{subsubsection.4.3.4.8}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .9}SFR-9: Physical Tamper Protection}{103}{subsubsection.4.3.4.9}%
+\contentsline {subsubsection}{\numberline {\if@rl \I {4.3.4}\else \textLR {4.3.4}\fi .10}SFR-10: Device Identity and Security State}{103}{subsubsection.4.3.4.10}%
+\contentsline {subsection}{\numberline {\if@rl \I {5.3.4}\else \textLR {4.3.5}\fi }Security Assessment Conclusion}{104}{subsection.4.3.5}%
+\contentsline {section}{\numberline {\filterminitoc {4.}4}Designing smart thermostat secure device}{104}{section.4.4}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.4.4}\else \textLR {4.4.1}\fi }Selection of the Security Solution}{104}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.4.4}\else \textLR {4.4.2}\fi }TF-M security offering}{105}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.4.4}\else \textLR {4.4.3}\fi }Mapping TF-M and STM32U5 features to the SFRs}{107}{subsection.4.4.3}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.4.4}\else \textLR {4.4.4}\fi }Designing the Secure Application}{108}{subsection.4.4.4}%
+\contentsline {section}{Conclusion}{110}{figure.caption.76}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {5}}\bgroup \beginL \latintext Appendix\endL \egroup }{117}{chapter.5}%
-\contentsline {section}{Introduction}{118}{section*.83}%
-\contentsline {section}{\numberline {\filterminitoc {5.}1}Bootloader Overview}{118}{section.5.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.1.5}\else \textLR {5.1.1}\fi }STM32 Flash Memory Organization}{118}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.1.5}\else \textLR {5.1.2}\fi }ST System Bootloader Overview}{118}{subsection.5.1.2}%
-\contentsline {section}{\numberline {\filterminitoc {5.}2}ARM Cortex-M modes of operation}{121}{section.5.2}%
-\contentsline {paragraph}{Thread Mode and Handler Mode}{121}{paragraph*.88}%
-\contentsline {paragraph}{Privilege Levels}{121}{paragraph*.89}%
-\contentsline {section}{\numberline {\filterminitoc {5.}3}HTTP request}{122}{section.5.3}%
-\contentsline {section}{\numberline {\filterminitoc {5.}4}MQTT}{123}{section.5.4}%
-\contentsline {section}{\numberline {\filterminitoc {5.}5}TLS handeshake}{125}{section.5.5}%
-\contentsline {section}{\numberline {\filterminitoc {5.}6}TCP/IP Model}{127}{section.5.6}%
+\contentsline {chapter}{Conclusion and Perspectives}{111}{chapter*.77}%
 \select@language {english}
-\contentsline {chapter}{\numberline {\textLR {6}}\bgroup \beginL \latintext Carbon Footprint\endL \egroup }{129}{chapter.6}%
-\contentsline {section}{Introduction}{130}{section*.95}%
-\contentsline {section}{\numberline {\filterminitoc {6.}1}Scope of the Analysis}{130}{section.6.1}%
-\contentsline {section}{\numberline {\filterminitoc {6.}2}Emission Sources}{130}{section.6.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {1.2.6}\else \textLR {6.2.1}\fi }Transportation}{131}{subsection.6.2.1}%
-\contentsline {subsection}{\numberline {\if@rl \I {2.2.6}\else \textLR {6.2.2}\fi }Information Technology Equipment}{131}{subsection.6.2.2}%
-\contentsline {subsection}{\numberline {\if@rl \I {3.2.6}\else \textLR {6.2.3}\fi }Infrastructure and Software Development}{132}{subsection.6.2.3}%
-\contentsline {paragraph}{A. Local electricity consumption.}{132}{paragraph*.97}%
-\contentsline {paragraph}{B. Cloud computing.}{132}{paragraph*.98}%
-\contentsline {paragraph}{C. Network traffic.}{132}{paragraph*.99}%
-\contentsline {paragraph}{D. AI-assisted development.}{133}{paragraph*.101}%
-\contentsline {subsection}{\numberline {\if@rl \I {4.2.6}\else \textLR {6.2.4}\fi }Office Supplies}{133}{subsection.6.2.4}%
-\contentsline {section}{\numberline {\filterminitoc {6.}3}Summary}{134}{section.6.3}%
-\contentsline {section}{\numberline {\filterminitoc {6.}4}Potential Improvements}{134}{section.6.4}%
-\contentsline {section}{\numberline {\filterminitoc {6.}5}Discussion}{135}{section.6.5}%
+\contentsline {chapter}{\numberline {A}\bgroup \beginL \latintext Appendix\endL \egroup }{113}{appendix.A}%
+\contentsline {section}{Introduction}{114}{section*.78}%
+\contentsline {section}{\numberline {\filterminitoc {1.}1}Bootloader Overview}{114}{section.A.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.1.1}\else \textLR {1.1.1}\fi }STM32 Flash Memory Organization}{114}{subsection.A.1.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.1.1}\else \textLR {1.1.2}\fi }ST System Bootloader Overview}{114}{subsection.A.1.2}%
+\contentsline {section}{\numberline {\filterminitoc {1.}2}ARM Cortex-M modes of operation}{117}{section.A.2}%
+\contentsline {paragraph}{Thread Mode and Handler Mode}{117}{paragraph*.83}%
+\contentsline {paragraph}{Privilege Levels}{117}{paragraph*.84}%
+\contentsline {section}{\numberline {\filterminitoc {1.}3}HTTP request}{118}{section.A.3}%
+\contentsline {section}{\numberline {\filterminitoc {1.}4}MQTT}{119}{section.A.4}%
+\contentsline {section}{\numberline {\filterminitoc {1.}5}TLS handeshake}{121}{section.A.5}%
+\contentsline {section}{\numberline {\filterminitoc {1.}6}TCP/IP Model}{123}{section.A.6}%
 \select@language {english}
-\contentsline {chapter}{Conclusion and Perspectives}{136}{chapter*.103}%
+\contentsline {chapter}{\numberline {B}\bgroup \beginL \latintext Carbon Footprint\endL \egroup }{125}{appendix.B}%
+\contentsline {section}{Introduction}{126}{section*.90}%
+\contentsline {section}{\numberline {\filterminitoc {2.}1}Scope of the Analysis}{126}{section.B.1}%
+\contentsline {section}{\numberline {\filterminitoc {2.}2}Emission Sources}{126}{section.B.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {1.2.2}\else \textLR {2.2.1}\fi }Transportation}{127}{subsection.B.2.1}%
+\contentsline {subsection}{\numberline {\if@rl \I {2.2.2}\else \textLR {2.2.2}\fi }Information Technology Equipment}{127}{subsection.B.2.2}%
+\contentsline {subsection}{\numberline {\if@rl \I {3.2.2}\else \textLR {2.2.3}\fi }Infrastructure and Software Development}{128}{subsection.B.2.3}%
+\contentsline {paragraph}{A. Local electricity consumption.}{128}{paragraph*.92}%
+\contentsline {paragraph}{B. Cloud computing.}{128}{paragraph*.93}%
+\contentsline {paragraph}{C. Network traffic.}{128}{paragraph*.94}%
+\contentsline {paragraph}{D. AI-assisted development.}{129}{paragraph*.96}%
+\contentsline {subsection}{\numberline {\if@rl \I {4.2.2}\else \textLR {2.2.4}\fi }Office Supplies}{129}{subsection.B.2.4}%
+\contentsline {section}{\numberline {\filterminitoc {2.}3}Summary}{130}{section.B.3}%
+\contentsline {section}{\numberline {\filterminitoc {2.}4}Potential Improvements}{130}{section.B.4}%
+\contentsline {section}{\numberline {\filterminitoc {2.}5}Discussion}{131}{section.B.5}%
 \select@language {english}
-\contentsline {chapter}{Bibliography}{138}{chapter*.104}%
+\contentsline {chapter}{Bibliography}{132}{appendix*.98}%
 \babel@toc {arabic}{}\relax 
 \babel@toc {french}{}\relax 
 \babel@toc {english}{}\relax 

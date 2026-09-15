@@ -21,7 +21,7 @@ This chapter covers the following aspects:
 \label{sec:design_secure_iot}
 An important objective of this project was to reproduce, as closely as possible, the development approach that could be followed by a customer with limited cybersecurity expertise. Therefore, rather than starting from a fully secured architecture, we first developed a functional application and subsequently evaluated and improved its security.
 In this section we present the application design and its requirements. 
-\subsubsection{Designing the application} 
+\subsection{Designing the application} 
 To keep the scope of the project manageable while maintaining a realistic use case, we developed a simple IoT application: \textbf{smart thermostat}. It collects environmental data, including ambient temperature, relative humidity, and atmospheric pressure, and transmits this information to a local server. The server hosts a dashboard that displays the collected data and provides additional information about the device. Both the IoT device and the server operate on the same local network. 
 The figure~\ref{fig:smartthemostatoverview} presents a general  overview of smart thermostat application
 \begin{figure}[H]
@@ -123,11 +123,10 @@ Figure~\ref{fig:mqttexamplewireshark} shows a Wireshark capture of an MQTT publi
 	\label{fig:mqttexamplewireshark}
 \end{figure}
 
-The figure~\ref{fig:mqttsattemachine} below represents the MQTT client state machine.
-
+The figure~\ref{fig:mqttsattemachine} below represents the MQTT stack execution flow.
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/mqtt_satte_machine}
+	\includegraphics[width=0.7\linewidth]{img/mqtt_execflow}
 	\caption{MQTT state machine}
 	\label{fig:mqttsattemachine}
 \end{figure}
@@ -135,7 +134,7 @@ At the MQTT init phase we configure and initialize:
 \begin{itemize}
 	\item configure MQTT user and password
 	\item initialize TLS session 
-	
+
 \end{itemize}
 Refer to the appendix~\ref{appendix:mqtt} for more information about MQTT.
 \subsubsection{TLS handshake, MbedTLS integration}
@@ -194,7 +193,7 @@ The firmware update mechanism is divided into two main stages:
 \textbf{1- Firmware download over HTTPS:}
 
 The OTA process is initiated when the STM32 receives an MQTT notification message from the server. This message contains the new firmware version, the firmware binary size, and a CRC checksum. The checksum provides an additional means of detecting errors or corruption during the firmware transfer.
-Figure~\ref{fig:firmwaredownloadhttps} illustrates the firmware download process over HTTPS.
+Figure~\ref{fig:firmwaredownloadhttps} illustrates the sequence of the firmware download process over HTTPS.
 
 \begin{figure}[H]
 	\centering

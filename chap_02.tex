@@ -16,7 +16,7 @@ In this chapter we will focus on the ST security offer:
 
 \section{Basic security concepts}
 
-Secure boot secure firmware update become a baseline for modern embedded and connected devices. It's a preventive solution, that prevents catastrophes (a malicious actor having access to critical devices, cars, medical devices, …).  
+Secure boot secure firmware update become a baseline for modern embedded and connected devices. It's a preventive solution, that prevents catastrophes (a malicious actor having access to critical devices, cars, medical devices, …)\cite{stm32sec,stm32wikisec}.  
 \subsection{Cryptography Fundamentals}
 \label{subsection:crypto} 
 Cryptography is a fundamental component of information security. It uses mathematical algorithms to protect data and provide the following security services:
@@ -27,9 +27,9 @@ Cryptography is a fundamental component of information security. It uses mathema
 	\item \textbf{Authentication:} Verifies the identity of a user or the origin of data using \textbf{MACs} or \textbf{digital signatures}.
 	\item \textbf{Non-repudiation:} Prevents a sender from denying the authenticity of a message using \textbf{digital signatures}.
 \end{itemize}
+\newpage
 
-Cryptographic Primitives
-
+\textbf{Cryptographic Primitives:}
 \begin{itemize}
 	\item \textbf{Hash Functions:} Generate a fixed-size digest used to verify data integrity.
 	\item \textbf{Symmetric Cryptography:} Uses a single shared key for encryption and decryption (e.g., AES). It is fast and suitable for protecting data at rest or in transit.
@@ -60,15 +60,8 @@ Cryptography is the backbone of the security without it we cannot ensure the sys
 
 \subsection{Secure bootloader overview}
 The first code that gets executed; it must not be bypassed. 
-%A secure bootloader must always be ensured  This is a unique boot-entry security feature in STM32 products that allows the STM32 MCUs to boot from a designated address in flash memory.
-The secure bootloader offers these features:
-\begin{itemize}
-	\item Firmware signature authentication and verification
-	\item Secure firmware update
-	\item Integrity checking
-	\item Anti-rollback
-	\item Key protection
-\end{itemize}
+
+The secure bootloader should offer these features: Firmware signature authentication and verification, Secure firmware update, Integrity checking, Anti-rollback and Key protection.
 
 Figure~\ref{fig:securebootloaderfirwmareauthoverview} illustrates the flash layout of a secure bootloader and firmware authentication and verification process. 
 \begin{figure}[H]
@@ -118,14 +111,8 @@ Both the application and the secure boot code have separate vector tables. Figur
 	\label{fig:securebootloaderjumping}
 \end{figure}
 
-\newpage
 \subsection{Secure firmware update overview}
-Secure updates are especially needed in IoT devices, for:
-\begin{itemize}
-	\item Bug fixing
-	\item Updating to a new firmware version
-	\item Adding new features
-\end{itemize}
+Secure updates are especially needed in IoT devices, for: Bug fixing, Updating to a new firmware version and  Adding new features.
 
 With the advantages the secure update adds, it creates another attack surface for the system:
 \begin{itemize}
@@ -145,24 +132,29 @@ Usually, the firmware update process is split into three steps:
 \end{enumerate}
 
 For now, we will focus on the last two steps, as illustrated in Figure~\ref{fig:securefwupdate}. The firmware is now encrypted using a symmetric key to ensure its confidentiality. This key is stored in a secure area. The user application handles the download process of the encrypted firmware and stores it in a dedicated slot (a region in flash memory). The secure bootloader then decrypts the downloaded firmware and authenticates it, following the same process described previously, this corresponds to the firmware install step.
-
-According to the update algorithm used, the new firmware is then installed in a location in flash memory reserved for the main application, the flash layout architecture will be explained later. The update strategy can either be a \textit{swap}, where the new and old firmware versions exchange locations, or an \textit{overwrite}, where the new firmware directly replaces the old one.
-
-An important step that is not shown in the diagram is the version check, performed before jumping to the user application.\\
-One thing to note that the firmware download code doesn't necessary have to be part of the application code, this is just an example. it can be just a standalone code that resides in a separate region. 
-
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.8\linewidth]{img/secure_fw_update}
 	\caption{Secure firmware update overview}
 	\label{fig:securefwupdate}
 \end{figure}
+According to the update algorithm used, the new firmware is then installed in a location in flash memory reserved for the main application, the flash layout architecture will be explained later. The update strategy can either be a \textit{swap}, where the new and old firmware versions exchange locations, or an \textit{overwrite}, where the new firmware directly replaces the old one.
+
+An important step that is not shown in the diagram is the version check, performed before jumping to the user application.\\
+One thing to note that the firmware download code doesn't necessary have to be part of the application code, this is just an example. it can be just a standalone code that resides in a separate region. 
+
+
 
 
 \paragraph{Secure Bootloader flash layout}
 
 A secure bootloader requires a dedicated Flash memory organization to store the bootloader, firmware images, and application data. Figure~\ref{fig:securebootloaderflashlayout} illustrates an example of a Flash memory layout using a dual-slot configuration.
-
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.4\linewidth]{img/secure_bootloader_flashLayout}
+	\caption{Secure bootloader flash layout 2 slot configuration}
+	\label{fig:securebootloaderflashlayout}
+\end{figure}
 Two Flash layout configurations are commonly used:
 
 \begin{itemize}
@@ -173,13 +165,8 @@ Two Flash layout configurations are commonly used:
 
 Each slot can be further partitioned depending on the application requirements. Typical regions include the user application, persistent user data, secure configuration data, cryptographic assets, and other application-specific storage areas.
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.5\linewidth]{img/secure_bootloader_flashLayout}
-	\caption{Secure bootloader flash layout 2 slot configuration}
-	\label{fig:securebootloaderflashlayout}
-\end{figure}
-\newpage
+
+
 \subsection{Provisioning}
 Provisioning is the process where the user installs the necessary configurations and secrets into flash before installing the bootloader and the user application. These secrets are installed in a specified secure region.
 ST provides tools to help with this:
@@ -205,7 +192,7 @@ A RoT of trust support these services:
 A RoT enables a multi-stage secure boot process, where each stage authenticates the next, this is called chain of trust.
 The presence of immutable secure boot code is the defining requirement of a RoT.
 
-\section{Certifications, Laws and Standards}
+\section{Regulations, Certifications and Standards}
 \label{sec:certificationslaws}
 In this section we will present the laws and standards that are shaping the security ecosystem. 
 There is a race to have a standard and unified architecture to protect consumer products.
@@ -308,50 +295,66 @@ When a Flash region is protected by PCROP, the following operations are blocked:
 PCROP is particularly useful for protecting proprietary firmware or software components, such as licensed third-party libraries, cryptographic implementations, or patented algorithms, whose source code or binary should remain confidential while still being executable by the application.
 \subsubsection{Read-Out Protection (RDP)}
 
-Read-Out Protection (RDP) is a Flash security mechanism that protects the Flash memory against unauthorized access. It is designed to prevent firmware extraction, copying, or modification through the debug interface or other access methods.
+Read-Out Protection (RDP) is a Flash security mechanism that protects the
+device against unauthorized access to its memory contents. It is primarily
+intended to prevent firmware extraction and unauthorized access to Flash
+memory through the debug interface or other external access methods.
 
-Depending on the STM32 family, RDP provides up to three protection levels:
+On the STM32U5 with TrustZone enabled, RDP defines four protection levels,
+allowing the protection of the device to be progressively increased during
+its lifecycle:
 
 \begin{itemize}
-	\item \textbf{RDP Level 0:} The device is unprotected. Full debug access is available, and the Flash memory can be read, programmed, and erased.
+	\item \textbf{RDP Level 0} (\texttt{RDP = 0xAA}): The device is
+	unprotected. Full debug access is available through the JTAG/SWD
+	interface, and the Flash memory can be read, programmed, and erased.
+	This level is typically used during development.
 	
-	\item \textbf{RDP Level 1:} The device is protected against Flash read-out. The debug interface remains  available, allowing Option Byte configuration, however debugging firmware or reading the flash generates a bus fault. On most STM32 families, it is possible to regress from Level~1 to Level~0; however, this operation performs a mass erase of the user Flash memory to prevent data leakage.
+	\item \textbf{RDP Level 0.5} (\texttt{RDP = 0x55}): This level is
+	available on TrustZone-enabled devices. The Non-Secure Flash region
+	remains accessible through the debug interface, while the Secure Flash
+	region is protected. This allows non-secure application debugging while
+	protecting the secure firmware.
 	
-	\item \textbf{RDP Level 2:} On most STM32 the device is permanently locked. The debug interface is disabled, and the protection cannot be reversed. This level is intended for production devices requiring the highest level of security.
-	Other STM32 devices offers a way to unlock the device.
+	\item \textbf{RDP Level 1}: The device is protected against unauthorized
+	Flash read-out. The debug interface remains available for limited
+	configuration purposes, but attempts to access protected Flash contents
+	through the debug interface are blocked. Regression from Level~1 to
+	Level~0 results in a mass erase of the user Flash memory.
+	
+	\item \textbf{RDP Level 2} (\texttt{RDP = 0xCC}): The device reaches the
+	highest RDP protection level. The debug interface is disabled, preventing
+	unauthorized access to the device through JTAG/SWD. On the STM32U5,
+	controlled regression from Level~2 can be performed using the
+	appropriate OEM key mechanism.
 \end{itemize}
 
-Figure~\ref{fig:rdplifecycle} illustrates the typical RDP lifecycle.
+Figure~\ref{fig:rdplifecycle} illustrates the RDP lifecycle on the STM32U5
+when TrustZone is enabled.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/rdp_lifecycle}
-	\caption{Overview of the RDP lifecycle.}
+	\caption{Overview of the RDP lifecycle on STM32U5 when TrustZone is enabled.}
 	\label{fig:rdplifecycle}
 \end{figure}
 
-Some STM32 families introduce additional RDP levels or variations:
-
-\begin{itemize}
-	\item \textbf{RDP Level 0.5 (TrustZone-enabled devices):} Only the Non-Secure Flash region remains accessible through the debug interface, while the Secure Flash region is protected.
-	
-	\item \textbf{STM32C5 devices:} RDP Level~1 is not supported. Only RDP Levels~0 and~2 are available.
-	
-	\item \textbf{STM32C5 RDP Level 2 variants:}
-	\begin{itemize}
-		\item \textbf{RDP Level 2 without Boundary Scan:} Permanently locks the device while preserving the JTAG boundary-scan functionality for board manufacturing and testing.
-		\item \textbf{RDP Level 2:} Permanently locks the device and disables all debug capabilities, including boundary scan.
-	\end{itemize}
-\end{itemize}
-
 RDP is commonly used throughout the product lifecycle:
-
 \begin{itemize}
-	\item During the \textbf{development phase}, the device typically operates in \textbf{RDP Level~0}, providing unrestricted debugging and programming access.
+	\item During the \textbf{development phase}, the device typically
+	operates at \textbf{RDP Level~0}, providing unrestricted debugging and
+	programming access.
 	
-	\item During the \textbf{validation or pre-production phase}, the device is often configured to \textbf{RDP Level~1} (when available), protecting the firmware while still allowing limited debugging and testing.
+	\item During the \textbf{validation or pre-production phase}, the device
+	can be configured at \textbf{RDP Level~0.5} or \textbf{RDP Level~1},
+	depending on the required level of protection, while still allowing
+	appropriate debugging and testing.
 	
-	\item During the \textbf{production phase}, the device may be configured to \textbf{RDP Level~2} to permanently secure the firmware against unauthorized access or extraction.
+	\item During the \textbf{production phase}, the device can be configured
+	at \textbf{RDP Level~2} to disable debug access and protect the firmware
+	against unauthorized access or extraction. When controlled regression is
+	required, the appropriate \textbf{OEM key} can be provisioned beforehand
+	to provide an authenticated path to a lower RDP level.
 \end{itemize}
 \subsubsection{Unique Boot Entry (UBE)}
 
@@ -405,7 +408,7 @@ Secure Memory is particularly well suited for implementing a secure bootloader t
 \subsubsection{Product State:}
 The \textit{Product State}, also referred to as the \textit{silicon device lifecycle}, extends the legacy Read-Out Protection (RDP) mechanism by providing a more comprehensive lifecycle management model. It controls the security configuration and debug capabilities of the device throughout its lifetime, ensuring that the level of access is appropriate for each stage of the product lifecycle.
 
-The Product State mechanism supports a stronger security model that aligns with modern embedded security requirements, including the principles defined by the \textit{Platform Security Architecture (PSA)}.
+The Product State mechanism supports a stronger security model that aligns with modern embedded security requirements, including the principles defined by the \textit{Platform Security Architecture (PSA)} available only in STM32H5 and STM32H7R/S platforms.
 
 The main product states are:
 
@@ -420,12 +423,7 @@ The main product states are:
 \end{itemize}
 The available Product States and the permitted transitions between them depend on the STM32 family. Although the overall lifecycle is similar across devices, some families introduce additional states or transitions to support advanced security features.
 
-Figure~\ref{fig:productstateoverview} illustrates a typical Product State lifecycle. Once the device reaches the \textit{Closed} state, it can only be reopened through the \textit{Debug Authentication (DA)} mechanism. Depending on the authentication policy and device family, two outcomes are possible:
-\begin{itemize}
-	\item \textbf{Debug Constrained:} Authenticated debug access is granted only to the Non-Secure resources, while Secure assets remain protected.
-	\item \textbf{Regression:} The device is returned to the \textit{Open} state after performing a mass erase of the user Flash memory, ensuring that no sensitive information remains on the device.
-\end{itemize}
-
+Figure~\ref{fig:productstateoverview} illustrates a typical Product State lifecycle.
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/product_state_overview}
@@ -478,7 +476,7 @@ Figure~\ref{fig:firewalloverview}, illustrates the functionality of Firewall mec
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=0.7\linewidth]{img/firewall_overview}
-	\caption{firewallovr}
+	\caption{firewall overview}
 	\label{fig:firewalloverview}
 \end{figure}
 
@@ -596,7 +594,7 @@ ST provides a range of dedicated hardware accelerators for cryptographic operati
 
 \section{Overview Of ST security solutions} 
 \label{sec:sececosystem}
-In this section, we provide an overview of the software security solutions offered by ST that build upon the hardware security features available on STM32 microcontrollers. These solutions are part of the \textit{STM32Trust} ecosystem and provide implementations of secure boot, secure firmware update, secure storage, and other security services.
+In this section, we provide an overview of the software security solutions offered by ST that build upon the hardware security features available on STM32 microcontrollers. These solutions are part of the \textit{STM32Trust} ecosystem and provide implementations of secure boot, secure firmware update, secure storage, and other security services\cite{stm32sec}.
 
 \subsection{Secure Boot Solutions}
 
@@ -620,11 +618,13 @@ ST provides several secure boot and secure firmware update solutions, each targe
 	\item \textbf{SBSFU based on MCUboot:} A modern implementation of the legacy SBSFU architecture that replaces the proprietary bootloader with MCUboot. The STM32CubeU5 package provides a reference implementation together with a migration guide describing the porting process from the legacy SBSFU solution.
 \end{itemize}
 
-This report focuses on the \textit{iRoT} family of solutions (OEMiRoT, OEMuRoT and OEMiSB) together with the legacy \textit{X-CUBE-SBSFU} solution.
+In this report, we focus on the MCUboot secure bootloader, as it is used in
+the security solution explored in the following section and is also part of
+the legacy \textit{X-CUBE-SBSFU} solution.
 
 \subsection{Trusted Execution Environment (TEE)}
 
-A Trusted Execution Environment (TEE) provides a secure runtime environment in which sensitive code and confidential data are isolated from the rest of the system. On STM32 microcontrollers, this isolation is based on the Arm\textsuperscript{\textregistered} TrustZone\textsuperscript{\textregistered} technology available on Armv8-M devices.
+A Trusted Execution Environment (TEE) provides a secure runtime environment in which sensitive code and confidential data are isolated from the rest of the system. On STM32 microcontrollers, this isolation is based on the Arm\textsuperscript{\textregistered} TrustZone\textsuperscript{\textregistered} technology available on Armv8-M devices\cite{stm32sec}
 
 ST supports two Trusted Execution Environment solutions based on the Arm Platform Security Architecture (PSA) Firmware Framework for M-profile (FF-M):
 
@@ -637,7 +637,7 @@ ST supports two Trusted Execution Environment solutions based on the Arm Platfor
 In this report, the focus is on the \textit{Trusted Firmware-M (TF-M)} solution.
 \subsection{Secure manufacturing solutions}
 
-ST provides several solutions that enable Original Equipment Manufacturers (OEMs) to securely install firmware and sensitive assets, even in untrusted manufacturing or deployment environments.
+ST provides several solutions that enable Original Equipment Manufacturers (OEMs) to securely install firmware and sensitive assets, even in untrusted manufacturing or deployment environments\cite{stm32sec}.
 
 The main provisioning solutions are:
 
@@ -653,7 +653,7 @@ In this report, the focus is on the \textit{Secure Firmware Install (SFI)} solut
 
 \subsection{Secure Storage}
 
-Secure storage protects sensitive assets, such as cryptographic keys, certificates, and confidential application data, by ensuring that they remain confidential and are accessible only to authorized software or hardware. STM32 devices provide several secure storage solutions, whose availability depends on the device family.
+Secure storage protects sensitive assets, such as cryptographic keys, certificates, and confidential application data, by ensuring that they remain confidential and are accessible only to authorized software or hardware. STM32 devices provide several secure storage solutions, whose availability depends on the device family\cite{stm32sec}.
 
 The main secure storage solutions are:
 
@@ -672,7 +672,7 @@ Secure storage is complemented by hardware-assisted key management mechanisms, s
 
 \subsection{Debug Authentication}
 
-Debug Authentication (DA) enables an authorized user to regain debug access to a device that is in the \textit{Closed} product state without permanently reverting the device to an unsecured state. This allows debugging, analysis, or maintenance operations while preserving the device's security configuration.
+Debug Authentication (DA) enables an authorized user to regain debug access to a device that is in the \textit{Closed} product state without permanently reverting the device to an unsecured state. This allows debugging, analysis, or maintenance operations while preserving the device's security configuration\cite{stm32sec}.
 
 Depending on the STM32 device family and configuration, Debug Authentication supports one of the following authentication mechanisms:
 
@@ -681,10 +681,10 @@ Depending on the STM32 device family and configuration, Debug Authentication sup
 	\item \textbf{Certificate-based authentication}
 \end{itemize}
 
-\section{SBSFU}
+\section{X-CUBE-SBSFU}
 \label{ref:sbsfu_overview}
 
-\textit{Secure Boot and Secure Firmware Update (SBSFU)} is ST's original software solution (X-CUBE-SBSFU) for implementing secure boot and secure firmware update on legacy STM32 microcontrollers. It provides a complete security framework built on top of the hardware security features available on STM32 devices.
+\textit{Secure Boot and Secure Firmware Update (SBSFU)} is ST's original software solution for implementing secure boot and secure firmware update on legacy STM32 microcontrollers. It provides a complete security framework built on top of the hardware security features available on STM32 devices.
 Figure~\ref{fig:sbsfuoverview} provides an overview for SBSFU. 
 \begin{figure}[H]
 	\centering
@@ -703,13 +703,7 @@ The SBSFU package consists of the following main components:
 	\item \textbf{Local Firmware Loader}, which downloads firmware updates over UART using the YMODEM protocol.
 \end{itemize}
 
-As illustrated in figure~\ref{fig:sbsfulegacyoverview}, and figure~\ref{fig:sbsfuoverview} the legacy SBSFU architecture is composed of three main software components:
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/susbfu_legacy_overview}
-	\caption{Overview of the legacy SBSFU architecture.}
-	\label{fig:sbsfulegacyoverview}
-\end{figure}
+
 \begin{itemize}
 	\item \textbf{Secure Engine (SECoreBin):} A trusted runtime environment that provides security services to both the secure bootloader and the user application. It also protects sensitive assets, such as cryptographic keys.
 	
@@ -718,7 +712,13 @@ As illustrated in figure~\ref{fig:sbsfulegacyoverview}, and figure~\ref{fig:sbsf
 	\item \textbf{User Application:} The application developed by the user, which executes after it has been authenticated by the secure bootloader.
 \end{itemize}
 
-
+As illustrated in figure~\ref{fig:sbsfulegacyoverview}, and figure~\ref{fig:sbsfuoverview} the legacy SBSFU architecture is composed of three main software components:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/susbfu_legacy_overview}
+	\caption{Overview of the legacy SBSFU architecture.}
+	\label{fig:sbsfulegacyoverview}
+\end{figure}
 
 Originally developed for the STM32L4 family, the legacy SBSFU solution has since been ported to several other STM32 families. Depending on the target device, the package also supports additional features, including:
 
@@ -734,28 +734,10 @@ Originally developed for the STM32L4 family, the legacy SBSFU solution has since
 	\item \textbf{Multi-slot Support:} Supports multiple firmware slots (up to three on supported multi-core devices), enabling advanced update strategies and rollback mechanisms.
 \end{itemize}
 
-\section{Immutable Root Of Trust solutions}
-The \textit{Immutable Root of Trust (iRoT)} family of solutions represents ST's evolution toward meeting modern embedded security requirements. Based on the \textit{MCUboot} architecture, these solutions provide different Root of Trust (RoT) implementations tailored to the capabilities and security requirements of each STM32 device family.
 
-The immutability is guaranteed with hardware security features that the device implements. 
+\section{MCUboot}
 
-Please refer to the ST WiKi for more in depth information. 
-This section provides an overview of the main \textit{iRoT} solutions:
-
-\begin{itemize}
-	\item \textbf{OEMiRoT:} OEM Immutable Root of Trust.
-	\item \textbf{OEMuRoT:} OEM Updatable Root of Trust.
-	\item \textbf{OEMiSB:} OEM Immutable Secure Boot.
-\end{itemize}
-
-\noindent\textbf{Note:} \textit{OEM} stands for \textit{Original Equipment Manufacturer}.
-
-Since these solutions are built upon the \textit{MCUboot} project, the next section first introduces the MCUboot architecture and its main concepts before describing each iRoT solution in detail.
-
-\subsection{MCUboot}
-
-\textit{MCUboot} is an open-source secure bootloader designed for 32-bit microcontrollers. It defines a common bootloader architecture and Flash memory layout, providing a standardized framework for secure boot and firmware updates across different MCU platforms.
-
+\textit{MCUboot} is an open-source secure bootloader designed for 32-bit microcontrollers. It defines a common bootloader architecture and Flash memory layout, providing a standardized framework for secure boot and firmware updates across different MCU platforms. MCUboot is used as the secure bootloader in TF-M.
 MCUboot provides several key features:
 
 \begin{itemize}
@@ -768,14 +750,7 @@ MCUboot provides several key features:
 
 MCUboot is hardware-independent and can be ported to a wide range of microcontrollers. ST integrates MCUboot into several STM32 security solutions, such as the OEMiRoT, OEMuRoT, OEMiSB, and STiRoT projects.
 
-Figure~\ref{fig:mcuboot} illustrates the Flash memory layout used by MCUboot on STM32 devices.
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/mcuboot_overview}
-	\caption{MCUboot Flash memory layout.}
-	\label{fig:mcuboot}
-\end{figure}
 
 Depending on the update strategy, the \textit{scratch} (or \textit{swap}) area is used as temporary storage during image swapping and rollback operations.
 
@@ -788,169 +763,26 @@ Each firmware image managed by MCUboot consists of several components:
 	
 	\item \textbf{TLV Area (Type-Length-Value):} A metadata area containing additional information associated with the image, such as cryptographic hashes, digital signatures, encryption parameters, rollback protection counters, and other security-related metadata. Each entry consists of a \textit{Type} field identifying the metadata, a \textit{Length} field specifying its size, and the corresponding \textit{Value}.
 \end{itemize}
-
-\subsection{OEMiRoT}
-
-\textit{OEM Immutable Root of Trust (OEMiRoT)} is ST's reference implementation of a first-stage bootloader based on the MCUboot architecture. It establishes an immutable Root of Trust (RoT) from the user Flash memory and is intended to be customized according to the application's security requirements.
-
-OEMiRoT provides two main security services:
-
-\begin{itemize}
-	\item \textbf{Secure Boot:} Configures the required runtime security settings, verifies the integrity and authenticity of the firmware image, and transfers execution to the user application only if all security checks succeed.
-	
-	\item \textbf{Secure Firmware Update:} Authenticates new firmware images, verifies their version information and anti-rollback counters, and securely installs them.
-\end{itemize}
-
-The main features of OEMiRoT include:
-
-\begin{itemize}
-	\item Fast boot using pre-computed SHA-256 hash references.
-	\item Anti-rollback protection using non-volatile image counters.
-	\item Flexible Flash layouts supporting single-slot and dual-slot configurations.
-	\item Power-loss resilient firmware installation.
-	\item Optional support for independent data images.
-	\item Multiple firmware update strategies, including \textit{Overwrite} and \textit{Swap}.
-\end{itemize}
-
-Figure~\ref{fig:oemirotoverview} illustrates the OEMiRoT Flash memory layout.
+Figure~\ref{fig:mcuboot} illustrates the Flash memory layout used by MCUboot on STM32 devices.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.7\linewidth]{img/oemirot_overview}
-	\caption{OEMiRoT Flash layout overview.}
-	\label{fig:oemirotoverview}
+	\includegraphics[width=0.7\linewidth]{img/mcuboot_overview}
+	\caption{MCUboot Flash memory layout.}
+	\label{fig:mcuboot}
 \end{figure}
-
-The OEMiRoT memory layout typically contains the following regions:
-
-\begin{itemize}
-	\item \textbf{Personalized Data:} Stores security assets such as authentication and encryption keys.
-	
-	\item \textbf{Hash Reference Area:} Stores pre-computed SHA-256 hashes of authenticated firmware images. Once an image has been successfully verified during its first boot, subsequent boots can compare the stored hash instead of repeating the complete signature verification, reducing the boot time.
-	
-	\item \textbf{Scratch Area:} Temporary storage used during image swapping when the Swap update strategy is selected.
-	
-	\item \textbf{Non-Volatile (NV) Counter Area:} Stores the firmware version counters used by the anti-rollback mechanism.
-\end{itemize}
-
-Firmware images are organized into slots:
-
-\begin{itemize}
-	\item \textbf{Slot 1 (Primary Slot):} Contains the currently installed and executable firmware.
-	
-	\item \textbf{Slot 2 (Secondary Slot):} Stores downloaded firmware images awaiting authentication and installation.
-\end{itemize}
-
-Depending on the application configuration, each slot may contain different image layouts, including:
-
-\begin{itemize}
-	\item Secure image + Non-Secure image.
-	\item Secure image + Non-Secure image + Secure data.
-	\item Secure image + Non-Secure image + Secure data + Non-Secure data.
-\end{itemize}
-
-The exact partitioning depends on the selected security architecture and application requirements.
-
-\paragraph{OEMiROT Boot sequence:}
-
-After a system reset, execution starts in OEMiRoT, which performs the following operations:
-
-\begin{enumerate}[label=\arabic*.]
-	\item Configure the runtime security settings.
-	\item Check whether a new firmware image is available in the secondary slot.
-	\item If an update is present, verify its integrity, authenticity, version dependencies, and anti-rollback counter.
-	\item If all verification steps succeed, install the new firmware using either the \textit{Overwrite} or \textit{Swap} update strategy.
-	\item Authenticate the firmware located in the primary slot by verifying its integrity and authenticity.
-	\item Update the non-volatile image counters used for anti-rollback protection.
-	\item Transfer execution to the user application.
-\end{enumerate}
-\subsection{OEMuRoT}
-
-\textit{OEM Updatable Root of Trust (OEMuRoT)} acts as a second-stage bootloader built on the MCUboot architecture. Unlike OEMiRoT, OEMuRoT is updatable, allowing security fixes and feature enhancements to be deployed throughout the product lifecycle while preserving an immutable Root of Trust.
-
-OEMuRoT is not implemented as a separate software project. Instead, it shares the same code base as OEMiRoT, with the \texttt{OEMUROT\_ENABLE} configuration option enabled.
-
-Figure~\ref{fig:oemurotoverview} illustrates the OEMuRoT Flash memory layout.
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/oemurot_overview}
-	\caption{OEMuRoT Flash layout overview.}
-	\label{fig:oemurotoverview}
-\end{figure}
-
-\paragraph{Boot Flow}
-
-The OEMuRoT boot process is divided between the immutable first-stage bootloader (OEMiRoT) and the updatable second-stage bootloader (OEMuRoT):
-
-\begin{enumerate}[label=\arabic*.]
-	\item After a system reset, execution begins in the immutable OEMiRoT bootloader.
-	\item OEMiRoT verifies the integrity and authenticity of the OEMuRoT firmware. If an updated OEMuRoT image is available, it performs the secure firmware update.
-	\item Once successfully authenticated, execution is transferred to OEMuRoT.
-	\item OEMuRoT verifies the integrity, authenticity, version, and anti-rollback information of the user application and its associated data images.
-	\item If a valid firmware update is present, OEMuRoT installs the new firmware according to the configured update strategy.
-	\item Finally, OEMuRoT transfers execution to the authenticated user application.
-\end{enumerate}
-
-Unlike the legacy SBSFU Secure Engine, OEMuRoT does not provide dedicated security services such as hardware key management or cryptographic service APIs. Its primary responsibility is to implement secure boot and secure firmware update for the user application.
-
-The introduction of OEMuRoT as a second-stage bootloader satisfies the PSA Certified Level 2 requirement for an \textit{updatable Root of Trust} while preserving the immutable trust anchor established by OEMiRoT.
-
-\subsection{OEMiSB}
-
-\textit{OEM Immutable Secure Boot (OEMiSB)} is a lightweight secure boot solution based on the MCUboot architecture. It implements an immutable secure bootloader that authenticates the user application before execution but does not provide secure firmware update capabilities.
-
-OEMiSB is intended for STM32 devices with limited Flash memory, where minimizing the bootloader footprint is a priority.
-
-The main features of OEMiSB are:
-
-\begin{itemize}
-	\item Immutable secure boot implementation.
-	\item Verification of the integrity and authenticity of the user application.
-	\item Runtime security configuration before transferring execution to the application.
-	\item No secure firmware update capability.
-	\item Optimized for devices with limited Flash memory.
-\end{itemize}
-
-Figure~\ref{fig:oemisboverview} illustrates the OEMiSB Flash memory layout.
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/oemisb_overview}
-	\caption{OEMiSB Flash memory layout.}
-	\label{fig:oemisboverview}
-\end{figure}
-
-The OEMiSB memory layout contains the following regions:
-
-\begin{itemize}
-	\item \textbf{Application Size Area:} Stores the size of the user application used during image verification.
-	
-	\item \textbf{SHA-256 Reference Area:} Stores the pre-computed SHA-256 hash of the user application.
-	
-	\item \textbf{Primary Slot (Slot 1):}
-	\begin{itemize}
-		\item \textbf{Application Code and Data:} Contains the executable application and, optionally, application-specific data.
-		\item \textbf{Padding Region:} Reserved area that must remain filled with \texttt{0xFFFFFFFF}. During boot, OEMiSB verifies this region to ensure that no unauthorized code has been inserted after the application.
-	\end{itemize}
-\end{itemize}
-
-\paragraph{Boot Flow}
-
-After a system reset, execution starts in the immutable OEMiSB bootloader, which performs the following operations:
-
-\begin{enumerate}[label=\arabic*.]
-	\item Configure the required runtime security settings.
-	\item Read the application size from the dedicated metadata area.
-	\item Compute the SHA-256 hash of the user application.
-	\item Compare the computed hash with the reference SHA-256 value stored in Flash.
-	\item Verify that the padding region is entirely filled with \texttt{0xFFFFFFFF}.
-	\item If all verification steps succeed, transfer execution to the user application using the boot service provided by the system bootloader located in the System Flash memory.
-\end{enumerate}
 
 \section{Trusted Firmware-M}
 \label{sec:tfm2}
 \textit{Trusted Firmware-M (TF-M)} is an open-source implementation of the Arm\textsuperscript{\textregistered} Firmware Framework for M-profile (FF-M) specification. It provides a Trusted Execution Environment (TEE) for Arm Cortex\textsuperscript{\textregistered}-M processors by leveraging the Arm TrustZone\textsuperscript{\textregistered} technology available on Armv8-M devices.
+Figure~\ref{fig:tfm-overview} illustrates the overall TF-M architecture.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\linewidth]{img/tfm-overview}
+	\caption{Overview of the Trusted Firmware-M architecture.}
+	\label{fig:tfm-overview}
+\end{figure}
 
 TF-M divides the execution environment into two isolated domains:
 
@@ -960,14 +792,6 @@ TF-M divides the execution environment into two isolated domains:
 	\item \textbf{Non-Secure Processing Environment (NSPE):} Executes the user application and other non-secure software. The NSPE accesses secure services through the standardized PSA APIs.
 \end{itemize}
 
-Figure~\ref{fig:tfm-overview} illustrates the overall TF-M architecture.
-
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.7\linewidth]{img/tfm-overview}
-	\caption{Overview of the Trusted Firmware-M architecture.}
-	\label{fig:tfm-overview}
-\end{figure}
 
 The main components of the TF-M architecture are:
 
