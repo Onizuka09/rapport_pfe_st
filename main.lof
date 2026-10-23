@@ -2,76 +2,76 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \contentsline {xchapter}{Project Framework}{3}{chapter.1}%
-\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces Global Presence of STMicroelectronics \cite {stgalance}}}{4}{figure.caption.12}%
-\contentsline {figure}{\numberline {\if@rl \I {2.1}\else \textLR {1.2}\fi }{\ignorespaces STMicroelectronics Product Portfolio \cite {stgalance}}}{5}{figure.caption.13}%
-\contentsline {figure}{\numberline {\if@rl \I {3.1}\else \textLR {1.3}\fi }{\ignorespaces ST Tunisia Site}}{5}{figure.caption.14}%
-\contentsline {figure}{\numberline {\if@rl \I {4.1}\else \textLR {1.4}\fi }{\ignorespaces Organization of the Teams at the STMicroelectronics Tunis Site}}{6}{figure.caption.15}%
-\contentsline {figure}{\numberline {\if@rl \I {5.1}\else \textLR {1.5}\fi }{\ignorespaces Expected number of connected devices worldwide from 2022 to 2034.}}{7}{figure.caption.16}%
-\contentsline {figure}{\numberline {\if@rl \I {6.1}\else \textLR {1.6}\fi }{\ignorespaces Overview of a DDoS attack.}}{8}{figure.caption.17}%
-\contentsline {figure}{\numberline {\if@rl \I {7.1}\else \textLR {1.7}\fi }{\ignorespaces Peak IoT-driven DDoS attack volume by year.}}{9}{figure.caption.18}%
-\contentsline {figure}{\numberline {\if@rl \I {8.1}\else \textLR {1.8}\fi }{\ignorespaces STM32Trust framework}}{14}{figure.caption.21}%
-\contentsline {figure}{\numberline {\if@rl \I {9.1}\else \textLR {1.9}\fi }{\ignorespaces A representation of Kanban board}}{17}{figure.caption.22}%
-\contentsline {figure}{\numberline {\if@rl \I {10.1}\else \textLR {1.10}\fi }{\ignorespaces A representation of my tasks in a Kanban board}}{18}{figure.caption.23}%
-\contentsline {figure}{\numberline {\if@rl \I {11.1}\else \textLR {1.11}\fi }{\ignorespaces ST Community}}{19}{figure.caption.24}%
-\contentsline {figure}{\numberline {\if@rl \I {12.1}\else \textLR {1.12}\fi }{\ignorespaces STM32 MCUs Security}}{20}{figure.caption.25}%
-\contentsline {figure}{\numberline {\if@rl \I {13.1}\else \textLR {1.13}\fi }{\ignorespaces Khoros example API queries}}{21}{figure.caption.26}%
-\contentsline {figure}{\numberline {\if@rl \I {14.1}\else \textLR {1.14}\fi }{\ignorespaces Scraping result in JSON format}}{22}{figure.caption.27}%
-\contentsline {figure}{\numberline {\if@rl \I {15.1}\else \textLR {1.15}\fi }{\ignorespaces Analysis with a custom pipeline: architecture}}{23}{figure.caption.28}%
+\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces Global Presence of STMicroelectronics \cite {stgalance}\relax }}{4}{figure.caption.12}%
+\contentsline {figure}{\numberline {\if@rl \I {2.1}\else \textLR {1.2}\fi }{\ignorespaces STMicroelectronics Product Portfolio \cite {stgalance}\relax }}{5}{figure.caption.13}%
+\contentsline {figure}{\numberline {\if@rl \I {3.1}\else \textLR {1.3}\fi }{\ignorespaces ST Tunisia Site\relax }}{5}{figure.caption.14}%
+\contentsline {figure}{\numberline {\if@rl \I {4.1}\else \textLR {1.4}\fi }{\ignorespaces Organization of the Teams at the STMicroelectronics Tunis Site\relax }}{6}{figure.caption.15}%
+\contentsline {figure}{\numberline {\if@rl \I {5.1}\else \textLR {1.5}\fi }{\ignorespaces Expected number of connected devices worldwide from 2022 to 2034.\relax }}{7}{figure.caption.16}%
+\contentsline {figure}{\numberline {\if@rl \I {6.1}\else \textLR {1.6}\fi }{\ignorespaces Overview of a DDoS attack.\relax }}{8}{figure.caption.17}%
+\contentsline {figure}{\numberline {\if@rl \I {7.1}\else \textLR {1.7}\fi }{\ignorespaces Peak IoT-driven DDoS attack volume by year.\relax }}{9}{figure.caption.18}%
+\contentsline {figure}{\numberline {\if@rl \I {8.1}\else \textLR {1.8}\fi }{\ignorespaces STM32Trust framework\relax }}{14}{figure.caption.21}%
+\contentsline {figure}{\numberline {\if@rl \I {9.1}\else \textLR {1.9}\fi }{\ignorespaces A representation of Kanban board\relax }}{17}{figure.caption.22}%
+\contentsline {figure}{\numberline {\if@rl \I {10.1}\else \textLR {1.10}\fi }{\ignorespaces A representation of my tasks in a Kanban board\relax }}{18}{figure.caption.23}%
+\contentsline {figure}{\numberline {\if@rl \I {11.1}\else \textLR {1.11}\fi }{\ignorespaces ST Community\relax }}{19}{figure.caption.24}%
+\contentsline {figure}{\numberline {\if@rl \I {12.1}\else \textLR {1.12}\fi }{\ignorespaces STM32 MCUs Security\relax }}{20}{figure.caption.25}%
+\contentsline {figure}{\numberline {\if@rl \I {13.1}\else \textLR {1.13}\fi }{\ignorespaces Khoros example API queries\relax }}{21}{figure.caption.26}%
+\contentsline {figure}{\numberline {\if@rl \I {14.1}\else \textLR {1.14}\fi }{\ignorespaces Scraping result in JSON format\relax }}{22}{figure.caption.27}%
+\contentsline {figure}{\numberline {\if@rl \I {15.1}\else \textLR {1.15}\fi }{\ignorespaces Analysis with a custom pipeline: architecture\relax }}{23}{figure.caption.28}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{STM32 security theoretical background}{27}{chapter.2}%
-\contentsline {figure}{\numberline {\if@rl \I {1.2}\else \textLR {2.1}\fi }{\ignorespaces Secure bootloader firmware authentication overview}}{29}{figure.caption.30}%
-\contentsline {figure}{\numberline {\if@rl \I {2.2}\else \textLR {2.2}\fi }{\ignorespaces Secure bootloader jump to user application}}{31}{figure.caption.32}%
-\contentsline {figure}{\numberline {\if@rl \I {3.2}\else \textLR {2.3}\fi }{\ignorespaces Secure firmware update overview}}{32}{figure.caption.33}%
-\contentsline {figure}{\numberline {\if@rl \I {4.2}\else \textLR {2.4}\fi }{\ignorespaces Secure bootloader flash layout 2 slot configuration}}{33}{figure.caption.35}%
-\contentsline {figure}{\numberline {\if@rl \I {5.2}\else \textLR {2.5}\fi }{\ignorespaces CRA process overview}}{35}{figure.caption.36}%
-\contentsline {figure}{\numberline {\if@rl \I {6.2}\else \textLR {2.6}\fi }{\ignorespaces Overview of the RDP lifecycle on STM32U5 when TrustZone is enabled.}}{39}{figure.caption.37}%
-\contentsline {figure}{\numberline {\if@rl \I {7.2}\else \textLR {2.7}\fi }{\ignorespaces Secure Memory overview.}}{41}{figure.caption.38}%
-\contentsline {figure}{\numberline {\if@rl \I {8.2}\else \textLR {2.8}\fi }{\ignorespaces Product state overview}}{43}{figure.caption.39}%
-\contentsline {figure}{\numberline {\if@rl \I {9.2}\else \textLR {2.9}\fi }{\ignorespaces firewall overview}}{45}{figure.caption.40}%
-\contentsline {figure}{\numberline {\if@rl \I {10.2}\else \textLR {2.10}\fi }{\ignorespaces SBSFU overview}}{52}{figure.caption.42}%
-\contentsline {figure}{\numberline {\if@rl \I {11.2}\else \textLR {2.11}\fi }{\ignorespaces Overview of the legacy SBSFU architecture.}}{53}{figure.caption.43}%
-\contentsline {figure}{\numberline {\if@rl \I {12.2}\else \textLR {2.12}\fi }{\ignorespaces MCUboot Flash memory layout.}}{55}{figure.caption.44}%
-\contentsline {figure}{\numberline {\if@rl \I {13.2}\else \textLR {2.13}\fi }{\ignorespaces Overview of the Trusted Firmware-M architecture.}}{56}{figure.caption.45}%
+\contentsline {figure}{\numberline {\if@rl \I {1.2}\else \textLR {2.1}\fi }{\ignorespaces Secure bootloader firmware authentication overview\relax }}{29}{figure.caption.30}%
+\contentsline {figure}{\numberline {\if@rl \I {2.2}\else \textLR {2.2}\fi }{\ignorespaces Secure bootloader jump to user application\relax }}{31}{figure.caption.32}%
+\contentsline {figure}{\numberline {\if@rl \I {3.2}\else \textLR {2.3}\fi }{\ignorespaces Secure firmware update overview\relax }}{32}{figure.caption.33}%
+\contentsline {figure}{\numberline {\if@rl \I {4.2}\else \textLR {2.4}\fi }{\ignorespaces Secure bootloader flash layout 2 slot configuration\relax }}{33}{figure.caption.35}%
+\contentsline {figure}{\numberline {\if@rl \I {5.2}\else \textLR {2.5}\fi }{\ignorespaces CRA process overview\relax }}{35}{figure.caption.36}%
+\contentsline {figure}{\numberline {\if@rl \I {6.2}\else \textLR {2.6}\fi }{\ignorespaces Overview of the RDP lifecycle on STM32U5 when TrustZone is enabled.\relax }}{39}{figure.caption.37}%
+\contentsline {figure}{\numberline {\if@rl \I {7.2}\else \textLR {2.7}\fi }{\ignorespaces Secure Memory overview.\relax }}{41}{figure.caption.38}%
+\contentsline {figure}{\numberline {\if@rl \I {8.2}\else \textLR {2.8}\fi }{\ignorespaces Product state overview\relax }}{43}{figure.caption.39}%
+\contentsline {figure}{\numberline {\if@rl \I {9.2}\else \textLR {2.9}\fi }{\ignorespaces firewall overview\relax }}{45}{figure.caption.40}%
+\contentsline {figure}{\numberline {\if@rl \I {10.2}\else \textLR {2.10}\fi }{\ignorespaces SBSFU overview\relax }}{52}{figure.caption.42}%
+\contentsline {figure}{\numberline {\if@rl \I {11.2}\else \textLR {2.11}\fi }{\ignorespaces Overview of the legacy SBSFU architecture.\relax }}{53}{figure.caption.43}%
+\contentsline {figure}{\numberline {\if@rl \I {12.2}\else \textLR {2.12}\fi }{\ignorespaces MCUboot Flash memory layout.\relax }}{55}{figure.caption.44}%
+\contentsline {figure}{\numberline {\if@rl \I {13.2}\else \textLR {2.13}\fi }{\ignorespaces Overview of the Trusted Firmware-M architecture.\relax }}{56}{figure.caption.45}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Technical Documentation and Community Contributions}{60}{chapter.3}%
-\contentsline {figure}{\numberline {\if@rl \I {1.3}\else \textLR {3.1}\fi }{\ignorespaces STM32 B-U585I-IOT02A}}{61}{figure.caption.49}%
-\contentsline {figure}{\numberline {\if@rl \I {2.3}\else \textLR {3.2}\fi }{\ignorespaces STM32 Nucleo-L476 device}}{61}{figure.caption.50}%
-\contentsline {figure}{\numberline {\if@rl \I {3.3}\else \textLR {3.3}\fi }{\ignorespaces STM32H573-DK}}{62}{figure.caption.51}%
-\contentsline {figure}{\numberline {\if@rl \I {4.3}\else \textLR {3.4}\fi }{\ignorespaces X-CUBE-SBSFU FAQ published on ST Community}}{64}{figure.caption.52}%
-\contentsline {figure}{\numberline {\if@rl \I {5.3}\else \textLR {3.5}\fi }{\ignorespaces How to port a STM32CubeMX application to SBSFU}}{66}{figure.caption.53}%
-\contentsline {figure}{\numberline {\if@rl \I {6.3}\else \textLR {3.6}\fi }{\ignorespaces How to configure SBSFU firmware update with Minicom}}{67}{figure.caption.54}%
-\contentsline {figure}{\numberline {\if@rl \I {7.3}\else \textLR {3.7}\fi }{\ignorespaces STM32 AES byte ordering article published on the ST Community}}{71}{figure.caption.55}%
-\contentsline {figure}{\numberline {\if@rl \I {8.3}\else \textLR {3.8}\fi }{\ignorespaces STM32 Secure Storage and Key Management article published on the ST Community}}{72}{figure.caption.56}%
-\contentsline {figure}{\numberline {\if@rl \I {9.3}\else \textLR {3.9}\fi }{\ignorespaces How to port Mbed TLS to STM32H573-DK with hardware acceleration}}{73}{figure.caption.57}%
-\contentsline {figure}{\numberline {\if@rl \I {10.3}\else \textLR {3.10}\fi }{\ignorespaces Other's published articles}}{75}{figure.caption.59}%
-\contentsline {figure}{\numberline {\if@rl \I {11.3}\else \textLR {3.11}\fi }{\ignorespaces Author’s profile on the ST Community}}{77}{figure.caption.60}%
+\contentsline {figure}{\numberline {\if@rl \I {1.3}\else \textLR {3.1}\fi }{\ignorespaces STM32 B-U585I-IOT02A\relax }}{61}{figure.caption.49}%
+\contentsline {figure}{\numberline {\if@rl \I {2.3}\else \textLR {3.2}\fi }{\ignorespaces STM32 Nucleo-L476 device\relax }}{61}{figure.caption.50}%
+\contentsline {figure}{\numberline {\if@rl \I {3.3}\else \textLR {3.3}\fi }{\ignorespaces STM32H573-DK\relax }}{62}{figure.caption.51}%
+\contentsline {figure}{\numberline {\if@rl \I {4.3}\else \textLR {3.4}\fi }{\ignorespaces X-CUBE-SBSFU FAQ published on ST Community\relax }}{64}{figure.caption.52}%
+\contentsline {figure}{\numberline {\if@rl \I {5.3}\else \textLR {3.5}\fi }{\ignorespaces How to port a STM32CubeMX application to SBSFU\relax }}{66}{figure.caption.53}%
+\contentsline {figure}{\numberline {\if@rl \I {6.3}\else \textLR {3.6}\fi }{\ignorespaces How to configure SBSFU firmware update with Minicom\relax }}{67}{figure.caption.54}%
+\contentsline {figure}{\numberline {\if@rl \I {7.3}\else \textLR {3.7}\fi }{\ignorespaces STM32 AES byte ordering article published on the ST Community\relax }}{71}{figure.caption.55}%
+\contentsline {figure}{\numberline {\if@rl \I {8.3}\else \textLR {3.8}\fi }{\ignorespaces STM32 Secure Storage and Key Management article published on the ST Community\relax }}{72}{figure.caption.56}%
+\contentsline {figure}{\numberline {\if@rl \I {9.3}\else \textLR {3.9}\fi }{\ignorespaces How to port Mbed TLS to STM32H573-DK with hardware acceleration\relax }}{73}{figure.caption.57}%
+\contentsline {figure}{\numberline {\if@rl \I {10.3}\else \textLR {3.10}\fi }{\ignorespaces Other's published articles\relax }}{75}{figure.caption.59}%
+\contentsline {figure}{\numberline {\if@rl \I {11.3}\else \textLR {3.11}\fi }{\ignorespaces Author’s profile on the ST Community\relax }}{77}{figure.caption.60}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Developing a secure IoT application}{80}{chapter.4}%
-\contentsline {figure}{\numberline {\if@rl \I {1.4}\else \textLR {4.1}\fi }{\ignorespaces IoT application overview}}{81}{figure.caption.62}%
-\contentsline {figure}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces smart thermostat solution architecture}}{83}{figure.caption.63}%
-\contentsline {figure}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Application execution flow}}{84}{figure.caption.64}%
-\contentsline {figure}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces MQTT publish frame Wireshark capture}}{85}{figure.caption.65}%
-\contentsline {figure}{\numberline {\if@rl \I {5.4}\else \textLR {4.5}\fi }{\ignorespaces MQTT state machine}}{85}{figure.caption.66}%
-\contentsline {figure}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }{\ignorespaces TLSv1.2 handshake Wireshark capture}}{87}{figure.caption.67}%
-\contentsline {figure}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }{\ignorespaces Firmware download using HTTPS}}{88}{figure.caption.68}%
-\contentsline {figure}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }{\ignorespaces Firmware update overview}}{89}{figure.caption.69}%
-\contentsline {figure}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }{\ignorespaces FOTA update to firmware version 1.1.4}}{90}{figure.caption.70}%
-\contentsline {figure}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }{\ignorespaces STM32 IoT dashboard}}{90}{figure.caption.71}%
-\contentsline {figure}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }{\ignorespaces IoT dashboard sections}}{91}{figure.caption.72}%
-\contentsline {figure}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }{\ignorespaces Local server running}}{92}{figure.caption.73}%
-\contentsline {figure}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }{\ignorespaces Server handling MQTT and HTTP requests}}{92}{figure.caption.74}%
-\contentsline {figure}{\numberline {\if@rl \I {14.4}\else \textLR {4.14}\fi }{\ignorespaces TF-M security offering}}{106}{figure.caption.75}%
-\contentsline {figure}{\numberline {\if@rl \I {15.4}\else \textLR {4.15}\fi }{\ignorespaces TF-M-based smart thermostat architecture}}{109}{figure.caption.76}%
+\contentsline {figure}{\numberline {\if@rl \I {1.4}\else \textLR {4.1}\fi }{\ignorespaces IoT application overview\relax }}{81}{figure.caption.62}%
+\contentsline {figure}{\numberline {\if@rl \I {2.4}\else \textLR {4.2}\fi }{\ignorespaces smart thermostat solution architecture\relax }}{83}{figure.caption.63}%
+\contentsline {figure}{\numberline {\if@rl \I {3.4}\else \textLR {4.3}\fi }{\ignorespaces Application execution flow\relax }}{84}{figure.caption.64}%
+\contentsline {figure}{\numberline {\if@rl \I {4.4}\else \textLR {4.4}\fi }{\ignorespaces MQTT publish frame Wireshark capture\relax }}{85}{figure.caption.65}%
+\contentsline {figure}{\numberline {\if@rl \I {5.4}\else \textLR {4.5}\fi }{\ignorespaces MQTT state machine\relax }}{85}{figure.caption.66}%
+\contentsline {figure}{\numberline {\if@rl \I {6.4}\else \textLR {4.6}\fi }{\ignorespaces TLSv1.2 handshake Wireshark capture\relax }}{87}{figure.caption.67}%
+\contentsline {figure}{\numberline {\if@rl \I {7.4}\else \textLR {4.7}\fi }{\ignorespaces Firmware download using HTTPS\relax }}{88}{figure.caption.68}%
+\contentsline {figure}{\numberline {\if@rl \I {8.4}\else \textLR {4.8}\fi }{\ignorespaces Firmware update overview\relax }}{89}{figure.caption.69}%
+\contentsline {figure}{\numberline {\if@rl \I {9.4}\else \textLR {4.9}\fi }{\ignorespaces FOTA update to firmware version 1.1.4\relax }}{90}{figure.caption.70}%
+\contentsline {figure}{\numberline {\if@rl \I {10.4}\else \textLR {4.10}\fi }{\ignorespaces STM32 IoT dashboard\relax }}{90}{figure.caption.71}%
+\contentsline {figure}{\numberline {\if@rl \I {11.4}\else \textLR {4.11}\fi }{\ignorespaces IoT dashboard sections\relax }}{91}{figure.caption.72}%
+\contentsline {figure}{\numberline {\if@rl \I {12.4}\else \textLR {4.12}\fi }{\ignorespaces Local server running\relax }}{92}{figure.caption.73}%
+\contentsline {figure}{\numberline {\if@rl \I {13.4}\else \textLR {4.13}\fi }{\ignorespaces Server handling MQTT and HTTP requests\relax }}{92}{figure.caption.74}%
+\contentsline {figure}{\numberline {\if@rl \I {14.4}\else \textLR {4.14}\fi }{\ignorespaces TF-M security offering\relax }}{106}{figure.caption.75}%
+\contentsline {figure}{\numberline {\if@rl \I {15.4}\else \textLR {4.15}\fi }{\ignorespaces TF-M-based smart thermostat architecture\relax }}{109}{figure.caption.76}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Appendix}{114}{appendix.A}%
-\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces ST System Bootloader versions across STM32 families.}}{115}{figure.caption.79}%
-\contentsline {figure}{\numberline {\if@rl \I {2.1}\else \textLR {1.2}\fi }{\ignorespaces Overview of the System Flash Security Package (SFSP).}}{116}{figure.caption.81}%
-\contentsline {figure}{\numberline {\if@rl \I {3.1}\else \textLR {1.3}\fi }{\ignorespaces Arm Cortex-M modes of operation.}}{117}{figure.caption.82}%
-\contentsline {figure}{\numberline {\if@rl \I {4.1}\else \textLR {1.4}\fi }{\ignorespaces HTTP request - response overview}}{118}{figure.caption.85}%
-\contentsline {figure}{\numberline {\if@rl \I {5.1}\else \textLR {1.5}\fi }{\ignorespaces MQTT publish/subscribe communication model}}{120}{figure.caption.86}%
-\contentsline {figure}{\numberline {\if@rl \I {6.1}\else \textLR {1.6}\fi }{\ignorespaces General MQTT packet structure}}{120}{figure.caption.87}%
-\contentsline {figure}{\numberline {\if@rl \I {7.1}\else \textLR {1.7}\fi }{\ignorespaces TLS Handshake\cite {tls2}}}{122}{figure.caption.88}%
-\contentsline {figure}{\numberline {\if@rl \I {8.1}\else \textLR {1.8}\fi }{\ignorespaces TCP/IP model diagram}}{123}{figure.caption.89}%
+\contentsline {figure}{\numberline {\if@rl \I {1.1}\else \textLR {1.1}\fi }{\ignorespaces ST System Bootloader versions across STM32 families.\relax }}{115}{figure.caption.79}%
+\contentsline {figure}{\numberline {\if@rl \I {2.1}\else \textLR {1.2}\fi }{\ignorespaces Overview of the System Flash Security Package (SFSP).\relax }}{116}{figure.caption.81}%
+\contentsline {figure}{\numberline {\if@rl \I {3.1}\else \textLR {1.3}\fi }{\ignorespaces Arm Cortex-M modes of operation.\relax }}{117}{figure.caption.82}%
+\contentsline {figure}{\numberline {\if@rl \I {4.1}\else \textLR {1.4}\fi }{\ignorespaces HTTP request - response overview\relax }}{118}{figure.caption.85}%
+\contentsline {figure}{\numberline {\if@rl \I {5.1}\else \textLR {1.5}\fi }{\ignorespaces MQTT publish/subscribe communication model\relax }}{120}{figure.caption.86}%
+\contentsline {figure}{\numberline {\if@rl \I {6.1}\else \textLR {1.6}\fi }{\ignorespaces General MQTT packet structure\relax }}{120}{figure.caption.87}%
+\contentsline {figure}{\numberline {\if@rl \I {7.1}\else \textLR {1.7}\fi }{\ignorespaces TLS Handshake\cite {tls2}\relax }}{122}{figure.caption.88}%
+\contentsline {figure}{\numberline {\if@rl \I {8.1}\else \textLR {1.8}\fi }{\ignorespaces TCP/IP model diagram\relax }}{123}{figure.caption.89}%
 \addvspace {10\p@ }
 \contentsline {xchapter}{Carbon Footprint}{126}{appendix.B}%
 \babel@toc {arabic}{}\relax 
